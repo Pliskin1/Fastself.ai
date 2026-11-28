@@ -4,7 +4,7 @@ title: Podrška | Support
 
 # Podrška, fastself.ai
 
-Piši na **podrska@fastself.ai**. Odgovaramo u roku od 2 radna dana.
+Piši na **info@fastselfai.com**. Odgovaramo u roku od 2 radna dana.
 
 U aplikaciji: Profil → Prijavi grešku. Prijava šalje samo opis, datum, vrstu greške, dio aplikacije na koji se
 odnosi i verziju aplikacije i pravila, bez veze sa tvojim nalogom.
@@ -29,7 +29,7 @@ Profil → Obriši nalog. Brišemo sve podatke sa servera.
 Profil → Izvezi moje podatke.
 
 ## Brisanje naloga bez aplikacije {#brisanje-naloga}
-Ako aplikaciju više nemaš, piši na **podrska@fastself.ai** sa adrese kojom si se prijavio, sa naslovom
+Ako aplikaciju više nemaš, piši na **info@fastselfai.com** sa adrese kojom si se prijavio, sa naslovom
 "Brisanje naloga". Brišemo nalog i sve podatke vezane za njega (prakse, alergije, istoriju, jelovnike i pristanke) u
 roku od 30 dana i javljamo ti kad je gotovo. Prijave grešaka nisu vezane za nalog i brišu se poslije najviše 12
 mjeseci. Podaci na telefonu se brišu kad obrišeš aplikaciju.
@@ -40,9 +40,9 @@ Politika privatnosti: [privacy](./privacy). Uslovi korišćenja: [terms](./terms
 
 # Support (English)
 
-Email **podrska@fastself.ai**; we reply within 2 business days. In the app: Profile → Report a problem.
+Email **info@fastselfai.com**; we reply within 2 business days. In the app: Profile → Report a problem.
 Delete your account: Profile → Delete account. Export your data: Profile → Export my data.
 
 ## Delete your account without the app (fastself.ai)
-Send an email from the account address to **podrska@fastself.ai** with the subject "Delete account". We delete the
+Send an email from the account address to **info@fastselfai.com** with the subject "Delete account". We delete the
 account and all server data within 30 days and confirm by email.

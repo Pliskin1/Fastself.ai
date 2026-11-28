@@ -3,6 +3,6 @@
 export const POLICY_URL = 'https://pliskin1.github.io/fastself-site/privacy';
 export const TERMS_URL = 'https://pliskin1.github.io/fastself-site/terms';
 export const SUPPORT_URL = 'https://pliskin1.github.io/fastself-site/support';
-export const SUPPORT_EMAIL = 'podrska@fastself.ai';
+export const SUPPORT_EMAIL = 'info@fastselfai.com';
 export const LEGAL_ENTITY = 'fastself.ai';
 export const TERMS_EFFECTIVE = '27. novembar 2026';
