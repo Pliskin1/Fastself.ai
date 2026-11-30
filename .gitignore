@@ -30,3 +30,6 @@ supabase/.branches/
 .DS_Store
 e2e/output/
 store/screenshots/raw/
+
+# pandoc export of docs/SPEC.md (pandoc docs/SPEC.md -o SPEC.docx)
+/SPEC.docx
