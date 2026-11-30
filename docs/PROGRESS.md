@@ -11,10 +11,12 @@ Log format, newest first, max 3 lines per task: `date time | task | result | nex
 - Schedules: docs/team/DANILO.md, docs/team/ANDREJ.md.
 
 ## D (Danilo): now and log
-- Now: v1 release PR open from t/release-v1 (main merged in; v1 has no AI). Next: A reviews and merges, A sets up prod, then D: eas build, TestFlight, screenshots, submit.
-- ZAHTJEV ZA A: prod (db push, delete-account + health), email+password on, email confirmation off, `review@fastself.ai` on prod; restore the retention job (4489b8a); keepalive must touch the DB; legal facts + public fastself-site; APPSTORE.md §5 Coarse Location; check the sheets on Android. Details in the PR.
+- Now: iOS 1.0.0 (1) Waiting for Review since 28 Nov (manual release, no China). Next: merge PR from t/release-ios-signing, release after approval, revoke the ASC API key.
+- ZAHTJEV ZA A: keep prod awake and `review@fastself.ai` working during review; keepalive must touch the DB.
 - Waiting for A: nothing.
 - Log:
+  - 2026-11-30 | welcome flicker | SkyBackground: stars and moon out of the fading layer, gradient+glow stack without opacity reset, test added; SkyBackground test, typecheck, lint green; iOS Simulator recording shows no flicker | A: Android check
+  - 2026-11-28 | iOS submit | removed unused entitlements, support email info@fastselfai.com, Xcode build signed via ASC API key, upload, TestFlight check on iPhone ok (guest, login, delete), submitted | review result, PR
   - 2026-11-27 | release v1 fixes | on the iOS Simulator: blank sheets (delete was impossible), cut digits/titles, onboarding gap, sign-up password field fixed; sign-up, delete, sign-in, rating pass on local Supabase; app 1067, core 473, pgTAP 206, deno 68 | PR review, prod, TestFlight; full Maestro run still open
   - 2026-11-27 | release v1 | email+password login + Profil account/sync/export/delete, Uslovi screen + config.ts, AI entry points hidden, app.config (no Always location, privacy manifest, sr region), scroll insets/fade/static glass/star groups, odometer, rating (store prompt dropped: review gating), Maestro 02–08; typecheck, lint, test:app 1067 | simulator check, maestro run, push
   - 2026-11-25 | T8 | Kalendar: month grid with orbs, today/selected/slava/nafila marks, month slide across years, day card, report; typecheck, lint, test:app 326, expo export ok | simulator check, push, T13
