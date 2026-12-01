@@ -15,7 +15,7 @@
 - Expo: `eas init` in apps/mobile. `eas credentials` lets EAS manage the distribution cert and provisioning profile.
 
 ## 2. App config (apps/mobile/app.config.ts)
-- `version: '1.0.0'`. Build numbers are managed by EAS (`appVersionSource: "remote"` + `autoIncrement`, PLATFORMS.md §6);
+- `version: '1.1.0'` (1.0.0 is the build in review). Build numbers are managed by EAS (`appVersionSource: "remote"` + `autoIncrement`, PLATFORMS.md §6);
   never set `ios.buildNumber` by hand.
 - `ios.supportsTablet: false` (no iPad screenshots needed).
 - `ios.config.usesNonExemptEncryption: false` (HTTPS only, so no export compliance prompt).
