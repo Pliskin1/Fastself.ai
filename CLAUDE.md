@@ -5,14 +5,16 @@ Ramadan with voluntary Islamic fasts, and intermittent fasting (IF), and any com
 day dial, a calendar, a 7/30-day plan, an IF timer and meal suggestions that are always validated
 against the day's rule and the user's allergies. It is local-first and the account is optional.
 
-**Deadline:** submit to App Store review on **Fri 27 Nov 2026**; TestFlight external group on Thu 26 Nov.
-The scope tiers (P0, P1, P2) are in `docs/PLAN.md`. Never add scope without asking a human.
+**Status:** iOS 1.0.0 (1) is waiting for App Store review since 28 Nov 2026. Current work (1–5 Dec) is the scope
+update in `docs/team/DANILO-UPDATED.md` and `docs/team/ANDREJ-UPDATED.md`. Tasks T28–T39 are not in `docs/PLAN.md`;
+each task block there names its source. The older tiers (P0, P1, P2) are in `docs/PLAN.md`. Never add scope without
+asking a human.
 
 ## Read on demand (never read everything at session start)
 | When | Read |
 |---|---|
 | start of any task | top 30 lines of `docs/PROGRESS.md` |
-| picking or planning a task | `docs/PLAN.md`, only that task's block |
+| picking or planning a task | `docs/team/<NAME>-UPDATED.md`, only that task's block (T1–T27: `docs/PLAN.md`) |
 | fasting rules, dates, times, combos | skill `fastself-domain`, then `docs/DOMAIN.md` |
 | building a screen | skill `new-screen`, `docs/SCREENS.md` (that screen only), `docs/DESIGN-SYSTEM.md` |
 | UI text | `docs/COPY.md` (that screen's block) |
@@ -23,7 +25,7 @@ The scope tiers (P0, P1, P2) are in `docs/PLAN.md`. Never add scope without aski
 | store texts, legal pages | `docs/store/metadata.md`, `docs/legal/` |
 | E2E flows, dev deep link | `e2e/maestro/README.md`, `docs/SCREENS.md` §0 |
 | iOS vs Android differences, running on each, eas.json | `docs/PLATFORMS.md` |
-| who owns which path, contracts between D and A | `docs/team/DANILO.md`, `docs/team/ANDREJ.md` |
+| who owns which path, contracts between D and A | `docs/team/DANILO-UPDATED.md`, `docs/team/ANDREJ-UPDATED.md` |
 | why X is the way it is | `docs/DECISIONS.md` |
 | porting logic from the prototype | `docs/reference/engine.js` (grep by function name) |
 | exact visual reference | `docs/reference/prototype/Main.dc.html`: grep a section comment such as `<!-- DANAS -->`; it is 340 KB, never read it whole |
@@ -123,7 +125,8 @@ Install native packages with `npx expo install <pkg>` inside `apps/mobile` (SDK-
 ## Team (two people in parallel)
 - **D = Danilo** (Mac + iPhone): design system, navigation, every screen except Plan, iOS checks, E2E, TestFlight.
   **A = Andrej** (Windows + Android): core, local DB + hooks, Supabase, AI, notifications, sync, Plan tab, report,
-  delete and shopping sheets, Android checks. Full ownership and contracts: `docs/team/DANILO.md`, `docs/team/ANDREJ.md`.
+  delete and shopping sheets, Android checks. Full ownership and contracts: `docs/team/DANILO-UPDATED.md`,
+  `docs/team/ANDREJ-UPDATED.md`. Signatures delivered in the week of 23 Nov stay as written in `DANILO.md` and `ANDREJ.md`.
 - Edit only paths the task's owner owns. If you need a change in the other person's path, stop and write the request
   as "ZAHTJEV ZA <D|A>: ..." in your report.
 - Contract first: code against the types in DOMAIN.md, API.md and the team files. If the other side is not merged yet,
