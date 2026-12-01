@@ -12,6 +12,8 @@ const YES: Category[] = [
   'orasasto',
   'ulje',
   'riba',
+  'rakovi',
+  'mekusci',
   'mlijecno',
   'jaja',
   'meso',

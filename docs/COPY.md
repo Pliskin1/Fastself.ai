@@ -213,7 +213,7 @@ reference; when this file and the prototype differ, this file wins.
 | danas.plate.yes | Može |
 | danas.plate.no | Ne može |
 | danas.plate.allergy | alergija |
-| danas.plate.free | Danas nema ograničenja u hrani. |
+| danas.plate.free | Danas nema zabranjenih namirnica. |
 | danas.whatToEat | Šta da jedem |
 | danas.why | Zašto {word}? |
 | danas.why.valid | Važi za danas |
@@ -252,7 +252,7 @@ reference; when this file and the prototype differ, this file wins.
 | kal.cell.todaySuffix | , danas |
 | kal.julian | po starom {date} |
 | kal.report | Prijavi grešku za ovaj dan |
-| kal.plate.free | Za ovaj dan nema ograničenja u hrani. |
+| kal.plate.free | Za ovaj dan nema zabranjenih namirnica. |
 | kal.weekdays | Pon, Uto, Sri, Čet, Pet, Sub, Ned |
 | plan.title | Plan |
 | plan.range.7 / 30 | 7 dana / 30 dana |

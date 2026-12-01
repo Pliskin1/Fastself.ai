@@ -109,16 +109,16 @@ describe('Kalendar', () => {
     it('4.12.2026, riba, selected ahead of time: fish and oil yes, dairy and meat no', async () => {
       await open('2026-12-02T16:30');
       await fireEvent.press(screen.getByTestId('cal-2026-12-04'));
-      expectSplit(['ribu', 'ulje'], ['meso', 'mliječne proizvode', 'jaja']);
+      expectSplit(['ribu', 'ulje', 'rakove', 'mekušce'], ['meso', 'mliječne proizvode', 'jaja']);
     });
 
-    it('7.1.2027, mrsno: says there are no limits, without lists or the word Danas', async () => {
+    it('7.1.2027, mrsno: says no food is forbidden, without lists or the word Danas', async () => {
       await open('2027-01-07T10:00');
-      expect(plate().getByText('Za ovaj dan nema ograničenja u hrani.')).toBeTruthy();
+      expect(plate().getByText('Za ovaj dan nema zabranjenih namirnica.')).toBeTruthy();
       expect(plate().queryByText('Može')).toBeNull();
       expect(plate().queryByText('Ne može')).toBeNull();
       expect(screen.queryByText('Danas na tanjiru')).toBeNull();
-      expect(screen.queryByText('Danas nema ograničenja u hrani.')).toBeNull();
+      expect(screen.queryByText('Danas nema zabranjenih namirnica.')).toBeNull();
     });
 
     it('marks an allergy in words, also on a mrsno day', async () => {
@@ -129,7 +129,7 @@ describe('Kalendar', () => {
     it('a past exception day lifts the fasting limits', async () => {
       await open('2026-12-04T10:00', { exceptions: { [toDayNum(2026, 12, 2)]: 'zdravlje' } });
       await fireEvent.press(screen.getByTestId('cal-2026-12-02'));
-      expect(plate().getByText('Za ovaj dan nema ograničenja u hrani.')).toBeTruthy();
+      expect(plate().getByText('Za ovaj dan nema zabranjenih namirnica.')).toBeTruthy();
       expect(plate().queryByText('Ne može')).toBeNull();
     });
   });
