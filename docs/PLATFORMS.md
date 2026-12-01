@@ -83,10 +83,12 @@ Restart Metro (`pnpm start -- --clear`) after changing `.env.local`.
     "preview": {
       "distribution": "internal",
       "environment": "preview",
+      "channel": "preview",
       "android": { "buildType": "apk" }
     },
     "production": {
       "environment": "production",
+      "channel": "production",
       "autoIncrement": true,
       "ios": { "image": "latest" },
       "android": { "buildType": "app-bundle" }
@@ -96,7 +98,12 @@ Restart Metro (`pnpm start -- --clear`) after changing `.env.local`.
 }
 ```
 - `appVersionSource: "remote"` + `autoIncrement`: EAS raises the iOS build number and Android versionCode on every
-  production build. Nobody edits `buildNumber` by hand. `version` stays `1.0.0` until review passes.
+  production build. Nobody edits `buildNumber` by hand. It never changes `version`.
+- OTA updates (D-31): `runtimeVersion` follows `version`, so every native change (native library, permission, config
+  plugin, SDK upgrade) raises `version` in `app.config.ts` before the build. 1.0.0 (1), now in App Store review, has no
+  `expo-updates` and receives nothing.
+- A build gets its channel from `eas.json`, so only `eas build` output receives updates. A local Xcode archive has no
+  channel.
 - Env vars for cloud builds (`.env.local` is not uploaded). A runs once, after `eas init`:
   ```
   eas env:create --environment production --name EXPO_PUBLIC_SUPABASE_URL --value https://<prod-ref>.supabase.co --visibility plaintext

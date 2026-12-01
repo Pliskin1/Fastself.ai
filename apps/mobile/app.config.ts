@@ -3,6 +3,8 @@ import type { ExpoConfig } from 'expo/config';
 const BG = '#03040D';
 const LOCATION_TEXT =
   'Lokaciju koristimo jednom, da pronađemo najbliži grad za vaktiju. Koordinate ne čuvamo i ne šaljemo.';
+// The EAS project on expo.dev: builds, updates and the env vars (EXPO_PUBLIC_*) live there.
+const EAS_PROJECT_ID = '7d792b08-4d45-4e35-8091-cd15a7ad385c';
 
 const config: ExpoConfig = {
   name: 'fastself.ai',
@@ -11,6 +13,9 @@ const config: ExpoConfig = {
   slug: 'fastselfai',
   scheme: 'fastself',
   version: '1.0.0',
+  // An update reaches only builds with the same version: raise `version` before any build with a native change (D-31).
+  runtimeVersion: { policy: 'appVersion' },
+  updates: { url: `https://u.expo.dev/${EAS_PROJECT_ID}` },
   orientation: 'portrait',
   icon: './assets/images/icon.png',
   userInterfaceStyle: 'dark',
@@ -82,8 +87,7 @@ const config: ExpoConfig = {
     ],
   ],
   experiments: { typedRoutes: true, reactCompiler: true },
-  // The EAS project on expo.dev: builds and the production env vars (EXPO_PUBLIC_SUPABASE_*) live there.
-  extra: { eas: { projectId: '7d792b08-4d45-4e35-8091-cd15a7ad385c' } },
+  extra: { eas: { projectId: EAS_PROJECT_ID } },
 };
 
 export default config;

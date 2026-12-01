@@ -5,16 +5,18 @@ Each person edits **only his own block** (D block here, A block at the bottom) s
 Log format, newest first, max 3 lines per task: `date time | task | result | next`.
 
 ## Now (updated by D at the 18:00 merge, after both blocks are in)
-- Day: Mon 23 Nov. Phase: T1 scaffold.
-- Open decisions: D-07 AI provider, D-24 store language, D-25 Apple team, D-28 bundle id, D-29 OTP email sender.
-- Blockers: none. Red tests: none.
-- Schedules: docs/team/DANILO.md, docs/team/ANDREJ.md.
+- Day: Tue 1 Dec. Week of 1–5 Dec: T28, T29, T32, T37, T38, T39. iOS 1.0.0 (1) Waiting for Review since 28 Nov.
+- Open decisions: D-30 sign-in, D-31 OTA, D-32 AI provider (rows written, A confirms), D-24, D-25.
+- Blockers: D is not logged in to EAS on the Mac. Red tests: none.
+- Schedules: docs/team/DANILO-UPDATED.md, docs/team/ANDREJ-UPDATED.md.
 
 ## D (Danilo): now and log
-- Now: iOS 1.0.0 (1) Waiting for Review since 28 Nov (manual release, no China). Next: merge PR from t/release-ios-signing, release after approval, revoke the ASC API key.
+- Now: T38 steps 1–3 done locally, not pushed. Next: T28 (14:00). Still open: release 1.0.0 after approval, revoke the ASC API key.
+- ZAHTJEV ZA A: privacy policy and store answers must mention the Expo update server (OS, project id, random token) before the first build with expo-updates.
 - ZAHTJEV ZA A: keep prod awake and `review@fastself.ai` working during review; keepalive must touch the DB.
 - Waiting for A: nothing.
 - Log:
+  - 2026-12-01 | T38 steps 1–3 | D-30..32 rows, expo-updates 58.0.23, runtimeVersion appVersion, updates.url, channels, PLATFORMS §6; verify green | A confirms rows, push 3 PRs, footer Wed
   - 2026-11-30 | welcome flicker | SkyBackground: stars and moon out of the fading layer, gradient+glow stack without opacity reset, test added; SkyBackground test, typecheck, lint green; iOS Simulator recording shows no flicker | A: Android check
   - 2026-11-28 | iOS submit | removed unused entitlements, support email info@fastselfai.com, Xcode build signed via ASC API key, upload, TestFlight check on iPhone ok (guest, login, delete), submitted | review result, PR
   - 2026-11-27 | release v1 fixes | on the iOS Simulator: blank sheets (delete was impossible), cut digits/titles, onboarding gap, sign-up password field fixed; sign-up, delete, sign-in, rating pass on local Supabase; app 1067, core 473, pgTAP 206, deno 68 | PR review, prod, TestFlight; full Maestro run still open
