@@ -23,6 +23,23 @@ export function stepFromSegment(segment: string | undefined): Step | null {
   return STEPS.find((s) => s === segment) ?? null;
 }
 
+/**
+ * Where the app starts. An install that finished onboarding before the safety gate existed (v1.0) sees only the safety
+ * step, once.
+ */
+export function startRoute(onboarded: boolean, safetyAcceptedAt: number | null): string {
+  if (!onboarded) return '/(onboarding)/welcome';
+  return safetyAcceptedAt === null ? '/(onboarding)/sigurnost?from=start' : '/(tabs)/danas';
+}
+
+/**
+ * True outside the five step flow: a returning sign in (`returning`) and the safety step shown on its own (`from`).
+ * No "Korak N od 5" there, and the safety step ends onboarding instead of going on to the next step.
+ */
+export function outsideSteps(params: { from?: string | string[]; returning?: string | string[] }): boolean {
+  return params.from !== undefined || params.returning === '1';
+}
+
 type FlowSettings = Pick<Settings, 'practices' | 'minor'>;
 
 export function hasPractice(practices: Practices): boolean {
