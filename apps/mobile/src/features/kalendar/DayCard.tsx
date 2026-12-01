@@ -1,7 +1,7 @@
 import { HIJRI_MONTHS, MONTHS_GEN, isoDate, julianDate, longDate, type DayPlan, type Settings } from '@fastself/core';
 import { router, type Href } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
-import { Caption, GlassCard, LinkButton, Pill, Text } from '@/components';
+import { Caption, GlassCard, LinkButton, Pill, PlateLists, Text } from '@/components';
 import { t } from '@/copy/sr';
 import type { LevelKey } from '@/theme/tokens';
 import { levelTitle } from '@/features/danas/model';
@@ -41,6 +41,9 @@ export function DayCard({ cell, settings }: Props) {
           <Caption>{plan.sub}</Caption>
         </View>
       )}
+      <View style={styles.plate} testID="selected-day-plate">
+        <PlateLists plan={plan} settings={settings} freeText={t('kal.plate.free')} />
+      </View>
       <LinkButton
         testID="btn-report-selected"
         label={t('kal.report')}
@@ -59,4 +62,5 @@ const styles = StyleSheet.create({
   card: { padding: 16, gap: 10 },
   reason: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   reasonText: { flex: 1, gap: 2 },
+  plate: { gap: 12 },
 });

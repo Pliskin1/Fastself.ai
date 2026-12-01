@@ -7,6 +7,7 @@ export default {
   'kal.cell.slavaSuffix': ', slava {name}',
   'kal.julian': 'po starom {date}',
   'kal.report': 'Prijavi grešku za ovaj dan',
+  'kal.plate.free': 'Za ovaj dan nema zabranjenih namirnica.',
   'kal.weekdays': 'Pon, Uto, Sri, Čet, Pet, Sub, Ned',
   'kal.legend.ramadan': 'Ramazan',
   'kal.legend.nafila': 'Dobrovoljni post',

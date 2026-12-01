@@ -114,7 +114,7 @@ Top to bottom (staggered entering, 60 ms):
 5. Complications: up to 3 glass circles, 104pt (`comp-moon`, `comp-julian`, `comp-hijri`, or the IF streak).
 6. If there is an exception today: a card "Danas ne postiš…" with `btn-undo-exception` "Ipak postim".
 7. **Plate card** "Danas na tanjiru": "Može" chips (check icon in the level ink) and "Ne može" chips (x icon, with an
-   "alergija" note for allergens). With no limits: "Danas nema ograničenja u hrani."
+   "alergija" note for allergens). With no limits: "Danas nema zabranjenih namirnica."
 8. Actions: `btn-what-to-eat` "Šta da jedem" (primary, pushes asistent) and `btn-why` "Zašto voda?" (secondary, toggles the receipt).
 9. **Why receipt** `why-receipt` (dashed glass):
    - Rows of reason, sub and pill.
@@ -149,7 +149,8 @@ Live behaviour:
   - accessibilityLabel "4. decembar, Riba dozvoljena, danas".
 - The month change slides the grid ±36pt with a fade.
 - Legend chips for the active practices.
-- Selected day card: the long date, "po starom" (orthodox), Hijri (Islamic), the result pill and reasons, plus
+- Selected day card: the long date, "po starom" (orthodox), Hijri (Islamic), the result pill and reasons, the plate
+  from Danas (`selected-day-plate`: "Može" and "Ne može" from `forbiddenFor`, or `kal.plate.free`), plus
   `btn-report-selected`.
 
 ## 4. Plan (`screen-plan`)

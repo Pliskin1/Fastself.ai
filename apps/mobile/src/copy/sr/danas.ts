@@ -33,7 +33,7 @@ export default {
   'danas.plate.yes': 'Može',
   'danas.plate.no': 'Ne može',
   'danas.plate.allergy': 'alergija',
-  'danas.plate.free': 'Danas nema ograničenja u hrani.',
+  'danas.plate.free': 'Danas nema zabranjenih namirnica.',
   'danas.whatToEat': 'Šta da jedem',
   'danas.why': 'Zašto {word}?',
   'danas.why.valid': 'Važi za danas',
