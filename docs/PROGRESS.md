@@ -11,12 +11,13 @@ Log format, newest first, max 3 lines per task: `date time | task | result | nex
 - Schedules: docs/team/DANILO-UPDATED.md, docs/team/ANDREJ-UPDATED.md.
 
 ## D (Danilo): now and log
-- Now: T38 steps 1–3 merged (PR #51–53), T39 done locally. Next: T28 (waits for A). Still open: release 1.0.0 after approval, revoke the ASC API key.
+- Now: T38 steps 1–3, T39 merged (PR #51–55). T28 in PR. Next: T38 step 4 (Wed). Still open: release 1.0.0 after approval, revoke the ASC API key.
 - For A: `version` is already 1.1.0 (T38); T37 ships in it, no further bump on Friday.
 - ZAHTJEV ZA A: privacy policy and store answers must mention the Expo update server (OS, project id, random token) before the first build with expo-updates.
 - ZAHTJEV ZA A: keep prod awake and `review@fastself.ai` working during review; keepalive must touch the DB.
 - Waiting for A: nothing.
 - Log:
+  - 2026-12-01 | T28 | root Stack.Protected on safetyAcceptedAt; skip and sign-in go to sigurnost; v1.0 installs see it once; gate tests; SCREENS §0–1, DATABASE §1 | simulator ok, D walked the 5 steps by hand; Maestro 01 did not run: `clearState` opens the Expo launcher (fix in T32). A may edit AccountFlow.tsx (untouched)
   - 2026-12-01 | T39 | Kalendar day card lists allowed and not allowed (shared PlateLists, also used by Danas), crabs and molluscs under Može, free-day text; verify green | push, simulator check; T28 blocked on A
   - ZAHTJEV ZA A: nominative category labels (chips read "ribu").
   - Known (D): exception day card shows fasting reasons next to "Mrsno", exception title says "Danas"; long chips at the largest font unchecked.

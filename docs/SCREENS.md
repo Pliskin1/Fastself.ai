@@ -8,7 +8,10 @@ The prototype was built at 390×844 points. Map px 1:1 to pt. Text keys are in `
 ## 0. Navigation map (Expo Router, `apps/mobile/src/app`)
 ```
 _layout.tsx            Stack (headerShown false) over <SkyBackground/>; providers; fonts; db
-index.tsx              → /(onboarding)/welcome if !settings.onboarded else /(tabs)/danas
+index.tsx              → /(onboarding)/welcome if !settings.onboarded; sigurnost?from=start if the safety step is not
+                       passed (settings.safetyAcceptedAt null); else /(tabs)/danas
+                       Safety gate: until it is passed, only index, (onboarding), uslovi, privatnost and dev open
+                       (Stack.Protected in _layout). List every new route there.
 (onboarding)/_layout   Stack; custom header with back + "Korak N od 5" + progress bar (hidden on welcome)
   welcome  prakse  alergije  sigurnost  dozvole  nalog
 (tabs)/_layout         NativeTabs: danas (sun.horizon), kalendar (calendar), plan (list.bullet), tajmer (timer), profil (person.crop.circle)
@@ -20,7 +23,7 @@ dev                    only if __DEV__: demo date/time, presets, reset, schedule
 ```
 Dev deep link (only in `__DEV__`, used by Maestro): `fastself://dev?reset=1&preset=<id>&date=YYYY-MM-DD&time=HH:MM&tab=<tab>`.
 All params are optional. `reset=1` wipes local data. `preset` sets practices, city Podgorica, allergies empty and
-`onboarded=true`: `orthodox-if` (orthodox + IF 16:8), `orthodox`, `ramadan-nafila`, `ramadan-if` (IF 16:8), `if14`
+`onboarded=true`, and passes the safety step: `orthodox-if` (orthodox + IF 16:8), `orthodox`, `ramadan-nafila`, `ramadan-if` (IF 16:8), `if14`
 (IF 14:10 only). `date` and `time` set the dev clock (it keeps ticking from there). `tab` opens that tab.
 Native push and sheet transitions provide the parallax and card-stack effects. Do not rebuild them in JS.
 
@@ -73,6 +76,7 @@ Steps slide in from the right going forward and from the left going back (Reanim
 - If any is on, show a status note: the minor text or the general text (COPY).
 - A "fastself.ai nije medicinska aplikacija" card. CTA "Razumijem, nastavi".
 - These answers are stored **only** in the local `safety` table and are never synced.
+- The CTA calls `acceptSafety()`. An onboarded install without it (v1.0) sees only this step: no "Korak", then Danas.
 
 1.5 **dozvole** (`screen-ob-dozvole`)
 - If ramadan or nafila: a city card with "Koristi moju lokaciju" (`btn-location`).
@@ -82,7 +86,8 @@ Steps slide in from the right going forward and from the left going back (Reanim
 - Reminders card: `btn-notif` requests notification permission. The button turns teal "Podsjetnici su uključeni" when granted.
 - Both permissions are optional. CTA "Nastavi" always works.
 
-1.6 **nalog** (`screen-ob-nalog`; shared `AccountFlow`, also used by the push screen `nalog`). States:
+1.6 **nalog** (`screen-ob-nalog`; shared `AccountFlow`, also used by the push screen `nalog`). While the safety step is
+not passed, finishing here (sign-in or skip) opens sigurnost first. States:
 - start:
   - Title, sub (returning vs new) and 3 check bullets (new user only).
   - The native `AppleAuthenticationButton` (type CONTINUE, style WHITE, cornerRadius 28, height 56).

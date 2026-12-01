@@ -1,10 +1,11 @@
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Body, GlassCard, Switch, Title } from '@/components';
 import { t } from '@/copy/sr';
 import { safety, type SafetyKey } from '@/db/repo/safety';
-import { goNext, minorPatch, OnboardingScreen } from '@/features/onboarding';
-import { useSettings, useUpdateSettings } from '@/hooks';
+import { finishOnboarding, goNext, minorPatch, OnboardingScreen, outsideSteps } from '@/features/onboarding';
+import { acceptSafety, useSettings, useUpdateSettings } from '@/hooks';
 
 const ROWS: { key: SafetyKey; testID: string }[] = [
   { key: 'preg', testID: 'sw-preg' },
@@ -16,6 +17,7 @@ const ROWS: { key: SafetyKey; testID: string }[] = [
 export default function ObSigurnostScreen() {
   const settings = useSettings();
   const update = useUpdateSettings();
+  const params = useLocalSearchParams<{ from?: string }>();
   const [local, setLocal] = useState(() => safety.all());
   const value = (key: SafetyKey) => (key === 'minor' ? settings.minor : local[key]);
   const anyOn = ROWS.some((r) => value(r.key));
@@ -29,13 +31,19 @@ export default function ObSigurnostScreen() {
     setLocal((prev) => ({ ...prev, [key]: on }));
   };
 
+  const accept = () => {
+    acceptSafety();
+    if (settings.onboarded || outsideSteps(params)) finishOnboarding();
+    else goNext('sigurnost');
+  };
+
   return (
     <OnboardingScreen
       testID="screen-ob-sigurnost"
       title={t('sigurnost.title')}
       sub={t('sigurnost.sub')}
       cta={t('sigurnost.cta')}
-      onNext={() => goNext('sigurnost')}
+      onNext={accept}
     >
       <GlassCard contentStyle={styles.rows}>
         {ROWS.map(({ key, testID }) => (
