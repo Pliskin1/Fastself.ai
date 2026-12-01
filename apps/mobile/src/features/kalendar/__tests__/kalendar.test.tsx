@@ -1,3 +1,4 @@
+import { toDayNum } from '@fastself/core';
 import { fireEvent, render, screen, within } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import KalendarScreen from '@/app/(tabs)/kalendar';
@@ -73,6 +74,63 @@ describe('Kalendar', () => {
     expect(router.push).toHaveBeenCalledWith({
       pathname: '/(sheets)/prijava-greske',
       params: { date: '2026-12-04', context: 'kalendar' },
+    });
+  });
+
+  describe('plate of the selected day', () => {
+    const plate = () => within(screen.getByTestId('selected-day-plate'));
+    const labels = (testID: 'plate-yes' | 'plate-no') => {
+      const list = within(plate().getByTestId(testID));
+      return (name: string) => list.queryByLabelText(name);
+    };
+    const expectSplit = (allowed: string[], forbidden: string[]) => {
+      expect(plate().getByText('Može')).toBeTruthy();
+      expect(plate().getByText('Ne može')).toBeTruthy();
+      for (const name of allowed) {
+        expect(labels('plate-yes')(name)).toBeTruthy();
+        expect(labels('plate-no')(name)).toBeNull();
+      }
+      for (const name of forbidden) {
+        expect(labels('plate-no')(name)).toBeTruthy();
+        expect(labels('plate-yes')(name)).toBeNull();
+      }
+    };
+
+    it('15.3.2027, voda: no oil, fish, dairy, meat or wine', async () => {
+      await open('2027-03-15T10:00', { strictness: 'voda' });
+      expectSplit(['povrće', 'voće', 'med'], ['meso', 'mliječne proizvode', 'jaja', 'ribu', 'ulje', 'vino']);
+    });
+
+    it('2.12.2026, ulje: oil and wine yes, fish, dairy and meat no', async () => {
+      await open('2026-12-02T16:30');
+      expectSplit(['ulje', 'vino', 'povrće'], ['meso', 'mliječne proizvode', 'jaja', 'ribu']);
+    });
+
+    it('4.12.2026, riba, selected ahead of time: fish and oil yes, dairy and meat no', async () => {
+      await open('2026-12-02T16:30');
+      await fireEvent.press(screen.getByTestId('cal-2026-12-04'));
+      expectSplit(['ribu', 'ulje'], ['meso', 'mliječne proizvode', 'jaja']);
+    });
+
+    it('7.1.2027, mrsno: says there are no limits, without lists or the word Danas', async () => {
+      await open('2027-01-07T10:00');
+      expect(plate().getByText('Za ovaj dan nema ograničenja u hrani.')).toBeTruthy();
+      expect(plate().queryByText('Može')).toBeNull();
+      expect(plate().queryByText('Ne može')).toBeNull();
+      expect(screen.queryByText('Danas na tanjiru')).toBeNull();
+      expect(screen.queryByText('Danas nema ograničenja u hrani.')).toBeNull();
+    });
+
+    it('marks an allergy in words, also on a mrsno day', async () => {
+      await open('2027-01-07T10:00', { allergies: ['kikiriki'] });
+      expectSplit(['meso', 'ribu'], ['kikiriki (alergija)']);
+    });
+
+    it('a past exception day lifts the fasting limits', async () => {
+      await open('2026-12-04T10:00', { exceptions: { [toDayNum(2026, 12, 2)]: 'zdravlje' } });
+      await fireEvent.press(screen.getByTestId('cal-2026-12-02'));
+      expect(plate().getByText('Za ovaj dan nema ograničenja u hrani.')).toBeTruthy();
+      expect(plate().queryByText('Ne može')).toBeNull();
     });
   });
 });

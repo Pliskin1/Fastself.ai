@@ -149,7 +149,8 @@ Live behaviour:
   - accessibilityLabel "4. decembar, Riba dozvoljena, danas".
 - The month change slides the grid ±36pt with a fade.
 - Legend chips for the active practices.
-- Selected day card: the long date, "po starom" (orthodox), Hijri (Islamic), the result pill and reasons, plus
+- Selected day card: the long date, "po starom" (orthodox), Hijri (Islamic), the result pill and reasons, the plate
+  from Danas (`selected-day-plate`: "Može" and "Ne može" from `forbiddenFor`, or `kal.plate.free`), plus
   `btn-report-selected`.
 
 ## 4. Plan (`screen-plan`)

@@ -6,6 +6,7 @@ export { Switch } from './Switch';
 export { Segmented } from './Segmented';
 export { Choice } from './Choice';
 export { Chip } from './Chip';
+export { PlateLists } from './PlateLists';
 export { Pill } from './Pill';
 export { Icon } from './Icon';
 export { ScreenScroll } from './ScreenScroll';

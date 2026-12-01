@@ -252,6 +252,7 @@ reference; when this file and the prototype differ, this file wins.
 | kal.cell.todaySuffix | , danas |
 | kal.julian | po starom {date} |
 | kal.report | Prijavi grešku za ovaj dan |
+| kal.plate.free | Za ovaj dan nema ograničenja u hrani. |
 | kal.weekdays | Pon, Uto, Sri, Čet, Pet, Sub, Ned |
 | plan.title | Plan |
 | plan.range.7 / 30 | 7 dana / 30 dana |

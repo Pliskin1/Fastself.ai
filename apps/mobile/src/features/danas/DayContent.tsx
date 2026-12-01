@@ -1,6 +1,4 @@
 import {
-  CATEGORY_LABEL,
-  forbiddenFor,
   HIJRI_MONTHS,
   isoDate,
   julianDate,
@@ -8,35 +6,30 @@ import {
   moonPath,
   moonPhase,
   RULE_PACK_VERSION,
-  type Category,
   type DayPlan,
   type Settings,
 } from '@fastself/core';
 import { router, type Href } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
-import { Body, Caption, Chip, GlassCard, LinkButton, Pill, SecondaryButton, Text, Title, useToast } from '@/components';
+import {
+  Body,
+  Caption,
+  GlassCard,
+  LinkButton,
+  Pill,
+  PlateLists,
+  SecondaryButton,
+  Text,
+  Title,
+  useToast,
+} from '@/components';
 import { t } from '@/copy/sr';
 import { useUpdateSettings } from '@/hooks';
 import { font } from '@/theme/fonts';
 import { color } from '@/theme/tokens';
 import type { DialModel } from './model';
 import { levelTitle, wordFor } from './model';
-
-const YES: Category[] = [
-  'povrce',
-  'voce',
-  'mahunarke',
-  'zitarice',
-  'orasasto',
-  'ulje',
-  'riba',
-  'mlijecno',
-  'jaja',
-  'meso',
-  'med',
-  'vino',
-];
 
 export function Legend({ model }: { model: DialModel }) {
   if (!model.legend) return null;
@@ -126,32 +119,10 @@ export function ExceptionCard({ plan, settings }: { plan: DayPlan; settings: Set
 }
 
 export function PlateCard({ plan, settings }: { plan: DayPlan; settings: Settings }) {
-  const forbidden = forbiddenFor(plan, settings);
-  const noKeys = Object.keys(forbidden) as Category[];
-  const yes = YES.filter((c) => !forbidden[c]);
   return (
     <GlassCard contentStyle={styles.card} testID="plate-card">
       <Title>{t('danas.plate.title')}</Title>
-      {noKeys.length === 0 ? (
-        <Body tone="mist">{t('danas.plate.free')}</Body>
-      ) : (
-        <>
-          <Caption>{t('danas.plate.yes')}</Caption>
-          <View style={styles.chips}>
-            {yes.map((c) => (
-              <Chip key={c} variant="yes" label={CATEGORY_LABEL[c]} />
-            ))}
-          </View>
-          <Caption>{t('danas.plate.no')}</Caption>
-          <View style={styles.chips}>
-            {noKeys.map((c) => {
-              const name = CATEGORY_LABEL[c];
-              const allergy = forbidden[c]?.src === 'alergija';
-              return <Chip key={c} variant="no" label={allergy ? `${name} (${t('danas.plate.allergy')})` : name} />;
-            })}
-          </View>
-        </>
-      )}
+      <PlateLists plan={plan} settings={settings} freeText={t('danas.plate.free')} />
     </GlassCard>
   );
 }
@@ -230,7 +201,6 @@ const styles = StyleSheet.create({
   compNumber: { fontFamily: font.serif, fontSize: 30, lineHeight: 44, color: color.paper },
   compText: { textAlign: 'center', fontSize: 12, lineHeight: 15 },
   card: { padding: 16, gap: 12 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   actions: { gap: 10 },
   dashed: { borderStyle: 'dashed' },
   reason: { flexDirection: 'row', alignItems: 'center', gap: 12 },

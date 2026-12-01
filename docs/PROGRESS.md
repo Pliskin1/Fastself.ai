@@ -11,12 +11,14 @@ Log format, newest first, max 3 lines per task: `date time | task | result | nex
 - Schedules: docs/team/DANILO-UPDATED.md, docs/team/ANDREJ-UPDATED.md.
 
 ## D (Danilo): now and log
-- Now: T38 steps 1–3 done locally, not pushed. Next: T28 (14:00). Still open: release 1.0.0 after approval, revoke the ASC API key.
+- Now: T38 steps 1–3 merged (PR #51–53), T39 done locally. Next: T28 (waits for A). Still open: release 1.0.0 after approval, revoke the ASC API key.
 - For A: `version` is already 1.1.0 (T38); T37 ships in it, no further bump on Friday.
 - ZAHTJEV ZA A: privacy policy and store answers must mention the Expo update server (OS, project id, random token) before the first build with expo-updates.
 - ZAHTJEV ZA A: keep prod awake and `review@fastself.ai` working during review; keepalive must touch the DB.
 - Waiting for A: nothing.
 - Log:
+  - 2026-12-01 | T39 | Kalendar day card lists allowed and not allowed (shared PlateLists, also used by Danas); verify green | push, simulator check; T28 blocked on A
+  - ZAHTJEV ZA A: nominative category labels (chips read "ribu"); wording for time-only fasts (Ramadan day says no food limits); exception title says "Danas" on other days.
   - 2026-12-01 | T38 steps 1–3 | D-30..32 rows, expo-updates 58.0.23, runtimeVersion appVersion, updates.url, channels, version 1.1.0, PLATFORMS §6; verify green | A confirms rows, push 3 PRs, footer Wed
   - 2026-11-30 | welcome flicker | SkyBackground: stars and moon out of the fading layer, gradient+glow stack without opacity reset, test added; SkyBackground test, typecheck, lint green; iOS Simulator recording shows no flicker | A: Android check
   - 2026-11-28 | iOS submit | removed unused entitlements, support email info@fastselfai.com, Xcode build signed via ASC API key, upload, TestFlight check on iPhone ok (guest, login, delete), submitted | review result, PR
