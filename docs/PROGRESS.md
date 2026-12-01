@@ -12,11 +12,12 @@ Log format, newest first, max 3 lines per task: `date time | task | result | nex
 
 ## D (Danilo): now and log
 - Now: T38 steps 1–3 done locally, not pushed. Next: T28 (14:00). Still open: release 1.0.0 after approval, revoke the ASC API key.
+- For A: `version` is already 1.1.0 (T38); T37 ships in it, no further bump on Friday.
 - ZAHTJEV ZA A: privacy policy and store answers must mention the Expo update server (OS, project id, random token) before the first build with expo-updates.
 - ZAHTJEV ZA A: keep prod awake and `review@fastself.ai` working during review; keepalive must touch the DB.
 - Waiting for A: nothing.
 - Log:
-  - 2026-12-01 | T38 steps 1–3 | D-30..32 rows, expo-updates 58.0.23, runtimeVersion appVersion, updates.url, channels, PLATFORMS §6; verify green | A confirms rows, push 3 PRs, footer Wed
+  - 2026-12-01 | T38 steps 1–3 | D-30..32 rows, expo-updates 58.0.23, runtimeVersion appVersion, updates.url, channels, version 1.1.0, PLATFORMS §6; verify green | A confirms rows, push 3 PRs, footer Wed
   - 2026-11-30 | welcome flicker | SkyBackground: stars and moon out of the fading layer, gradient+glow stack without opacity reset, test added; SkyBackground test, typecheck, lint green; iOS Simulator recording shows no flicker | A: Android check
   - 2026-11-28 | iOS submit | removed unused entitlements, support email info@fastselfai.com, Xcode build signed via ASC API key, upload, TestFlight check on iPhone ok (guest, login, delete), submitted | review result, PR
   - 2026-11-27 | release v1 fixes | on the iOS Simulator: blank sheets (delete was impossible), cut digits/titles, onboarding gap, sign-up password field fixed; sign-up, delete, sign-in, rating pass on local Supabase; app 1067, core 473, pgTAP 206, deno 68 | PR review, prod, TestFlight; full Maestro run still open

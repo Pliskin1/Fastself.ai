@@ -12,7 +12,7 @@ const config: ExpoConfig = {
   owner: 'pliskin1s-team',
   slug: 'fastselfai',
   scheme: 'fastself',
-  version: '1.0.0',
+  version: '1.1.0',
   // An update reaches only builds with the same version: raise `version` before any build with a native change (D-31).
   runtimeVersion: { policy: 'appVersion' },
   updates: { url: `https://u.expo.dev/${EAS_PROJECT_ID}` },
