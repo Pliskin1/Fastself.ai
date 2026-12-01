@@ -2,7 +2,7 @@ import { dayPlan, nextDays, rangeStats, toDayNum } from '@fastself/core';
 import { act, renderHook } from '@testing-library/react-native';
 import { AppState } from 'react-native';
 import { dayMarks } from '@/db/repo';
-import { useDayPlan, useNow, useRange, useSettings, useToday, useUpdateSettings } from '@/hooks';
+import { acceptSafety, useDayPlan, useNow, useRange, useSettings, useToday, useUpdateSettings } from '@/hooks';
 import { freezeClock, setDevClock } from '@/lib/clock';
 import { getSettings, updateSettings } from '@/store/settings';
 import { at, fixtureSettings, installTestDb } from '@/test/utils';
@@ -49,6 +49,18 @@ describe('useSettings and useUpdateSettings', () => {
     expect(getSettings().ifPlan).toBe(14);
     await writer.rerender(undefined);
     expect(writer.result.current).toBe(update); // the function is stable across renders
+  });
+
+  it('acceptSafety re-renders every reader with the time the safety step was passed', async () => {
+    start(fixtureSettings({ onboarded: false, safetyAcceptedAt: null }));
+    const reader = await renderHook(() => useSettings());
+    expect(reader.result.current.safetyAcceptedAt).toBeNull();
+
+    await act(async () => acceptSafety());
+
+    expect(reader.result.current.safetyAcceptedAt).toBe(at('2026-12-02T16:30'));
+    expect(getSettings().safetyAcceptedAt).toBe(at('2026-12-02T16:30'));
+    expect(reader.result.current.onboarded).toBe(false); // passing the safety step does not end onboarding
   });
 });
 

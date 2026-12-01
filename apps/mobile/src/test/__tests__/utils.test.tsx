@@ -41,6 +41,9 @@ describe('at', () => {
   });
 });
 
+/** The moment every fixture user passed the safety step. */
+const SAFETY_PASSED = at('2026-11-23T09:00');
+
 describe('fixtureSettings', () => {
   it('defaults to the conditions of the golden tables: onboarded, Podgorica, MWL, offsets 0, no practices', () => {
     expect(fixtureSettings()).toEqual({
@@ -48,7 +51,14 @@ describe('fixtureSettings', () => {
       prayerMethod: 'mwl',
       onboarded: true,
       reminders: DEFAULT_REMINDERS,
+      safetyAcceptedAt: SAFETY_PASSED,
     });
+  });
+
+  it('has the safety step passed, unless the patch says otherwise', () => {
+    expect(fixtureSettings({ orthodox: true }).safetyAcceptedAt).toBe(SAFETY_PASSED);
+    expect(fixtureSettings({ safetyAcceptedAt: null }).safetyAcceptedAt).toBeNull();
+    expect(fixtureSettings({ safetyAcceptedAt: at('2026-12-02T16:30') }).safetyAcceptedAt).toBe(at('2026-12-02T16:30'));
   });
 
   it('takes practice flags at the top level and any other setting as it is', () => {
@@ -87,6 +97,7 @@ describe('withProviders', () => {
   it('writes the settings to the test database, like the app does', () => {
     withProviders(<Probe />, { settings: fixtureSettings({ ramadan: true, city: 'plav' }) });
     expect(kvGet(getDb(), 'onboarded')).toBe('1');
+    expect(kvGet(getDb(), 'safety_accepted_at')).toBe(String(SAFETY_PASSED));
     expect(JSON.parse(kvGet(getDb(), 'settings') ?? '{}')).toMatchObject({ city: 'plav' });
     expect(getDb().all("SELECT active FROM practices WHERE practice = 'ramadan'")).toEqual([{ active: 1 }]);
   });
@@ -102,8 +113,21 @@ describe('withProviders', () => {
     expect(Math.abs(nowMs() - Date.now())).toBeLessThan(1000); // the clock runs again
   });
 
-  it('accepts plain core settings and treats them as onboarded', () => {
+  it('accepts plain core settings and treats them as onboarded, with the safety step passed', () => {
     withProviders(<Probe />, { settings: { ...DEFAULT_SETTINGS, city: 'bar' } });
-    expect(getSettings()).toEqual({ ...DEFAULT_SETTINGS, city: 'bar', onboarded: true, reminders: DEFAULT_REMINDERS });
+    expect(getSettings()).toEqual({
+      ...DEFAULT_SETTINGS,
+      city: 'bar',
+      onboarded: true,
+      reminders: DEFAULT_REMINDERS,
+      safetyAcceptedAt: SAFETY_PASSED,
+    });
+  });
+
+  it('starts before the safety step when the settings say so', () => {
+    withProviders(<Probe />, { settings: fixtureSettings({ onboarded: false, safetyAcceptedAt: null }) });
+    expect(getSettings().onboarded).toBe(false);
+    expect(getSettings().safetyAcceptedAt).toBeNull();
+    expect(kvGet(getDb(), 'safety_accepted_at')).toBeNull();
   });
 });

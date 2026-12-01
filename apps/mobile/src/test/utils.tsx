@@ -29,9 +29,13 @@ export function at(isoLocal: string): number {
   return epochMs;
 }
 
+/** When the test user passed the safety step: a fixed time before every date the tests use. */
+const SAFETY_ACCEPTED_AT = at('2026-11-23T09:00');
+
 /**
- * Settings for a test: onboarded, no practices, Podgorica, MWL, offsets 0 (the conditions of the golden tables in
- * docs/TESTING.md §3.5), changed by the patch.
+ * Settings for a test: onboarded, safety step passed, no practices, Podgorica, MWL, offsets 0 (the conditions of the
+ * golden tables in docs/TESTING.md §3.5), changed by the patch. For a user who has not passed the safety step pass
+ * `safetyAcceptedAt: null`; `onboarded: false` alone does not clear it.
  */
 export function fixtureSettings(patch: FixturePatch = {}): AppSettings {
   const { orthodox, ramadan, nafila, ifOn, practices, ...rest } = patch;
@@ -44,6 +48,7 @@ export function fixtureSettings(patch: FixturePatch = {}): AppSettings {
     ...DEFAULT_SETTINGS,
     prayerMethod: 'mwl',
     onboarded: true,
+    safetyAcceptedAt: SAFETY_ACCEPTED_AT,
     reminders: { ...DEFAULT_REMINDERS },
     ...rest,
     practices: merged,
@@ -64,7 +69,8 @@ export function installTestDb(): Db {
 
 /**
  * Wraps a screen for `render()`. Each call starts from a fresh database holding `settings` (default
- * `fixtureSettings()`), and stops the app clock at `now` (default: the real, running clock).
+ * `fixtureSettings()`), and stops the app clock at `now` (default: the real, running clock). Plain core settings
+ * count as onboarded with the safety step passed.
  *
  *   await render(withProviders(<Danas />, { settings: fixtureSettings({ orthodox: true }), now: at('2026-12-02T16:30') }));
  */
@@ -73,7 +79,11 @@ export function withProviders(
   options: { settings?: Settings | AppSettings; now?: number } = {},
 ): ReactElement {
   installTestDb();
-  updateSettings({ onboarded: true, ...(options.settings ?? fixtureSettings()) });
+  updateSettings({
+    onboarded: true,
+    safetyAcceptedAt: SAFETY_ACCEPTED_AT,
+    ...(options.settings ?? fixtureSettings()),
+  });
   freezeClock(options.now ?? null);
   return <SafeAreaProvider initialMetrics={METRICS}>{el}</SafeAreaProvider>;
 }

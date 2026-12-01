@@ -57,6 +57,7 @@ const LAST_SYNC = '1777777777777';
 const SHOP_ITEM = 'kupovina-test-stavka';
 const GONE_SESSION = 'gone-session-0000-4000-8000-000000000001';
 const NOW = at('2026-12-02T00:30'); // 1 Dec 23:30 UTC: the file name must use the Podgorica date
+const SAFETY_ACCEPTED = at('2026-11-30T21:15');
 
 let db: Db;
 
@@ -64,6 +65,7 @@ let db: Db;
 function seed(): void {
   updateSettings({
     onboarded: true,
+    safetyAcceptedAt: SAFETY_ACCEPTED,
     practices: { orthodox: true, ramadan: false, nafila: false, ifOn: true },
     strictness: 'ulje',
     allergies: ['gluten', 'mlijecno'],
@@ -134,6 +136,7 @@ describe('buildExport', () => {
     expect(out.settings.customAvoid).toEqual(['kivi']);
     expect(out.settings.practices).toEqual({ orthodox: true, ramadan: false, nafila: false, ifOn: true });
     expect(out.settings.safety).toEqual({ preg: true, diab: true, ed: false, minor: false });
+    expect(out.settings.safetyAcceptedAt).toBe(SAFETY_ACCEPTED);
     expect(out.day_marks).toEqual([
       expect.objectContaining({ day: '2026-12-03', kind: 'exception', reason: 'putovanje' }),
     ]);
@@ -184,6 +187,7 @@ describe('buildExport', () => {
     expect(out.practices).toEqual([]);
     expect(out.meal_plans).toEqual([]);
     expect(out.settings.safety).toEqual({ preg: false, diab: false, ed: false, minor: false });
+    expect(out.settings.safetyAcceptedAt).toBeNull();
   });
 });
 

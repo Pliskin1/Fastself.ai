@@ -2,8 +2,9 @@ import { DEFAULT_REMINDERS, DEFAULT_SETTINGS, toDayNum } from '@fastself/core';
 import { setDb } from '@/db';
 import { kvGet, kvSet } from '@/db/repo/kv';
 import type { AppSettings, Db } from '@/db/types';
-import { getSettings, rehydrateSettings, resetLocalData, updateSettings } from '@/store/settings';
-import { installTestDb } from '@/test/utils';
+import { freezeClock, setDevClock } from '@/lib/clock';
+import { acceptSafety, getSettings, rehydrateSettings, resetLocalData, updateSettings } from '@/store/settings';
+import { at, installTestDb } from '@/test/utils';
 
 const DEC_2 = toDayNum(2026, 12, 2);
 const FEB_8 = toDayNum(2027, 2, 8);
@@ -27,6 +28,15 @@ const FULL: AppSettings = {
   nafilaDays: { [NOV_30]: true },
   onboarded: true,
   reminders: { evening: false, ramadan: true, window: false, ifEnd: true },
+  safetyAcceptedAt: at('2026-11-30T21:15'),
+};
+
+/** What a new install reads: the defaults, not onboarded, the safety step not passed. */
+const FRESH: AppSettings = {
+  ...DEFAULT_SETTINGS,
+  onboarded: false,
+  reminders: DEFAULT_REMINDERS,
+  safetyAcceptedAt: null,
 };
 
 /** An app restart: memory is gone, the same database is opened and read again. */
@@ -39,9 +49,9 @@ function restart(db: Db): AppSettings {
 const rows = <T>(db: Db, sql: string): T[] => db.all<T>(sql);
 
 describe('settings persistence', () => {
-  it('a fresh install has the default settings and is not onboarded', () => {
+  it('a fresh install has the default settings, is not onboarded and has not passed the safety step', () => {
     installTestDb();
-    expect(getSettings()).toEqual({ ...DEFAULT_SETTINGS, onboarded: false, reminders: DEFAULT_REMINDERS });
+    expect(getSettings()).toEqual(FRESH);
   });
 
   it('the reminder switches are stored on the phone and survive a restart', () => {
@@ -91,6 +101,7 @@ describe('settings persistence', () => {
       ramadanShift: 1,
     });
     expect(kvGet(db, 'onboarded')).toBe('1');
+    expect(kvGet(db, 'safety_accepted_at')).toBe(String(at('2026-11-30T21:15')));
     expect(
       rows<{ practice: string; active: number; settings: string }>(
         db,
@@ -191,10 +202,8 @@ describe('settings persistence', () => {
       "INSERT INTO day_marks (id, day, kind, reason, updated_at) VALUES ('d1', 'yesterday', 'exception', 'zdravlje', 1)",
     );
     expect(restart(db)).toEqual({
-      ...DEFAULT_SETTINGS,
+      ...FRESH,
       practices: { ...DEFAULT_SETTINGS.practices, orthodox: true, ifOn: true },
-      onboarded: false,
-      reminders: DEFAULT_REMINDERS,
     });
 
     kvSet(db, 'settings', '{"city":"atlantida","prayerMethod":"mwl","offsets":"x","ramadanShift":1}');
@@ -252,5 +261,117 @@ describe('settings persistence', () => {
       { id: 'b', settings: '{"ifPlan":16}' },
     ]);
     expect(restart(db).ifPlan).toBe(16);
+  });
+});
+
+describe('safety acceptance (kv safety_accepted_at)', () => {
+  const ACCEPTED = at('2026-12-02T16:30');
+
+  afterEach(() => {
+    freezeClock(null);
+    setDevClock(null);
+    jest.useRealTimers();
+  });
+
+  it('acceptSafety stores the app time on the phone and it survives a restart', () => {
+    const db = installTestDb();
+    freezeClock(ACCEPTED);
+
+    acceptSafety();
+
+    expect(getSettings().safetyAcceptedAt).toBe(ACCEPTED);
+    expect(kvGet(db, 'safety_accepted_at')).toBe(String(ACCEPTED));
+    expect(restart(db).safetyAcceptedAt).toBe(ACCEPTED);
+  });
+
+  it('acceptSafety follows the dev clock, not the real time', () => {
+    installTestDb();
+    jest.useFakeTimers({ now: Date.UTC(2026, 10, 24, 9, 0, 0) });
+    setDevClock('2027-02-08T17:06');
+
+    acceptSafety();
+
+    expect(getSettings().safetyAcceptedAt).toBe(at('2027-02-08T17:06'));
+  });
+
+  it('accepting again records the later time', () => {
+    const db = installTestDb();
+    freezeClock(ACCEPTED);
+    acceptSafety();
+    freezeClock(ACCEPTED + 60_000);
+    acceptSafety();
+    expect(restart(db).safetyAcceptedAt).toBe(ACCEPTED + 60_000);
+  });
+
+  it('changes nothing else in the settings', () => {
+    const db = installTestDb();
+    updateSettings({ ...FULL, safetyAcceptedAt: null });
+    freezeClock(ACCEPTED);
+    acceptSafety();
+    expect(restart(db)).toEqual({ ...FULL, safetyAcceptedAt: ACCEPTED });
+  });
+
+  it('no backfill: an install onboarded before the key existed reads as not accepted', () => {
+    const db = installTestDb();
+    kvSet(db, 'onboarded', '1');
+    kvSet(db, 'settings', '{"city":"bar","prayerMethod":"mwl","offsets":{"fajr":0,"maghrib":0},"ramadanShift":0}');
+
+    const settings = restart(db);
+
+    expect(settings.onboarded).toBe(true);
+    expect(settings.city).toBe('bar');
+    expect(settings.safetyAcceptedAt).toBeNull();
+    expect(kvGet(db, 'safety_accepted_at')).toBeNull(); // reading it does not write it
+  });
+
+  it.each(['', '0', '-5', '12.5', 'yes', 'null', '1e12', ' 1780000000000', '99999999999999999999'])(
+    'a stored value that is not a positive whole number of ms (%j) reads as not accepted',
+    (stored) => {
+      const db = installTestDb();
+      kvSet(db, 'safety_accepted_at', stored);
+      expect(restart(db).safetyAcceptedAt).toBeNull();
+    },
+  );
+
+  it('setting it back to null removes the key', () => {
+    const db = installTestDb();
+    freezeClock(ACCEPTED);
+    acceptSafety();
+    updateSettings({ safetyAcceptedAt: null });
+    expect(kvGet(db, 'safety_accepted_at')).toBeNull();
+    expect(restart(db).safetyAcceptedAt).toBeNull();
+  });
+
+  it('wiping the phone clears it, so the safety step is shown again', () => {
+    const db = installTestDb();
+    updateSettings({ onboarded: true });
+    acceptSafety();
+
+    resetLocalData();
+
+    expect(getSettings()).toEqual(FRESH);
+    expect(kvGet(db, 'safety_accepted_at')).toBeNull();
+  });
+
+  it('stays on the phone: nothing is queued for sync and the profile row is not touched', () => {
+    const db = installTestDb();
+    // A signed-in user with every sync consent on: any syncable write would land in the outbox.
+    kvSet(db, 'auth_user_id', 'user-1');
+    kvSet(db, 'consent_sync_practices', '1');
+    kvSet(db, 'consent_sync_allergies', '1');
+    kvSet(db, 'consent_sync_history', '1');
+    updateSettings({ city: 'bar', allergies: ['gluten'] });
+    db.run("UPDATE kv SET updated_at = 1 WHERE key = 'settings'"); // so that any later write to the row shows
+    const profile = db.first("SELECT value, updated_at FROM kv WHERE key = 'settings'");
+    const queued = rows(db, 'SELECT tbl, row_id FROM outbox');
+    expect(queued).toHaveLength(1); // the allergy: the outbox is live in this setup
+
+    freezeClock(ACCEPTED);
+    acceptSafety();
+
+    expect(rows(db, 'SELECT tbl, row_id FROM outbox')).toEqual(queued);
+    // Sync sends the profile when this row's updated_at moves (src/sync/state.ts), so it must stay as it was.
+    expect(db.first("SELECT value, updated_at FROM kv WHERE key = 'settings'")).toEqual(profile);
+    expect(JSON.stringify(profile)).not.toContain('safety');
   });
 });

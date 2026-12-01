@@ -3,12 +3,13 @@ import type { AllergenId, DayNum, ExceptionReason, Settings } from '@fastself/co
 import { newId } from '../ids';
 import { enqueue } from '../outbox';
 import type { AppSettings, Db } from '../types';
-import { kvGet, kvSet } from './kv';
+import { kvDelete, kvGet, kvSet } from './kv';
 
 // Where each part of Settings lives (docs/DATABASE.md §1). Every field has exactly one home:
 //   kv 'settings'   city, prayerMethod, offsets, ramadanShift (the profile part)
 //   kv 'onboarded'  onboarded
 //   kv 'reminders'  the reminder switches (local only, never synced)
+//   kv 'safety_accepted_at'  safetyAcceptedAt in epoch ms; no row until the step is passed (local only, never synced)
 //   practices       one row per practice: orthodox {strictness, slavaId}, ramadan, nafila, if {ifPlan}
 //   allergies       allergen ids, custom avoid words and diets (kind = allergen | custom | diet)
 //   day_marks       exceptions (with the local-only reason) and chosen nafila days
@@ -60,6 +61,16 @@ function sanitize(raw: Record<string, unknown>): Settings {
     if (parsed.success) out[key] = parsed.data;
   }
   return out as unknown as Settings;
+}
+
+/**
+ * A stored epoch ms, or null when there is none or it is not a positive whole number. For the safety step null means
+ * "not passed", so a broken value shows the step again instead of letting the user through.
+ */
+function parseEpochMs(text: string | null): number | null {
+  if (text === null || !/^[1-9]\d*$/.test(text)) return null;
+  const ms = Number(text);
+  return Number.isSafeInteger(ms) ? ms : null;
 }
 
 function profileOf(s: Settings): Profile {
@@ -164,6 +175,7 @@ export function loadSettings(db: Db): AppSettings {
     ...sanitize(raw),
     onboarded: kvGet(db, 'onboarded') === '1',
     reminders: parseReminders(parseObject(kvGet(db, 'reminders'))),
+    safetyAcceptedAt: parseEpochMs(kvGet(db, 'safety_accepted_at')),
   };
 }
 
@@ -178,6 +190,10 @@ export function saveSettings(db: Db, prev: AppSettings, next: AppSettings): void
     if (!same(profileOf(prev), profileOf(next))) kvSet(db, 'settings', JSON.stringify(profileOf(next)));
     if (prev.onboarded !== next.onboarded) kvSet(db, 'onboarded', next.onboarded ? '1' : '0');
     if (!same(prev.reminders, next.reminders)) kvSet(db, 'reminders', JSON.stringify(next.reminders));
+    if (prev.safetyAcceptedAt !== next.safetyAcceptedAt) {
+      if (next.safetyAcceptedAt === null) kvDelete(db, 'safety_accepted_at');
+      else kvSet(db, 'safety_accepted_at', String(next.safetyAcceptedAt));
+    }
     if (prev.minor !== next.minor) {
       db.run(
         "INSERT INTO safety (key, value) VALUES ('minor', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
