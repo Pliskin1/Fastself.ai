@@ -17,7 +17,8 @@ export interface Db {
 }
 
 /**
- * Core settings plus the app-only parts: the onboarding flag and the reminder switches (local only, never synced).
+ * Core settings plus the app-only parts, all local only and never synced: the onboarding flag, the reminder switches
+ * and `safetyAcceptedAt`, the time (epoch ms) the user passed the onboarding safety step, or null if they have not.
  * It is assignable to core `Settings`.
  */
-export type AppSettings = Settings & { onboarded: boolean; reminders: Reminders };
+export type AppSettings = Settings & { onboarded: boolean; reminders: Reminders; safetyAcceptedAt: number | null };

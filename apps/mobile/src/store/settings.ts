@@ -2,6 +2,7 @@ import { createStore, type StoreApi } from 'zustand';
 import { getDb, wipeLocalData } from '@/db';
 import { loadSettings, saveSettings } from '@/db/repo/settings';
 import type { AppSettings } from '@/db/types';
+import { nowMs } from '@/lib/clock';
 
 interface SettingsState {
   settings: AppSettings;
@@ -33,6 +34,14 @@ export function updateSettings(patch: Partial<AppSettings>): void {
   if (JSON.stringify(prev) === JSON.stringify(next)) return;
   saveSettings(getDb(), prev, next);
   api.setState({ settings: next });
+}
+
+/**
+ * The user passed the onboarding safety step: stores the app time (the dev clock in __DEV__) as
+ * `settings.safetyAcceptedAt`. It stays on the phone and is never synced. A later call stores the later time.
+ */
+export function acceptSafety(): void {
+  updateSettings({ safetyAcceptedAt: nowMs() });
 }
 
 /** Re-reads the settings from SQLite, after a wipe or after sync wrote rows directly. */

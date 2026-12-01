@@ -4,6 +4,7 @@ import type { Db } from '../types';
 export type KvKey =
   | 'settings'
   | 'onboarded'
+  | 'safety_accepted_at'
   | 'reminders'
   | 'install_id'
   | 'consent_ai'

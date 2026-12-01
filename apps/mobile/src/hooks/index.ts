@@ -8,11 +8,16 @@ import { nowMs, subscribeClock } from '@/lib/clock';
 import { settingsStore, updateSettings } from '@/store/settings';
 
 export type { AppSettings } from '@/db/types';
+// The safety step's "accept": a plain function, safe to call from a press handler. Read the result from useSettings().
+export { acceptSafety } from '@/store/settings';
 
 const minuteOfDay = (): number => localFromEpoch(nowMs()).minutes;
 const today = (): DayNum => localFromEpoch(nowMs()).n;
 
-/** The user's settings (core `Settings` plus `onboarded`). Read from SQLite on first use, so it is never empty. */
+/**
+ * The user's settings: core `Settings` plus `onboarded`, `reminders` and `safetyAcceptedAt` (epoch ms, null until
+ * the safety step is passed). Read from SQLite on first use, so it is never empty.
+ */
 export function useSettings(): AppSettings {
   return useStore(settingsStore(), (state) => state.settings);
 }

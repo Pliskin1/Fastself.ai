@@ -50,6 +50,7 @@ function seedSignedIn(): void {
   for (const kind of ALL) consents.set(kind, true);
   updateSettings({
     onboarded: true,
+    safetyAcceptedAt: 1_795_000_000_000,
     city: 'bar',
     allergies: ['gluten'],
     practices: { ...DEFAULT_SETTINGS.practices, orthodox: true },
@@ -179,7 +180,12 @@ describe('wipeDevice', () => {
     expect(dataAtSignOut).toBe(true);
     expect(kvKeys()).toEqual(['install_id']);
     expect(kvGet(getDb(), 'install_id')).toBe(installId);
-    expect(getSettings()).toEqual({ ...DEFAULT_SETTINGS, onboarded: false, reminders: DEFAULT_REMINDERS });
+    expect(getSettings()).toEqual({
+      ...DEFAULT_SETTINGS,
+      onboarded: false,
+      reminders: DEFAULT_REMINDERS,
+      safetyAcceptedAt: null, // the wiped phone shows the safety step again
+    });
     expect(fastingSessions.current()).toBeNull();
     expect(outboxSize()).toBe(0);
     for (const kind of ALL) expect(consents.get(kind)).toBe(false);

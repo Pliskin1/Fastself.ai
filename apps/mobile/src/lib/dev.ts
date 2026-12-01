@@ -41,7 +41,7 @@ function parseQuery(url: string): Map<string, string> {
 const pad = (value: number): string => String(value).padStart(2, '0');
 
 /**
- * Applies a `fastself://dev?...` link: reset, preset, dev date and time, then the tab. Anything that is not a dev
+ * Applies a `fastself://dev?...` link: reset, dev date and time, preset, then the tab. Anything that is not a dev
  * link, and any parameter that does not parse, is ignored. Does nothing in production builds.
  */
 export async function applyDevLink(url: string): Promise<void> {
@@ -52,10 +52,6 @@ export async function applyDevLink(url: string): Promise<void> {
   // The same wipe as "Obriši podatke sa telefona": it signs out first and waits for a sync run in flight.
   if (reset) await wipeDevice();
 
-  // A preset is a complete known state: defaults (city Podgorica, no allergies) plus its practices, onboarded.
-  const preset = PRESETS.get(params.get('preset') ?? '');
-  if (preset) updateSettings({ ...DEFAULT_SETTINGS, reminders: DEFAULT_REMINDERS, ...preset, onboarded: true });
-
   const date = params.get('date');
   const time = params.get('time');
   if (date !== undefined || time !== undefined) {
@@ -65,6 +61,20 @@ export async function applyDevLink(url: string): Promise<void> {
       time ?? `${pad(Math.floor(current.minutes / 60))}:${pad(current.minutes % 60)}`,
     );
     if (n !== null && clock) setDevClock(`${isoDate(n)}T${pad(Number(clock[1]))}:${clock[2]}`);
+  }
+
+  // A preset is a complete known state: defaults (city Podgorica, no allergies) plus its practices, onboarded and
+  // past the safety step, so the start route and the route guard open the tabs. It comes after the clock, so the
+  // safety step is passed at the link's own date and time, not at whatever the clock showed before.
+  const preset = PRESETS.get(params.get('preset') ?? '');
+  if (preset) {
+    updateSettings({
+      ...DEFAULT_SETTINGS,
+      reminders: DEFAULT_REMINDERS,
+      ...preset,
+      onboarded: true,
+      safetyAcceptedAt: nowMs(),
+    });
   }
 
   const tab = TABS.find((name) => name === params.get('tab'));
