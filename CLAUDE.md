@@ -37,6 +37,7 @@ asking a human.
   - Motion and drawing: Reanimated 4, react-native-svg.
   - Surfaces: expo-glass-effect, with expo-blur as the fallback, and expo-linear-gradient.
   - Device: expo-sqlite, expo-notifications, expo-location, expo-apple-authentication, expo-haptics.
+  - Over-the-air updates: expo-updates with EAS Update (D-31).
   - Fonts: expo-font with `@expo-google-fonts/bodoni-moda` and `@expo-google-fonts/hanken-grotesk`.
   - State, validation and backend client: zustand, zod, `@supabase/supabase-js`.
 - `packages/core`: pure TypeScript with no React Native imports. Its only runtime deps are `adhan` and `zod`. Tests run on Vitest.
