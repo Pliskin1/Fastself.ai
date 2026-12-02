@@ -1,4 +1,4 @@
-import { anthropicProvider, mockProvider, MOCK_RECIPES, type AiProvider, type RawRecipe } from '../_shared/ai.ts';
+import { DEFAULT_PROVIDER, mockProvider, MOCK_RECIPES, type AiProvider, type RawRecipe } from '../_shared/ai.ts';
 import { validateRecipe } from '../_shared/coreApi.ts';
 import { createLimiter, sha256Hex, type Rpc } from '../_shared/limits.ts';
 import { createHandler } from './handler.ts';
@@ -78,7 +78,7 @@ function scripted(...responses: (RawRecipe[] | Error)[]): AiProvider & { calls: 
 }
 
 const handler = (provider: AiProvider | null, lim = limiter()) =>
-  createHandler({ provider, providerName: 'anthropic', limiter: lim, timeoutMs: 200 });
+  createHandler({ provider, providerName: 'cloudflare', limiter: lim, timeoutMs: 200 });
 
 // ---------------------------------------------------------------- input validation
 
@@ -209,6 +209,62 @@ Deno.test('1 bad + 2 good recipes give 2 recipes and 1 rejected with a reason', 
   for (const r of data.recipes) assertEquals(validateRecipe(r, VODA, []), []);
 });
 
+Deno.test('water day: only oil-free recipes come back, an oily one lands in rejected with a reason', async () => {
+  const oily: RawRecipe = {
+    title: 'Krompir na ulju',
+    timeMin: 20,
+    ingredients: [
+      { name: 'krompir', category: 'povrce' },
+      { name: 'maslinovo ulje', category: 'ulje' },
+    ],
+    steps: ['Prži krompir na ulju.'],
+  };
+  const provider = scripted([oily, good('Kuvani krompir')]);
+  const data = await (await handler(provider)(post(body({ forbidden: VODA })))).json();
+  assertEquals(
+    data.recipes.map((r: { title: string }) => r.title),
+    ['Kuvani krompir'],
+  );
+  for (const r of data.recipes) {
+    assert(!JSON.stringify(r.ingredients).includes('ulje'), 'oil in a water day recipe');
+    assertEquals(validateRecipe(r, VODA, []), []);
+  }
+  assertEquals(data.rejected.length, 1);
+  assertEquals(data.rejected[0].title, 'Krompir na ulju');
+  assert(data.rejected[0].reason.length > 0, 'empty reason');
+});
+
+Deno.test('a recipe with any forbidden category is rejected with a reason', async () => {
+  for (const [name, category] of [
+    ['jaja', 'jaja'],
+    ['sir', 'mlijecno'],
+    ['tunjevina', 'riba'],
+  ] as const) {
+    const r: RawRecipe = {
+      title: `Sa ${name}`,
+      timeMin: 10,
+      ingredients: [{ name, category }],
+      steps: ['Pripremi.'],
+    };
+    const data = await (await handler(scripted([r, good('Dobar')]))(post(body()))).json();
+    assertEquals(
+      data.recipes.map((x: { title: string }) => x.title),
+      ['Dobar'],
+      name,
+    );
+    assertEquals(data.rejected[0].title, `Sa ${name}`, name);
+    assert(data.rejected[0].reason.length > 0, `empty reason for ${name}`);
+  }
+});
+
+Deno.test('the default provider name is cloudflare and is reported when there is no provider', async () => {
+  assertEquals(DEFAULT_PROVIDER, 'cloudflare');
+  const h = createHandler({ provider: null, providerName: DEFAULT_PROVIDER, limiter: limiter(), timeoutMs: 200 });
+  const data = await (await h(post(body()))).json();
+  assertEquals(data.fallback, true);
+  assertEquals(data.provider, 'cloudflare');
+});
+
 Deno.test('rejected holds at most 2 entries', async () => {
   const provider = scripted([bad('A'), bad('B'), bad('C')], [good('Dobar')]);
   const data = await (await handler(provider)(post(body()))).json();
@@ -276,17 +332,17 @@ Deno.test('a provider that throws gives fallback without a retry', async () => {
 });
 
 Deno.test('a provider timeout gives fallback', async () => {
-  const hanging: AiProvider = { name: 'anthropic', suggest: () => new Promise(() => {}) };
+  const hanging: AiProvider = { name: 'cloudflare', suggest: () => new Promise(() => {}) };
   const data = await (await handler(hanging)(post(body()))).json();
   assertEquals(data.fallback, true);
-  assertEquals(data.provider, 'anthropic');
+  assertEquals(data.provider, 'cloudflare');
 });
 
 Deno.test('an unknown or unconfigured provider gives fallback with built-ins', async () => {
   const data = await (await handler(null)(post(body()))).json();
   assertEquals(data.fallback, true);
   assert(data.recipes.length > 0, 'no built-ins');
-  assertEquals(data.provider, 'anthropic');
+  assertEquals(data.provider, 'cloudflare');
 });
 
 Deno.test('malformed provider output is dropped, not a crash', async () => {
@@ -346,61 +402,4 @@ Deno.test('the mock provider has one recipe that fails a fasting day and two tha
       ).length === 0,
   );
   assertEquals(verdicts, [false, true, true]);
-});
-
-Deno.test('the Anthropic provider sends the documented request and reads the tool_use block', async () => {
-  let seen: { url: string; headers: Headers; body: Record<string, unknown> } | undefined;
-  const fakeFetch = ((url: string, init: RequestInit) => {
-    seen = { url, headers: new Headers(init.headers), body: JSON.parse(init.body as string) };
-    return Promise.resolve(
-      new Response(
-        JSON.stringify({ content: [{ type: 'text' }, { type: 'tool_use', input: { recipes: [good('A')] } }] }),
-        {
-          status: 200,
-        },
-      ),
-    );
-  }) as unknown as typeof fetch;
-  const p = anthropicProvider('test-key', fakeFetch);
-  const out = await p.suggest(
-    { forbidden: ['meso'], avoid: ['orah'], meal: 'rucak', ingredients: ['krompir'], locale: 'sr-Latn' },
-    'Pokušaj ponovo.',
-  );
-  assertEquals(out.length, 1);
-  assertEquals(seen!.url, 'https://api.anthropic.com/v1/messages');
-  assertEquals(seen!.headers.get('x-api-key'), 'test-key');
-  assertEquals(seen!.headers.get('anthropic-version'), '2023-06-01');
-  assertEquals(seen!.body.model, 'claude-haiku-5-5');
-  assertEquals(seen!.body.tool_choice, { type: 'tool', name: 'return_recipes' });
-  // claude-haiku-5-5 rejects non-default sampling parameters with a 400.
-  for (const key of ['temperature', 'top_p', 'top_k']) assert(!(key in seen!.body), `${key} is in the request`);
-  assert((seen!.body.system as string).includes('orah'), 'avoid word missing from the prompt');
-  assert(!JSON.stringify(seen!.body).includes(DEVICE), 'device id in the request');
-});
-
-Deno.test('the Anthropic provider throws on a refusal and on a reply cut at max_tokens', async () => {
-  for (const stop_reason of ['refusal', 'max_tokens']) {
-    const body = JSON.stringify({ stop_reason, content: [{ type: 'tool_use', input: { recipes: [good('A')] } }] });
-    const p = anthropicProvider('k', (() =>
-      Promise.resolve(new Response(body, { status: 200 }))) as unknown as typeof fetch);
-    let threw = false;
-    try {
-      await p.suggest({ forbidden: [], avoid: [], meal: 'rucak', ingredients: [], locale: 'sr-Latn' });
-    } catch {
-      threw = true;
-    }
-    assert(threw, `did not throw on ${stop_reason}`);
-  }
-});
-
-Deno.test('the Anthropic provider throws on a non-200 answer', async () => {
-  const p = anthropicProvider('k', (() =>
-    Promise.resolve(new Response('{}', { status: 529 }))) as unknown as typeof fetch);
-  let threw = false;
-  try {
-    await p.suggest({ forbidden: [], avoid: [], meal: 'rucak', ingredients: [], locale: 'sr-Latn' });
-  } catch {
-    threw = true;
-  }
-  assert(threw, 'did not throw');
 });
