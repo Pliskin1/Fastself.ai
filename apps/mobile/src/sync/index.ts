@@ -172,16 +172,20 @@ export function syncNow(): Promise<SyncResult> {
 
 let stopSync: (() => void) | null = null;
 
+/**
+ * Never throws: it runs from an interval, where a throw is an uncaught error, and the next tick 5 s later tries
+ * again. In Jest the interval also outlives the test file that started it, and touching react-native after that
+ * file's environment is torn down throws (it used to crash whichever file ran next on the same worker).
+ */
 function tick(): void {
-  if (AppState.currentState !== 'active') return;
-  let db: Db;
   try {
-    db = getDb();
+    if (AppState.currentState !== 'active') return;
+    const db = getDb();
+    if (!kvGet(db, 'auth_user_id')) return;
+    if (maxSeq(db) > lastAttempt.seq || settingsAt(db) !== lastAttempt.settingsAt) void syncNow();
   } catch {
-    return;
+    // Skip this tick.
   }
-  if (!kvGet(db, 'auth_user_id')) return;
-  if (maxSeq(db) > lastAttempt.seq || settingsAt(db) !== lastAttempt.settingsAt) void syncNow();
 }
 
 /**
