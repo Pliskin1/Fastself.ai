@@ -33,7 +33,7 @@ export default {
   'asistent.ai.passed.one': '{n} recept je prošao provjeru',
   'asistent.ai.passed.few': '{n} recepta su prošla provjeru',
   'asistent.ai.passed.many': '{n} recepata je prošlo provjeru',
-  'asistent.ai.rejected': 'Odbačeno zbog pravila: {n}. Takvi prijedlozi se ne prikazuju.',
+  'asistent.ai.rejectedCount': 'Odbačeno zbog pravila: {n}. Takvi prijedlozi se ne prikazuju.',
   'asistent.ai.none': 'Nijedan recept nije prošao provjeru. Izaberi druge sastojke ili drugi obrok.',
   'asistent.ai.again': 'Novi prijedlog',
   'asistent.ai.error': 'AI trenutno nije dostupan. Evo naših recepata za danas.',

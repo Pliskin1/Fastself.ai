@@ -376,7 +376,10 @@ reference; when this file and the prototype differ, this file wins.
 | asistent.ai.passed.one | {n} recept je prošao provjeru |
 | asistent.ai.passed.few | {n} recepta su prošla provjeru |
 | asistent.ai.passed.many | {n} recepata je prošlo provjeru |
-| asistent.ai.rejected | Odbačeno zbog pravila: {n}. Takvi prijedlozi se ne prikazuju. |
+| asistent.ai.rejected | Odbijeno: {reason} |
+| asistent.ai.rejected.contains | Sadrži „{item}“, a danas je {level} |
+| asistent.ai.rejected.allergy | Sadrži {item}, a to je na tvojoj listi |
+| asistent.ai.rejectedCount | Odbačeno zbog pravila: {n}. Takvi prijedlozi se ne prikazuju. (interim, until the mentor answers) |
 | asistent.context.free | bez posta |
 | asistent.context.noLimits | Nema ograničenja pravila. |
 | asistent.context.noAllergies | Nema |

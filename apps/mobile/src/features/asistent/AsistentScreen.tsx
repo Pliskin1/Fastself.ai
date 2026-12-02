@@ -180,7 +180,7 @@ export function AsistentScreen() {
                 )}
                 {recipeList(state.recipes, 'ai')}
                 {state.rejected > 0 ? (
-                  <Caption testID="ai-rejected">{t('asistent.ai.rejected', { n: state.rejected })}</Caption>
+                  <Caption testID="ai-rejected">{t('asistent.ai.rejectedCount', { n: state.rejected })}</Caption>
                 ) : null}
                 <SecondaryButton testID="btn-ai-again" label={t('asistent.ai.again')} onPress={reset} />
               </View>
