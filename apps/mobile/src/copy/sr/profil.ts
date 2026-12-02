@@ -37,6 +37,8 @@ export default {
   'profil.report.sub': 'pogrešno pravilo, vrijeme ili namirnica',
   'profil.footer':
     'fastself.ai {version}. Paket pravila {pack}: pravoslavni kalendar, Ramazan i dobrovoljni postovi. Aplikacija ne daje medicinske savjete.',
+  'profil.update.embedded': 'Ažuriranje: ugrađeno u aplikaciju',
+  'profil.update.id': 'Ažuriranje {id}',
   'vaktija.title': 'Grad i vaktija',
   'vaktija.changeCity': 'Promijeni grad',
   'vaktija.method': 'Metoda računanja',
