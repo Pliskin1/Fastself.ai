@@ -90,16 +90,19 @@ Steps slide in from the right going forward and from the left going back (Reanim
 not passed, finishing here (sign-in or skip) opens sigurnost first. States:
 - start:
   - Title, sub (returning vs new) and 3 check bullets (new user only).
-  - The native `AppleAuthenticationButton` (type CONTINUE, style WHITE, cornerRadius 28, height 56).
-  - Divider "ili emailom", an email input `input-email` with `textContentType="emailAddress"`, and `btn-send-code` "Pošalji kod" (disabled until valid).
+  - iOS, when `isAvailableAsync()` is true: the native `AppleAuthenticationButton` `btn-apple` (type CONTINUE, style WHITE,
+    cornerRadius 28, height 56), then `btn-google` "Nastavi uz Google" (Google's G, light surface, 56pt). Google shows on iOS
+    only together with Apple (App Store guideline 4.8). Android: `btn-google` only. Then the divider "ili emailom".
+  - Form: `seg-auth-mode` (Napravi nalog / Prijavi se), `input-email`, `input-password` with `btn-toggle-password`,
+    `btn-auth-submit`, and the inline `auth-error`.
   - "Nastavi bez naloga" `btn-skip-account` (onboarding only), then the terms and privacy links.
-- code: 6 boxes over a hidden TextInput `input-code` with `textContentType="oneTimeCode"` and the label "Kod iz emaila".
-  Then `btn-verify` "Potvrdi" and "Promijeni email".
+- Email, Apple and Google all lead to the consent state. A cancelled Apple or Google dialog shows nothing; a failed Apple
+  sign-in shows `nalog.err.apple`.
 - consent:
   - Switches `sw-sync-practices`, `sw-sync-allergies`, `sw-sync-history` (all default on).
   - Note text, then `btn-enable-sync` "Uključi sinhronizaciju" and "Ne sada".
   - Both write `consents` rows and finish onboarding (or pop).
-- Errors are inline text under the field: invalid code, network, expired code.
+- Errors are inline text: invalid email, wrong password, offline, rate limit, server.
 
 ## 2. Danas (`screen-danas`)
 Top to bottom (staggered entering, 60 ms):
