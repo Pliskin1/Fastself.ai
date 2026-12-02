@@ -81,7 +81,8 @@ var ALLERGENS = [
   { id: "lupina", name: "Lupina" }
 ];
 var KEYWORDS = {
-  ulje: ["ulje", "ulju", "uljem", "^ulja", "maslinov"],
+  // Word start only: "pasulju", "pasuljem" and "pasulje" end in these forms and are not oil.
+  ulje: ["^ulje", "^ulju", "^uljem", "^ulja", "maslinov"],
   mlijecno: [
     "mlijek",
     "mlije\u010Dn",
