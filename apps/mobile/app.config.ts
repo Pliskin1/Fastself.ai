@@ -6,6 +6,20 @@ const LOCATION_TEXT =
 // The EAS project on expo.dev: builds, updates and the env vars (EXPO_PUBLIC_*) live there.
 const EAS_PROJECT_ID = '7d792b08-4d45-4e35-8091-cd15a7ad385c';
 
+// Google Sign-In needs the reversed iOS client id as a URL scheme. Locally and in CI (Jest, typecheck) a missing or
+// malformed env var skips the plugin. On an iOS EAS build it stops the build instead: without the scheme the app ships
+// and Google sign-in fails silently. EAS sets EAS_BUILD and EAS_BUILD_PLATFORM on its workers only.
+const GOOGLE_IOS_CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID;
+const GOOGLE_IOS_URL_SCHEME = GOOGLE_IOS_CLIENT_ID?.endsWith('.apps.googleusercontent.com')
+  ? `com.googleusercontent.apps.${GOOGLE_IOS_CLIENT_ID.slice(0, -'.apps.googleusercontent.com'.length)}`
+  : undefined;
+if (!GOOGLE_IOS_URL_SCHEME && process.env.EAS_BUILD === 'true' && process.env.EAS_BUILD_PLATFORM === 'ios') {
+  throw new Error(
+    'EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID is missing or not an iOS client id (…apps.googleusercontent.com) in this EAS ' +
+      'environment. Add it with eas env:create, or Google sign-in on iOS fails without an error.',
+  );
+}
+
 const config: ExpoConfig = {
   name: 'fastself.ai',
   // Must match the EAS project on expo.dev (@pliskin1s-team/fastselfai, projectId below).
@@ -23,6 +37,7 @@ const config: ExpoConfig = {
   ios: {
     bundleIdentifier: 'ai.fastself.app',
     supportsTablet: false,
+    usesAppleSignIn: true,
     config: { usesNonExemptEncryption: false },
     infoPlist: {
       NSLocationWhenInUseUsageDescription: LOCATION_TEXT,
@@ -85,6 +100,9 @@ const config: ExpoConfig = {
         isAndroidBackgroundLocationEnabled: false,
       },
     ],
+    ...(GOOGLE_IOS_URL_SCHEME
+      ? [['@react-native-google-signin/google-signin', { iosUrlScheme: GOOGLE_IOS_URL_SCHEME }] as [string, object]]
+      : []),
   ],
   experiments: { typedRoutes: true, reactCompiler: true },
   extra: { eas: { projectId: EAS_PROJECT_ID } },
