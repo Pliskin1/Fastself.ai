@@ -9,9 +9,13 @@ import { kvDelete, kvGet, kvSet } from '@/db/repo/kv';
 import { appleToken } from './api';
 import { getSupabase } from './supabase';
 
-// Sign-in, sign-out and the session (docs/API.md §3, §8). All network access goes through the Supabase client from
-// supabase.ts. Every function resolves to an AuthResult and never throws to the UI, except `signInApple` called
-// off iOS, which is a programming error. Nothing here logs an email, a code, a token or a user id.
+// Sign-in (Apple, Google, email), sign-out and the session (docs/API.md §3, §8). All network access goes through the
+// Supabase client from supabase.ts. Every function resolves to an AuthResult and never throws to the UI, except
+// `signInApple` called off iOS, which is a programming error. Nothing here logs an email, a code, a token or a user id.
+// The Google library is loaded lazily inside the functions: it throws at import time when the native module is missing
+// (Jest, a build without it), and this file is imported at app start.
+
+type GoogleSignInModule = typeof import('@react-native-google-signin/google-signin');
 
 export type AuthError =
   | 'cancelled'
@@ -27,7 +31,7 @@ export type AuthError =
   | 'confirm_email';
 export type AuthResult = { ok: true } | { ok: false; error: AuthError };
 
-export type AuthProvider = 'apple' | 'email';
+export type AuthProvider = 'apple' | 'email' | 'google';
 export type Session = { user: User | null; provider: AuthProvider | null };
 
 /** Shortest password the app accepts (the server allows 6; we ask for more). */
@@ -82,7 +86,14 @@ const listeners = new Set<() => void>();
 let started = false;
 let stopAuth: (() => void) | null = null;
 
-const providerOf = (user: User): AuthProvider => (user.app_metadata?.provider === 'apple' ? 'apple' : 'email');
+// Supabase keeps `app_metadata.provider` as the FIRST provider the account used: an email account that later signs in
+// with Google stays 'email'. We keep that rule.
+const providerOf = (user: User): AuthProvider => {
+  const provider = user.app_metadata?.provider;
+  return provider === 'apple' || provider === 'google' ? provider : 'email';
+};
+
+let googleConfigured = false;
 
 /** Keeps the local `auth_user_id` in step: db/outbox.ts queues writes only while it is set. Never stores the email. */
 function syncKv(user: User | null): void {
@@ -179,6 +190,7 @@ export function resetAuthForTests(): void {
   snapshot = NO_SESSION;
   listeners.clear();
   sentAt.clear();
+  googleConfigured = false;
 }
 
 // --- Sign in -------------------------------------------------------------------------------------------------
@@ -212,6 +224,73 @@ export async function signInApple(): Promise<AuthResult> {
     return OK;
   } catch {
     return fail('server');
+  }
+}
+
+// A lazy `require`, not `import()`: Metro bundles both, but Jest (without --experimental-vm-modules) rejects a
+// dynamic import.
+function requireGoogle(): GoogleSignInModule {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  return require('@react-native-google-signin/google-signin') as GoogleSignInModule;
+}
+
+/** Loads the Google library and configures it once per process. */
+function loadGoogle(webClientId: string, iosClientId: string | undefined): GoogleSignInModule {
+  const mod = requireGoogle();
+  if (!googleConfigured) {
+    mod.GoogleSignin.configure(Platform.OS === 'ios' ? { webClientId, iosClientId } : { webClientId });
+    googleConfigured = true;
+  }
+  return mod;
+}
+
+function mapIdTokenError(error: unknown): AuthError {
+  if (isAuthRetryableFetchError(error)) return error.status === 0 ? 'offline' : 'server';
+  if (isAuthApiError(error)) {
+    const code: string | undefined = error.code;
+    if (error.status === 429 || code === 'over_request_rate_limit') return 'rate_limited';
+  }
+  return 'server';
+}
+
+/** Google sign-in on iOS and Android. A closed dialog answers `cancelled`. Never throws. */
+export async function signInGoogle(): Promise<AuthResult> {
+  const supabase = getSupabase();
+  if (!supabase) return fail('server');
+  const webClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
+  const iosClientId = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID;
+  if (!webClientId) return fail('server');
+  if (Platform.OS === 'ios' && !iosClientId) return fail('server');
+  try {
+    let idToken: string | null;
+    try {
+      const mod = loadGoogle(webClientId, iosClientId);
+      const { GoogleSignin, statusCodes } = mod;
+      try {
+        // Best effort: forgets the last account so the chooser always appears.
+        await GoogleSignin.signOut();
+      } catch {
+        // Nothing to forget.
+      }
+      try {
+        await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+        const response = await GoogleSignin.signIn();
+        if (response.type !== 'success') return fail('cancelled');
+        idToken = response.data.idToken;
+      } catch (e) {
+        const code = (e as { code?: unknown } | null)?.code;
+        if (code === statusCodes.IN_PROGRESS) return fail('cancelled');
+        if (code === '7') return fail('offline');
+        return fail('server');
+      }
+    } catch {
+      return fail('server');
+    }
+    if (!idToken) return fail('server');
+    const { error } = await supabase.auth.signInWithIdToken({ provider: 'google', token: idToken });
+    return error ? fail(mapIdTokenError(error)) : OK;
+  } catch (e) {
+    return fail(mapIdTokenError(e));
   }
 }
 
@@ -313,6 +392,14 @@ export async function signInWithPassword(email: string, password: string): Promi
 export async function signOut(): Promise<AuthResult> {
   const supabase = getSupabase();
   if (!supabase) return fail('server');
+  if (googleConfigured) {
+    try {
+      const { GoogleSignin } = requireGoogle();
+      await GoogleSignin.signOut();
+    } catch {
+      // Best effort: the Google account choice is forgotten at the next sign-in anyway.
+    }
+  }
   try {
     await supabase.auth.signOut({ scope: 'local' });
   } catch {
