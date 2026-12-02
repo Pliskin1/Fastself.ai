@@ -150,6 +150,7 @@ reference; when this file and the prototype differ, this file wins.
 | nalog.bullet.2 | Serveri u EU, šifrovana veza |
 | nalog.bullet.3 | Nalog brišeš jednim dugmetom |
 | nalog.divider | ili emailom |
+| nalog.google | Nastavi uz Google |
 | nalog.email.label | Email |
 | nalog.email.placeholder | ime@primjer.me |
 | nalog.sendCode | Pošalji kod |
