@@ -145,29 +145,24 @@ Deno.test('getProvider: cloudflare is the default and needs both the account id 
   assertEquals(getProvider(env({})), null);
 });
 
-Deno.test(
-  'getProvider: CF_AI_MODEL picks the model; anthropic and mock still work; unknown names give null',
-  async () => {
-    const seen: string[] = [];
-    const realFetch = globalThis.fetch;
-    globalThis.fetch = ((input: string | URL | Request) => {
-      seen.push(String(input));
-      return Promise.resolve(ok({ recipes: [RECIPE] }));
-    }) as typeof fetch;
-    try {
-      const p = getProvider(
-        (name) =>
-          ({ CF_ACCOUNT_ID: ACCOUNT, CF_API_TOKEN: TOKEN, CF_AI_MODEL: '@cf/meta/llama-3.1-8b-instruct' })[name],
-      );
-      await p!.suggest(INPUT);
-      assertEquals(seen, [`${CF_API_BASE}/${ACCOUNT}/ai/run/@cf/meta/llama-3.1-8b-instruct`]);
-    } finally {
-      globalThis.fetch = realFetch;
-    }
-    const env = (vars: Record<string, string>) => (name: string) => vars[name];
-    assertEquals(getProvider(env({ AI_PROVIDER: 'anthropic', ANTHROPIC_API_KEY: 'k' }))?.name, 'anthropic');
-    assertEquals(getProvider(env({ AI_PROVIDER: 'anthropic' })), null);
-    assertEquals(getProvider(env({ AI_PROVIDER: 'mock' }))?.name, 'mock');
-    assertEquals(getProvider(env({ AI_PROVIDER: 'openai' })), null);
-  },
-);
+Deno.test('getProvider: CF_AI_MODEL picks the model; mock works; anthropic and unknown names give null', async () => {
+  const seen: string[] = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = ((input: string | URL | Request) => {
+    seen.push(String(input));
+    return Promise.resolve(ok({ recipes: [RECIPE] }));
+  }) as typeof fetch;
+  try {
+    const p = getProvider(
+      (name) => ({ CF_ACCOUNT_ID: ACCOUNT, CF_API_TOKEN: TOKEN, CF_AI_MODEL: '@cf/meta/llama-3.1-8b-instruct' })[name],
+    );
+    await p!.suggest(INPUT);
+    assertEquals(seen, [`${CF_API_BASE}/${ACCOUNT}/ai/run/@cf/meta/llama-3.1-8b-instruct`]);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+  const env = (vars: Record<string, string>) => (name: string) => vars[name];
+  assertEquals(getProvider(env({ AI_PROVIDER: 'anthropic', ANTHROPIC_API_KEY: 'k' })), null);
+  assertEquals(getProvider(env({ AI_PROVIDER: 'mock' }))?.name, 'mock');
+  assertEquals(getProvider(env({ AI_PROVIDER: 'openai' })), null);
+});

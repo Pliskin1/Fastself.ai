@@ -17,9 +17,10 @@ export interface RawRecipe {
   steps: string[];
 }
 
-export type ProviderName = 'cloudflare' | 'anthropic' | 'mock';
+/** Cloudflare Workers AI is the only real provider; `mock` is for local runs and tests. */
+export type ProviderName = 'cloudflare' | 'mock';
 
-/** Used when `AI_PROVIDER` is not set. Cloudflare Workers AI is the v1.0 provider (docs/SPEC.md). */
+/** Used when `AI_PROVIDER` is not set. Cloudflare Workers AI is the provider (docs/SPEC.md). */
 export const DEFAULT_PROVIDER: ProviderName = 'cloudflare';
 
 export interface AiProvider {
@@ -171,51 +172,6 @@ export function cloudflareProvider(
   };
 }
 
-// ---------------------------------------------------------------- anthropic
-
-export const ANTHROPIC_MODEL = 'claude-haiku-5-5';
-const TOOL_NAME = 'return_recipes';
-
-export function anthropicProvider(
-  apiKey: string,
-  fetchImpl: typeof fetch = fetch,
-  timeoutMs = AI_TIMEOUT_MS,
-): AiProvider {
-  return {
-    name: 'anthropic',
-    async suggest(input, extraNote) {
-      const res = await fetchImpl('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        // No temperature, top_p or top_k: claude-haiku-5-5 answers 400 to any non-default sampling value.
-        body: JSON.stringify({
-          model: ANTHROPIC_MODEL,
-          max_tokens: 1500,
-          system: buildSystemPrompt(input),
-          messages: [{ role: 'user', content: userMessage(extraNote) }],
-          tools: [{ name: TOOL_NAME, description: 'Vrati 3 recepta.', input_schema: RECIPES_SCHEMA }],
-          tool_choice: { type: 'tool', name: TOOL_NAME },
-        }),
-        signal: AbortSignal.timeout(timeoutMs),
-      });
-      if (!res.ok) {
-        await res.body?.cancel();
-        throw new Error(`provider status ${res.status}`);
-      }
-      const data = (await res.json()) as {
-        stop_reason?: string;
-        content?: { type: string; input?: { recipes?: unknown } }[];
-      };
-      // A refusal has no tool call, and a reply cut at max_tokens can hold half a recipe: use neither.
-      if (data.stop_reason === 'refusal' || data.stop_reason === 'max_tokens') {
-        throw new Error(`provider stopped: ${data.stop_reason}`);
-      }
-      const block = data.content?.find((c) => c.type === 'tool_use');
-      return readRecipes(block?.input);
-    },
-  };
-}
-
 // ---------------------------------------------------------------- selection
 
 /**
@@ -231,10 +187,6 @@ export function getProvider(env: (name: string) => string | undefined): AiProvid
     const token = env('CF_API_TOKEN')?.trim();
     if (!accountId || !token) return null;
     return cloudflareProvider(accountId, token, env('CF_AI_MODEL')?.trim() || CF_DEFAULT_MODEL);
-  }
-  if (name === 'anthropic') {
-    const key = env('ANTHROPIC_API_KEY');
-    return key ? anthropicProvider(key) : null;
   }
   return null;
 }
