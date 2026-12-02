@@ -1,6 +1,7 @@
 import { router, type Href } from 'expo-router';
-import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import * as AppleAuthentication from 'expo-apple-authentication';
+import { useEffect, useState } from 'react';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import {
   Body,
   Caption,
@@ -18,9 +19,19 @@ import {
   useToast,
 } from '@/components';
 import { t } from '@/copy/sr';
-import { MIN_PASSWORD_LENGTH, signInWithPassword, signUpWithPassword, useSession, type AuthError } from '@/lib/auth';
+import {
+  MIN_PASSWORD_LENGTH,
+  signInApple,
+  signInGoogle,
+  signInWithPassword,
+  signUpWithPassword,
+  useSession,
+  type AuthError,
+  type AuthResult,
+} from '@/lib/auth';
 import { setConsents } from '@/sync/consents';
 import { color, layout } from '@/theme/tokens';
+import { GoogleButton } from './GoogleButton';
 import { finishOnboarding } from './navigation';
 
 type Props = {
@@ -43,7 +54,9 @@ const ERROR_KEY: Partial<Record<AuthError, string>> = {
   rate_limited: 'nalog.err.rate',
 };
 
-export function errorText(error: AuthError): string {
+/** `apple`: a failed Apple sign-in gets its own text, unless the cause is offline or the rate limit. */
+export function errorText(error: AuthError, from: 'apple' | 'other' = 'other'): string {
+  if (from === 'apple' && error !== 'offline' && error !== 'rate_limited') return t('nalog.err.apple');
   return t(ERROR_KEY[error] ?? 'nalog.err.server', { n: MIN_PASSWORD_LENGTH });
 }
 
@@ -63,24 +76,64 @@ export function AccountFlow({ mode, returning = false, testID }: Props) {
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<AuthError | null>(null);
+  const [errorFrom, setErrorFrom] = useState<'apple' | 'other'>('other');
   const [askConsent, setAskConsent] = useState(false);
+  const [appleAvailable, setAppleAvailable] = useState(false);
+
+  useEffect(() => {
+    if (Platform.OS !== 'ios') return;
+    let alive = true;
+    AppleAuthentication.isAvailableAsync().then(
+      (ok) => alive && setAppleAvailable(ok),
+      () => undefined,
+    );
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  // Apple only on iOS. Google on Android always; on iOS only together with Apple (App Store guideline 4.8).
+  const showApple = Platform.OS === 'ios' && appleAvailable;
+  const showGoogle = Platform.OS === 'android' || showApple;
 
   const submit = async () => {
     if (busy) return;
     setBusy(true);
     setError(null);
+    setErrorFrom('other');
     const run = authMode === 'signIn' ? signInWithPassword : signUpWithPassword;
-    const result = await run(email, password);
+    const ok = await finish(await run(email, password));
+    if (ok) setPassword('');
+  };
+
+  /** Shared by email, Apple and Google: a cancelled dialog is silent, other errors show, success asks for sync consent. */
+  const finish = async (result: AuthResult): Promise<boolean> => {
     setBusy(false);
     if (!result.ok) {
-      haptics.warning();
-      setError(result.error);
-      return;
+      if (result.error !== 'cancelled') {
+        haptics.warning();
+        setError(result.error);
+      }
+      return false;
     }
     haptics.success();
     toast.show(t('nalog.signedIn'));
-    setPassword('');
     setAskConsent(true);
+    return true;
+  };
+
+  const social = async (run: () => Promise<AuthResult>, from: 'apple' | 'other') => {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    setErrorFrom(from);
+    let result: AuthResult;
+    try {
+      result = await run();
+    } catch {
+      result = { ok: false, error: 'server' };
+    }
+    await finish(result);
   };
 
   const enableSync = async (on: boolean) => {
@@ -123,7 +176,7 @@ export function AccountFlow({ mode, returning = false, testID }: Props) {
     );
   }
 
-  const errorMessage = error ? errorText(error) : undefined;
+  const errorMessage = error ? errorText(error, errorFrom) : undefined;
   const emailError = error === 'invalid_email' ? errorMessage : undefined;
   const formError = error && error !== 'invalid_email' ? errorMessage : undefined;
 
@@ -150,6 +203,27 @@ export function AccountFlow({ mode, returning = false, testID }: Props) {
           ))}
         </GlassCard>
       )}
+
+      {showApple || showGoogle ? (
+        <View style={styles.social}>
+          {showApple ? (
+            <AppleAuthentication.AppleAuthenticationButton
+              testID="btn-apple"
+              buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
+              buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE}
+              cornerRadius={28}
+              style={styles.apple}
+              onPress={() => void social(signInApple, 'apple')}
+            />
+          ) : null}
+          {showGoogle ? <GoogleButton disabled={busy} onPress={() => void social(signInGoogle, 'other')} /> : null}
+          <View style={styles.dividerRow}>
+            <View style={styles.rule} />
+            <Caption>{t('nalog.divider')}</Caption>
+            <View style={styles.rule} />
+          </View>
+        </View>
+      ) : null}
 
       <View style={styles.form}>
         <Segmented<AuthMode>
@@ -246,6 +320,10 @@ const styles = StyleSheet.create({
   bullets: { padding: 16, gap: 12 },
   bullet: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   flex: { flex: 1 },
+  social: { gap: 12 },
+  apple: { height: 56, width: '100%' },
+  dividerRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  rule: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: color.mist },
   form: { gap: 14 },
   passwordInput: { paddingRight: 84 },
   toggle: {

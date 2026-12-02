@@ -54,6 +54,7 @@ export default {
   'nalog.err.offline': 'Nema interneta. Provjeri vezu i pokušaj ponovo.',
   'nalog.err.rate': 'Previše pokušaja. Sačekaj minut pa pokušaj ponovo.',
   'nalog.err.server': 'Prijava trenutno ne radi. Pokušaj malo kasnije.',
+  'nalog.google': 'Nastavi uz Google',
   'nalog.signedIn': 'Prijavljen si',
   'nalog.consent.later': 'Ne sada',
   'nalog.consent.sub': 'Prijavljen si kao {email}. Izaberi šta ide na server.',

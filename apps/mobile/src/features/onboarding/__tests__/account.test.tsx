@@ -1,10 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import * as AppleAuthentication from 'expo-apple-authentication';
 import { router } from 'expo-router';
+import { Platform } from 'react-native';
 import { ToastProvider } from '@/components';
 import NalogScreen from '@/app/nalog';
 import ObNalogScreen from '@/app/(onboarding)/nalog';
 import UsloviScreen from '@/app/uslovi';
-import { signInWithPassword, signUpWithPassword } from '@/lib/auth';
+import { signInApple, signInGoogle, signInWithPassword, signUpWithPassword } from '@/lib/auth';
 import { setConsents } from '@/sync/consents';
 import { getSettings } from '@/store/settings';
 import { fixtureSettings, withProviders } from '@/test/utils';
@@ -18,7 +20,19 @@ jest.mock('@/lib/auth', () => ({
   useSession: () => ({ user: null, provider: null }),
   signInWithPassword: jest.fn(),
   signUpWithPassword: jest.fn(),
+  signInApple: jest.fn(),
+  signInGoogle: jest.fn(),
 }));
+jest.mock('expo-apple-authentication', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { View } = require('react-native');
+  return {
+    isAvailableAsync: jest.fn(async () => true),
+    AppleAuthenticationButton: (props: object) => <View {...props} />,
+    AppleAuthenticationButtonType: { CONTINUE: 1 },
+    AppleAuthenticationButtonStyle: { WHITE: 0 },
+  };
+});
 jest.mock('@/sync/consents', () => ({ setConsents: jest.fn(async () => ({ ok: true })) }));
 
 const signIn = signInWithPassword as jest.MockedFunction<typeof signInWithPassword>;
@@ -33,13 +47,99 @@ async function fill(email: string, password: string) {
   await fireEvent.press(screen.getByTestId('btn-auth-submit'));
 }
 
-beforeEach(() => jest.clearAllMocks());
+const google = signInGoogle as jest.MockedFunction<typeof signInGoogle>;
+const appleAvailable = AppleAuthentication.isAvailableAsync as jest.MockedFunction<
+  typeof AppleAuthentication.isAvailableAsync
+>;
+
+beforeEach(() => {
+  jest.clearAllMocks();
+  appleAvailable.mockResolvedValue(true);
+});
+afterEach(() => jest.restoreAllMocks());
 
 describe('Account flow (email + password)', () => {
-  it('has no Apple or Google button', async () => {
+  it('Android shows the Google button and no Apple button', async () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
+    await open(<NalogScreen />);
+    expect(screen.getByText('Nastavi uz Google')).toBeTruthy();
+    expect(screen.queryByTestId('btn-apple')).toBeNull();
+    expect(screen.getByText('ili emailom')).toBeTruthy();
+  });
+
+  it('iOS with Apple available shows Apple above Google', async () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    await open(<NalogScreen />);
+    const apple = await screen.findByTestId('btn-apple');
+    const google = screen.getByTestId('btn-google');
+    const order = screen.toJSON();
+    const flat = JSON.stringify(order);
+    expect(flat.indexOf('"btn-apple"')).toBeLessThan(flat.indexOf('"btn-google"'));
+    expect(apple).toBeTruthy();
+    expect(google).toBeTruthy();
+  });
+
+  it('iOS with Apple unavailable shows neither button', async () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    appleAvailable.mockResolvedValue(false);
     await open(<NalogScreen />);
     expect(screen.queryByTestId('btn-apple')).toBeNull();
-    expect(screen.queryByText(/Apple|Google/)).toBeNull();
+    expect(screen.queryByTestId('btn-google')).toBeNull();
+    expect(screen.getByTestId('input-email')).toBeTruthy();
+  });
+
+  it('Google success reaches the sync consent step', async () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
+    google.mockResolvedValue({ ok: true });
+    await open(<NalogScreen />);
+    await fireEvent.press(screen.getByTestId('btn-google'));
+    expect(google).toHaveBeenCalledTimes(1);
+    expect(await screen.findByText('Šta da sinhronizujemo?')).toBeTruthy();
+    expect(screen.getByTestId('btn-enable-sync')).toBeTruthy();
+  });
+
+  it('Apple success reaches the sync consent step', async () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    (signInApple as jest.MockedFunction<typeof signInApple>).mockResolvedValue({ ok: true });
+    await open(<NalogScreen />);
+    await fireEvent.press(await screen.findByTestId('btn-apple'));
+    expect(await screen.findByText('Šta da sinhronizujemo?')).toBeTruthy();
+  });
+
+  it('a cancelled Google dialog shows no error', async () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
+    google.mockResolvedValue({ ok: false, error: 'cancelled' });
+    await open(<NalogScreen />);
+    await fireEvent.press(screen.getByTestId('btn-google'));
+    expect(google).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId('auth-error')).toBeNull();
+    expect(screen.queryByText('Šta da sinhronizujemo?')).toBeNull();
+  });
+
+  it('a Google server error shows the generic message', async () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
+    google.mockResolvedValue({ ok: false, error: 'server' });
+    await open(<NalogScreen />);
+    await fireEvent.press(screen.getByTestId('btn-google'));
+    expect(await screen.findByTestId('auth-error')).toHaveTextContent(
+      'Prijava trenutno ne radi. Pokušaj malo kasnije.',
+    );
+  });
+
+  it('a failed Apple sign-in shows the Apple message, offline keeps the offline one', async () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    const apple = signInApple as jest.MockedFunction<typeof signInApple>;
+    apple.mockResolvedValue({ ok: false, error: 'server' });
+    await open(<NalogScreen />);
+    await fireEvent.press(await screen.findByTestId('btn-apple'));
+    expect(await screen.findByTestId('auth-error')).toHaveTextContent(
+      'Prijava uz Apple nije završena. Pokušaj ponovo ili koristi email.',
+    );
+    apple.mockResolvedValue({ ok: false, error: 'offline' });
+    await fireEvent.press(screen.getByTestId('btn-apple'));
+    expect(await screen.findByTestId('auth-error')).toHaveTextContent(
+      'Nema interneta. Provjeri vezu i pokušaj ponovo.',
+    );
   });
 
   it('sign up creates the account, then asks about sync and goes back', async () => {
