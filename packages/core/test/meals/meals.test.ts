@@ -213,6 +213,15 @@ describe('keyword guards (false positives and the added keywords)', () => {
     expect(cats('malo ulja')).toContain('ulje');
     expect(cats('Bez  ulja!')).not.toContain('ulje');
   });
+  it('ulje inside another word is not oil: pasulju, pasuljem, pasulje (seen in an AI step on dev)', () => {
+    expect(cats('Nasjeckajte luk i dodajte ga pasulju i krompiru.')).not.toContain('ulje');
+    expect(cats('krompir sa pasuljem')).not.toContain('ulje');
+    expect(cats('operi pasulje')).not.toContain('ulje');
+    expect(cats('propržite luk na ulju')).toContain('ulje');
+    expect(cats('prelij uljem')).toContain('ulje');
+    expect(cats('suncokretovo ulje')).toContain('ulje');
+    expect(cats('Ulje i so.')).toContain('ulje');
+  });
   it('the other added allergens are found', () => {
     expect(cats('kikiriki')).toContain('kikiriki');
     expect(cats('tofu')).toContain('soja');

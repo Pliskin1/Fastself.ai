@@ -100,7 +100,8 @@ export const ALLERGENS: readonly { id: AllergenId; name: string }[] = [
  * (rak vs rakija, med vs medaljoni, sirće vs sir).
  */
 export const KEYWORDS: Readonly<Partial<Record<Category, readonly string[]>>> = {
-  ulje: ['ulje', 'ulju', 'uljem', '^ulja', 'maslinov'],
+  // Word start only: "pasulju", "pasuljem" and "pasulje" end in these forms and are not oil.
+  ulje: ['^ulje', '^ulju', '^uljem', '^ulja', 'maslinov'],
   mlijecno: [
     'mlijek',
     'mliječn',
