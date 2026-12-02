@@ -133,6 +133,18 @@ export function PrivacyGroup() {
   const toast = useToast();
   const { user } = useSession();
   const [syncOn, setSyncLocal] = useSyncConsent();
+  const [aiOn, setAiLocal] = useConsent('ai');
+
+  // Turning AI on goes through the consent sheet, which writes the flag; turning it off is immediate.
+  const onAi = async (value: boolean) => {
+    if (value) {
+      router.push('/(sheets)/ai-pristanak' as Href);
+      return;
+    }
+    setAiLocal(false);
+    await setConsents({ ai: false });
+    toast.show(t('profil.ai.off'));
+  };
 
   const onSync = async (value: boolean) => {
     if (!user) {
@@ -166,6 +178,13 @@ export function PrivacyGroup() {
 
   return (
     <Group title={t('profil.group.privacy')}>
+      <SwitchRow
+        testID="sw-ai"
+        title={t('profil.ai')}
+        sub={t('profil.ai.sub')}
+        value={aiOn}
+        onValueChange={(value) => void onAi(value)}
+      />
       <SwitchRow
         testID="sw-sync"
         title={t('profil.sync')}

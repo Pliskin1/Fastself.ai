@@ -219,6 +219,8 @@ Live behaviour:
   - Loading: 3 steps with spinner and check states, and 2 shimmer skeletons.
   - Done: the "N recepta su prošla provjeru" accordion list, the rejected card (žar dashed, strikethrough title + reason),
     and "Novi prijedlog".
+    Open with the mentor (T29): the scope update says a suggestion that breaks the rule is not shown. The app shows only
+    the count line "Odbačeno zbog pravila: N" until he answers; keep this card spec until then.
   - Network or AI error: inline text "AI trenutno nije dostupan. Evo naših recepata za danas." and the ours list.
 - Footer caption.
 

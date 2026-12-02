@@ -7,6 +7,7 @@ import { t } from '@/copy/sr';
 const SECTIONS = [
   { id: 'phone', params: {} },
   { id: 'server', params: {} },
+  { id: 'ai', params: { provider: t('ai.consent.provider') } },
   { id: 'rights', params: { email: SUPPORT_EMAIL } },
 ] as const;
 

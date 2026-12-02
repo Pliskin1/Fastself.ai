@@ -66,6 +66,12 @@ describe('Danas', () => {
     expect(screen.getByText('orašaste plodove (alergija)')).toBeTruthy();
   });
 
+  it('"Šta da jedem" opens the asistent', async () => {
+    await render(withProviders(<DanasScreen />, { settings: fixtureSettings({ orthodox: true }), now: NOW }));
+    await fireEvent.press(screen.getByTestId('btn-what-to-eat'));
+    expect(router.push).toHaveBeenCalledWith('/asistent');
+  });
+
   it('shows the receipt and sends a report with the date and context', async () => {
     await render(withProviders(<DanasScreen />, { settings: fixtureSettings({ orthodox: true }), now: NOW }));
     expect(screen.queryByTestId('why-receipt')).toBeNull();
