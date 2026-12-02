@@ -1,6 +1,7 @@
 import { RULE_PACK_VERSION } from '@fastself/core';
 import Constants from 'expo-constants';
 import { router, type Href } from 'expo-router';
+import * as Updates from 'expo-updates';
 import { useState } from 'react';
 import { Alert, StyleSheet } from 'react-native';
 import { Body, Caption, GlassCard, LinkButton, SecondaryButton, Title, useToast } from '@/components';
@@ -207,11 +208,22 @@ export function HelpGroup() {
   );
 }
 
+// A tester can say what he runs: the short id of the downloaded update, or that the built-in bundle is running.
+function updateLabel(): string {
+  const id = Updates.updateId;
+  return !Updates.isEmbeddedLaunch && id ? t('profil.update.id', { id: id.slice(0, 8) }) : t('profil.update.embedded');
+}
+
 export function Footer() {
   return (
-    <Caption style={styles.footer}>
-      {t('profil.footer', { version: Constants.expoConfig?.version ?? '0.0.0', pack: RULE_PACK_VERSION })}
-    </Caption>
+    <>
+      <Caption style={styles.footer}>
+        {t('profil.footer', { version: Constants.expoConfig?.version ?? '0.0.0', pack: RULE_PACK_VERSION })}
+      </Caption>
+      <Caption style={styles.footer} testID="update-label">
+        {updateLabel()}
+      </Caption>
+    </>
   );
 }
 
