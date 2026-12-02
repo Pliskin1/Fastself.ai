@@ -57,6 +57,6 @@ export default {
   'ai.consent.b3': 'Jezik odgovora',
   'ai.consent.never':
     'Ne šaljemo ime, email, vjeru, lokaciju ni sigurnosne odgovore. Servis: {provider}. Pristanak povlačiš u Profilu.',
-  'ai.consent.provider': 'Anthropic (Claude)',
+  'ai.consent.provider': 'Cloudflare (Workers AI)',
   'ai.consent.allow': 'Dozvoli',
 } as Record<string, string>;
