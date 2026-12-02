@@ -110,6 +110,7 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
     const rejected: Rejected[] = [];
     let calls = 0;
     let providerFailed = false;
+    let providerError: string | undefined;
     let note: string | undefined;
     const provider = deps.provider;
 
@@ -118,8 +119,10 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
       let raws: RawRecipe[];
       try {
         raws = await withTimeout(() => provider.suggest(input, note), timeoutMs);
-      } catch {
+      } catch (error) {
         providerFailed = true; // timeout, network or bad response: no retry, built-ins instead
+        // Our own messages ("provider status 401", a timeout); never the request, so no user data in the log.
+        providerError = (error instanceof Error ? error.message : 'unknown').slice(0, 200);
         break;
       }
       const reasons: string[] = [];
@@ -148,6 +151,7 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
         rejected: rejected.length,
         fallback,
         providerFailed,
+        providerError,
         ms: now() - started,
       }),
     );

@@ -93,6 +93,15 @@ Deno.test(
   },
 );
 
+Deno.test('the schema asks for 3 recipes, each with 2 to 12 ingredients and 3 to 5 steps', () => {
+  // Without minItems the model answered `ingredients: []` on dev, and every recipe was dropped.
+  const recipes = RECIPES_SCHEMA.properties.recipes;
+  assertEquals([recipes.minItems, recipes.maxItems], [3, 3]);
+  const { ingredients, steps } = recipes.items.properties;
+  assertEquals([ingredients.minItems, ingredients.maxItems], [2, 12]);
+  assertEquals([steps.minItems, steps.maxItems], [3, 5]);
+});
+
 Deno.test('cloudflare: the answer is read as an object and as a JSON string', async () => {
   for (const response of [{ recipes: [RECIPE] }, JSON.stringify({ recipes: [RECIPE] })]) {
     const { fetchImpl } = rig(() => ok(response));

@@ -82,6 +82,7 @@ export function buildSystemPrompt(input: SuggestInput): string {
     `Strogo zabranjeno u sastojcima i koracima: ${forbidden}. Izbjegavaj i: ${avoid}.`,
     `Obrok: ${input.meal}. Koristi koliko možeš: ${ingredients}. Bez mesnih zamjena koje kriju zabranjene sastojke.`,
     'Kod posta na vodi ne koristi ulje ni u jednom koraku. Svaki recept 3–5 koraka, vrijeme u minutama.',
+    'Za svaki recept navedi sve sastojke (i so, začine i ulje ako ih koristiš), svaki sa kategorijom.',
     'Ne daj zdravstvene savjete.',
   ].join('\n');
 }
@@ -102,15 +103,19 @@ export const RECIPES_SCHEMA = {
         properties: {
           title: { type: 'string' },
           timeMin: { type: 'integer' },
+          // minItems is required: without it the model answered `ingredients: []` (seen on dev, 2 Dec), and a recipe
+          // with no ingredients cannot be validated, so meal-suggest dropped all three.
           ingredients: {
             type: 'array',
+            minItems: 2,
+            maxItems: 12,
             items: {
               type: 'object',
               properties: { name: { type: 'string' }, category: { type: 'string', enum: [...CATEGORIES] } },
               required: ['name', 'category'],
             },
           },
-          steps: { type: 'array', items: { type: 'string' } },
+          steps: { type: 'array', minItems: 3, maxItems: 5, items: { type: 'string' } },
         },
         required: ['title', 'timeMin', 'ingredients', 'steps'],
       },
