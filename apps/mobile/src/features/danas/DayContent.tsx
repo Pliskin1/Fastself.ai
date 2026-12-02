@@ -19,6 +19,7 @@ import {
   LinkButton,
   Pill,
   PlateLists,
+  PrimaryButton,
   SecondaryButton,
   Text,
   Title,
@@ -130,6 +131,11 @@ export function PlateCard({ plan, settings }: { plan: DayPlan; settings: Setting
 export function Actions({ plan, onToggleWhy }: { plan: DayPlan; onToggleWhy: () => void }) {
   return (
     <View style={styles.actions}>
+      <PrimaryButton
+        testID="btn-what-to-eat"
+        label={t('danas.whatToEat')}
+        onPress={() => router.push('/asistent' as Href)}
+      />
       <SecondaryButton testID="btn-why" label={t('danas.why', { word: wordFor(plan.level) })} onPress={onToggleWhy} />
     </View>
   );

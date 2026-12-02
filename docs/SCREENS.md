@@ -217,8 +217,8 @@ Live behaviour:
   - Ingredient toggle chips; "Šta tačno šaljemo AI-ju?" disclosure with the JSON payload (monospace) and a note.
   - `btn-generate` "Predloži 3 jela", which requires consent.
   - Loading: 3 steps with spinner and check states, and 2 shimmer skeletons.
-  - Done: the "N recepta su prošla provjeru" accordion list, the rejected card (žar dashed, strikethrough title + reason),
-    and "Novi prijedlog".
+  - Done: the "N recepta su prošla provjeru" accordion list, one line "Odbačeno zbog pravila: N" and "Novi prijedlog".
+    A suggestion that fails `validateRecipe` on the device is never rendered, not even its title (T29 decision; was a struck-through card).
   - Network or AI error: inline text "AI trenutno nije dostupan. Evo naših recepata za danas." and the ours list.
 - Footer caption.
 

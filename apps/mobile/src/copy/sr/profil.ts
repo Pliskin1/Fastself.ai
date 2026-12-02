@@ -62,6 +62,9 @@ export default {
   'privatnost.server.title': 'Na server ide',
   'privatnost.server.body':
     'Samo uz nalog i tvoj pristanak: prakse, alergije i istorija, na serverima u EU (Frankfurt). Prijave grešaka idu bez imena.',
+  'privatnost.ai.title': 'AI vidi',
+  'privatnost.ai.body':
+    'Samo uz pristanak: listu zabranjenih namirnica, obrok i sastojke koje izabereš. Servis: {provider}. Bez imena, emaila, vjere i lokacije.',
   'privatnost.rights.title': 'Tvoja prava',
   'privatnost.rights.body':
     'Podatke izvoziš i brišeš u Profilu, a nalog brišeš u Profilu pod Obriši nalog. Pristanke povlačiš bilo kad. Pitanja: {email}.',

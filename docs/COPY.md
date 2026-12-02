@@ -359,7 +359,9 @@ reference; when this file and the prototype differ, this file wins.
 | asistent.context.line | Bez: {forbidden}. Alergije: {allergies}. |
 | asistent.source.ours / ai | Naši recepti / AI prijedlog |
 | asistent.meal.breakfast / lunch / dinner / sehur / iftar | Doručak / Ručak / Večera / Sehur / Iftar |
-| asistent.ours.count | {n} {pl:recept} odgovara danu i tvojoj listi. Radi bez interneta i bez AI-ja. |
+| asistent.ours.count.one | {n} recept odgovara danu i tvojoj listi. Radi bez interneta i bez AI-ja. |
+| asistent.ours.count.few | {n} recepta odgovaraju danu i tvojoj listi. Rade bez interneta i bez AI-ja. |
+| asistent.ours.count.many | {n} recepata odgovara danu i tvojoj listi. Radi bez interneta i bez AI-ja. |
 | asistent.ours.empty | Nijedan naš recept ne odgovara ovom obroku. Probaj drugi obrok. |
 | asistent.verified | Provjereno: {what} |
 | asistent.ingredients / steps | Sastojci / Priprema |
@@ -374,9 +376,13 @@ reference; when this file and the prototype differ, this file wins.
 | asistent.ai.passed.one | {n} recept je prošao provjeru |
 | asistent.ai.passed.few | {n} recepta su prošla provjeru |
 | asistent.ai.passed.many | {n} recepata je prošlo provjeru |
-| asistent.ai.rejected | Odbijeno: {reason} |
-| asistent.ai.rejected.contains | Sadrži „{item}“, a danas je {level} |
-| asistent.ai.rejected.allergy | Sadrži {item}, a to je na tvojoj listi |
+| asistent.ai.rejected | Odbačeno zbog pravila: {n}. Takvi prijedlozi se ne prikazuju. |
+| asistent.context.free | bez posta |
+| asistent.context.noLimits | Nema ograničenja pravila. |
+| asistent.context.noAllergies | Nema |
+| asistent.verified.rules / allergies | tvoja pravila / ` i alergije` (ends "Provjereno: ...") |
+| asistent.time | {n} min |
+| asistent.pantry.* | krompir, pasulj, crni luk, šargarepa, kupus, pirinač, pečurke, paradajz, orasi, jabuka |
 | asistent.ai.none | Nijedan recept nije prošao provjeru. Izaberi druge sastojke ili drugi obrok. |
 | asistent.ai.again | Novi prijedlog |
 | asistent.ai.error | AI trenutno nije dostupan. Evo naših recepata za danas. |
@@ -400,7 +406,7 @@ Verb agreement changes with the plural form, so `passed` has three keys; pick wi
 | ai.consent.b2 | Obrok i sastojke koje izabereš |
 | ai.consent.b3 | Jezik odgovora |
 | ai.consent.never | Ne šaljemo ime, email, vjeru, lokaciju ni sigurnosne odgovore. Servis: {provider}. Pristanak povlačiš u Profilu. |
-| ai.consent.provider | Anthropic (Claude), or the provider chosen in DECISIONS D-07 |
+| ai.consent.provider | Anthropic (Claude) (D-32) |
 | ai.consent.allow | Dozvoli |
 | delete.title.account | Obrisati nalog? |
 | delete.title.local | Obrisati podatke sa telefona? |

@@ -89,9 +89,24 @@ describe('Profil', () => {
     expect(await screen.findByText('Izvoz je spreman: JSON fajl')).toBeTruthy();
   });
 
-  it('has no AI switch in v1', async () => {
+  it('AI switch: on opens the consent sheet, off withdraws the consent at once', async () => {
+    const { setConsents } = jest.requireMock<typeof import('@/sync/consents')>('@/sync/consents');
     await open(<ProfilScreen />);
-    expect(screen.queryByTestId('sw-ai')).toBeNull();
+    expect(screen.getByTestId('sw-ai').props.accessibilityState.checked).toBe(false);
+    await fireEvent.press(screen.getByTestId('sw-ai'));
+    expect(router.push).toHaveBeenCalledWith('/(sheets)/ai-pristanak');
+    expect(setConsents).not.toHaveBeenCalled();
+    expect(consents.get('ai')).toBe(false);
+
+    const WithConsent = () => {
+      consents.set('ai', true);
+      return <ProfilScreen />;
+    };
+    await open(<WithConsent />);
+    expect(screen.getByTestId('sw-ai').props.accessibilityState.checked).toBe(true);
+    await fireEvent.press(screen.getByTestId('sw-ai'));
+    expect(setConsents).toHaveBeenCalledWith({ ai: false });
+    await waitFor(() => expect(consents.get('ai')).toBe(false));
   });
 
   it('signed in: email, sign out and delete account on the card and in the list', async () => {
@@ -181,11 +196,11 @@ describe('Vaktija', () => {
 });
 
 describe('Privatnost', () => {
-  it('shows three sections without AI, opens the policy and the terms', async () => {
+  it('shows four sections with the AI provider, opens the policy and the terms', async () => {
     const link = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     await open(<PrivatnostScreen />);
-    for (const id of ['phone', 'server', 'rights']) expect(screen.getByTestId(`privacy-${id}`)).toBeTruthy();
-    expect(screen.queryByTestId('privacy-ai')).toBeNull();
+    for (const id of ['phone', 'server', 'ai', 'rights']) expect(screen.getByTestId(`privacy-${id}`)).toBeTruthy();
+    expect(within(screen.getByTestId('privacy-ai')).getByText(/Servis: Anthropic \(Claude\)/)).toBeTruthy();
     await fireEvent.press(screen.getByTestId('btn-open-policy'));
     expect(link).toHaveBeenCalledWith(POLICY_URL);
     await fireEvent.press(screen.getByTestId('btn-open-terms'));
