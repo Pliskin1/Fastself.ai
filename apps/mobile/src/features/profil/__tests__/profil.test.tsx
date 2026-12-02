@@ -200,7 +200,7 @@ describe('Privatnost', () => {
     const link = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     await open(<PrivatnostScreen />);
     for (const id of ['phone', 'server', 'ai', 'rights']) expect(screen.getByTestId(`privacy-${id}`)).toBeTruthy();
-    expect(within(screen.getByTestId('privacy-ai')).getByText(/Servis: Anthropic \(Claude\)/)).toBeTruthy();
+    expect(within(screen.getByTestId('privacy-ai')).getByText(/Servis: Cloudflare \(Workers AI\)/)).toBeTruthy();
     await fireEvent.press(screen.getByTestId('btn-open-policy'));
     expect(link).toHaveBeenCalledWith(POLICY_URL);
     await fireEvent.press(screen.getByTestId('btn-open-terms'));

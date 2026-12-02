@@ -409,7 +409,7 @@ Verb agreement changes with the plural form, so `passed` has three keys; pick wi
 | ai.consent.b2 | Obrok i sastojke koje izabereš |
 | ai.consent.b3 | Jezik odgovora |
 | ai.consent.never | Ne šaljemo ime, email, vjeru, lokaciju ni sigurnosne odgovore. Servis: {provider}. Pristanak povlačiš u Profilu. |
-| ai.consent.provider | Anthropic (Claude) (D-32) |
+| ai.consent.provider | Cloudflare (Workers AI) (D-32, provider changed in T29) |
 | ai.consent.allow | Dozvoli |
 | delete.title.account | Obrisati nalog? |
 | delete.title.local | Obrisati podatke sa telefona? |

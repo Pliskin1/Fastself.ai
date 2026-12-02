@@ -194,7 +194,7 @@ describe('ai-pristanak sheet', () => {
 
   it('names the provider, allows through setConsents and closes', async () => {
     await sheet();
-    expect(screen.getByText(/Servis: Anthropic \(Claude\)/)).toBeTruthy();
+    expect(screen.getByText(/Servis: Cloudflare \(Workers AI\)/)).toBeTruthy();
     expect(consents.get('ai')).toBe(false);
     await fireEvent.press(screen.getByTestId('btn-ai-allow'));
     const { setConsents } = jest.requireMock<typeof import('@/sync/consents')>('@/sync/consents');

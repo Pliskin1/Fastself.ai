@@ -42,7 +42,7 @@ asking a human.
   - State, validation and backend client: zustand, zod, `@supabase/supabase-js`.
 - `packages/core`: pure TypeScript with no React Native imports. Its only runtime deps are `adhan` and `zod`. Tests run on Vitest.
 - `supabase/`: Postgres (EU, Frankfurt), RLS, and Edge Functions (Deno, TypeScript). The AI provider sits behind one
-  interface; the default is Anthropic `claude-haiku-5-5`.
+  interface; the only provider is Cloudflare Workers AI (D-32).
 - Tests:
   - Vitest for core, and Jest with jest-expo and @testing-library/react-native for the app.
   - pgTAP through `supabase test db`, and `deno test` for functions.
