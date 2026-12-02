@@ -383,9 +383,12 @@
     // `discord`, `facebook`, `github`, `gitlab`, `google`, `keycloak`, `linkedin_oidc`, `notion`, `twitch`,
     // `twitter`, `x`, `slack_oidc`, `spotify`, `workos`, `zoom`.
     "external": {
+      // T37: native Sign in with Apple (iOS only). The id token's audience is the bundle id. Native sign-in needs no
+      // OAuth secret, so the secret stays unset. `enabled` stays a literal: CI starts the stack with no env, and an
+      // unset env() value is kept as its literal text, which is a harmless non-empty client id there.
       "apple": {
-        "enabled": false,
-        "client_id": "",
+        "enabled": true,
+        "client_id": "env(APPLE_CLIENT_ID)",
         // DO NOT commit your OAuth provider secret to git. Use environment variable substitution instead:
         "secret": "env(SUPABASE_AUTH_EXTERNAL_APPLE_SECRET)",
         // Overrides the default auth callback URL derived from auth.external_url.
@@ -396,6 +399,18 @@
         // If enabled, the nonce check will be skipped. Required for local sign in with Google auth.
         "skip_nonce_check": false,
         // If enabled, it will allow the user to successfully authenticate when the provider does not return an email address.
+        "email_optional": false,
+      },
+      // T37: native Google sign-in (iOS and Android) with the free @react-native-google-signin API. client_id is the
+      // comma-separated list of every Google client id, Web first (supabase/.env.example). The free API cannot pass a
+      // nonce and the Google iOS SDK puts its own into the id token, so the nonce check is skipped, as on dev.
+      "google": {
+        "enabled": true,
+        "client_id": "env(GOOGLE_CLIENT_IDS)",
+        "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)",
+        "redirect_uri": "",
+        "url": "",
+        "skip_nonce_check": true,
         "email_optional": false,
       },
     },

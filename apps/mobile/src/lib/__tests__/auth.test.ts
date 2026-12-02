@@ -1,6 +1,7 @@
 import { AuthApiError, AuthRetryableFetchError, AuthSessionMissingError } from '@supabase/supabase-js';
 import { act, renderHook } from '@testing-library/react-native';
 import * as AppleAuthentication from 'expo-apple-authentication';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { Platform } from 'react-native';
 import { getDb } from '@/db';
 import { kvGet, kvSet } from '@/db/repo/kv';
@@ -15,6 +16,7 @@ import {
   resetAuthForTests,
   sendEmailCode,
   signInApple,
+  signInGoogle,
   signInWithPassword,
   signUpWithPassword,
   signOut,
@@ -51,7 +53,28 @@ jest.mock('expo-crypto', () => ({
   CryptoDigestAlgorithm: { SHA256: 'SHA-256' },
 }));
 
+jest.mock('@react-native-google-signin/google-signin', () => ({
+  GoogleSignin: {
+    configure: jest.fn(),
+    hasPlayServices: jest.fn(),
+    signIn: jest.fn(),
+    signOut: jest.fn(),
+  },
+  statusCodes: {
+    SIGN_IN_CANCELLED: '12501',
+    IN_PROGRESS: 'ASYNC_OP_IN_PROGRESS',
+    PLAY_SERVICES_NOT_AVAILABLE: 'PLAY_SERVICES_NOT_AVAILABLE',
+    SIGN_IN_REQUIRED: '4',
+    NULL_PRESENTER: 'NULL_PRESENTER',
+  },
+  isErrorWithCode: (e: unknown) => typeof e === 'object' && e !== null && 'code' in e,
+  isSuccessResponse: (r: { type: string }) => r.type === 'success',
+}));
+
 const signInAsync = AppleAuthentication.signInAsync as jest.Mock;
+const gsi = GoogleSignin as unknown as Record<'configure' | 'hasPlayServices' | 'signIn' | 'signOut', jest.Mock>;
+const ENV_KEYS = ['EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID', 'EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID'] as const;
+const savedEnv: Partial<Record<(typeof ENV_KEYS)[number], string | undefined>> = {};
 const mockAppleToken = appleToken as jest.Mock;
 
 const user = (id: string, provider = 'email') => ({ id, app_metadata: { provider } });
@@ -79,10 +102,23 @@ beforeEach(() => {
   mockAppleToken.mockReset();
   mockAppleToken.mockResolvedValue({ ok: true, data: null });
   signInAsync.mockReset();
+  Object.values(gsi).forEach((fn) => fn.mockReset());
+  gsi.hasPlayServices.mockResolvedValue(true);
+  gsi.signOut.mockResolvedValue(null);
+  gsi.signIn.mockResolvedValue({ type: 'success', data: { idToken: 'g-id-token' } });
+  ENV_KEYS.forEach((k) => {
+    savedEnv[k] = process.env[k];
+  });
+  process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID = 'web-id';
+  process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID = 'ios-id';
   mockClient = { auth: mockAuth };
 });
 
 afterEach(() => {
+  ENV_KEYS.forEach((k) => {
+    if (savedEnv[k] === undefined) delete process.env[k];
+    else process.env[k] = savedEnv[k];
+  });
   jest.restoreAllMocks();
   jest.useRealTimers();
 });
@@ -304,6 +340,96 @@ describe('signInApple', () => {
   });
 });
 
+describe('signInGoogle', () => {
+  const libError = (code: string) => Object.assign(new Error('x'), { code });
+
+  beforeEach(() => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+  });
+
+  it('signs in with the ID token only and configures once', async () => {
+    expect(await signInGoogle()).toEqual({ ok: true });
+    expect(await signInGoogle()).toEqual({ ok: true });
+    expect(mockAuth.signInWithIdToken).toHaveBeenCalledWith({ provider: 'google', token: 'g-id-token' });
+    expect(gsi.configure).toHaveBeenCalledTimes(1);
+    expect(gsi.configure).toHaveBeenCalledWith({ webClientId: 'web-id', iosClientId: 'ios-id' });
+    expect(gsi.signOut).toHaveBeenCalledTimes(2);
+  });
+
+  it('passes no iosClientId on Android', async () => {
+    jest.replaceProperty(Platform, 'OS', 'android');
+    delete process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID;
+    expect(await signInGoogle()).toEqual({ ok: true });
+    expect(gsi.configure).toHaveBeenCalledWith({ webClientId: 'web-id' });
+  });
+
+  it('gives cancelled and no Supabase call when the dialog is closed', async () => {
+    gsi.signIn.mockResolvedValue({ type: 'cancelled', data: null });
+    expect(await signInGoogle()).toEqual({ ok: false, error: 'cancelled' });
+    expect(mockAuth.signInWithIdToken).not.toHaveBeenCalled();
+  });
+
+  it('gives server without an ID token', async () => {
+    gsi.signIn.mockResolvedValue({ type: 'success', data: { idToken: null } });
+    expect(await signInGoogle()).toEqual({ ok: false, error: 'server' });
+    expect(mockAuth.signInWithIdToken).not.toHaveBeenCalled();
+  });
+
+  it('gives offline for a network error from Supabase and from the library', async () => {
+    mockAuth.signInWithIdToken.mockResolvedValueOnce({ error: new AuthRetryableFetchError('net', 0) });
+    expect(await signInGoogle()).toEqual({ ok: false, error: 'offline' });
+    gsi.signIn.mockRejectedValueOnce(libError('7'));
+    expect(await signInGoogle()).toEqual({ ok: false, error: 'offline' });
+  });
+
+  it('gives server without a client and never calls the library', async () => {
+    mockClient = null;
+    expect(await signInGoogle()).toEqual({ ok: false, error: 'server' });
+    expect(gsi.signOut).not.toHaveBeenCalled();
+    expect(gsi.signIn).not.toHaveBeenCalled();
+    expect(gsi.configure).not.toHaveBeenCalled();
+  });
+
+  it('gives server without the web client id, before configure', async () => {
+    delete process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
+    expect(await signInGoogle()).toEqual({ ok: false, error: 'server' });
+    expect(gsi.configure).not.toHaveBeenCalled();
+  });
+
+  it('gives server on iOS without the iOS client id', async () => {
+    delete process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID;
+    expect(await signInGoogle()).toEqual({ ok: false, error: 'server' });
+    expect(gsi.configure).not.toHaveBeenCalled();
+  });
+
+  it('gives server when Play services are missing', async () => {
+    gsi.hasPlayServices.mockRejectedValue(libError('PLAY_SERVICES_NOT_AVAILABLE'));
+    expect(await signInGoogle()).toEqual({ ok: false, error: 'server' });
+    expect(gsi.signIn).not.toHaveBeenCalled();
+  });
+
+  it('gives cancelled for a second tap while a sign-in runs', async () => {
+    gsi.signIn.mockRejectedValue(libError('ASYNC_OP_IN_PROGRESS'));
+    expect(await signInGoogle()).toEqual({ ok: false, error: 'cancelled' });
+  });
+
+  it('still signs in when the best effort sign-out rejects', async () => {
+    gsi.signOut.mockRejectedValue(new Error('x'));
+    expect(await signInGoogle()).toEqual({ ok: true });
+  });
+
+  it.each([
+    [apiError('validation_failed', 400), 'server'],
+    [new AuthApiError('x', 400, undefined), 'server'],
+    [apiError('anything', 429), 'rate_limited'],
+    [apiError('over_request_rate_limit', 429), 'rate_limited'],
+    [new AuthRetryableFetchError('down', 503), 'server'],
+  ])('maps the Supabase error %p to %s', async (error, expected) => {
+    mockAuth.signInWithIdToken.mockResolvedValue({ error });
+    expect(await signInGoogle()).toEqual({ ok: false, error: expected });
+  });
+});
+
 describe('signUpWithPassword', () => {
   const session = { access_token: 'x' };
 
@@ -363,6 +489,21 @@ describe('signOut', () => {
     expect(mockAuth.signOut).toHaveBeenCalledWith({ scope: 'local' });
   });
 
+  it('signs out of Google after a Google sign-in, and still succeeds when that rejects', async () => {
+    jest.replaceProperty(Platform, 'OS', 'ios');
+    await signInGoogle();
+    gsi.signOut.mockClear();
+    gsi.signOut.mockRejectedValue(new Error('x'));
+    expect(await signOut()).toEqual({ ok: true });
+    expect(gsi.signOut).toHaveBeenCalledTimes(1);
+    expect(mockAuth.signOut).toHaveBeenCalledWith({ scope: 'local' });
+  });
+
+  it('never touches the Google library for an email user', async () => {
+    expect(await signOut()).toEqual({ ok: true });
+    expect(gsi.signOut).not.toHaveBeenCalled();
+  });
+
   it('ends signed out locally when the revoke fails or throws', async () => {
     const { result } = await renderHook(() => useSession());
     await emit('SIGNED_IN', user('u1'));
@@ -393,6 +534,8 @@ describe('useSession', () => {
     expect(result.current).toEqual({ user: null, provider: null });
     await emit('SIGNED_IN', user('u2', 'apple'));
     expect(result.current.provider).toBe('apple');
+    await emit('SIGNED_IN', user('u4', 'google'));
+    expect(result.current.provider).toBe('google');
   });
 
   it('keeps the same snapshot object on a token refresh', async () => {
