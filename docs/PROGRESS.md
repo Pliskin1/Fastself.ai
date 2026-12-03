@@ -5,18 +5,21 @@ Each person edits **only his own block** (D block here, A block at the bottom) s
 Log format, newest first, max 3 lines per task: `date time | task | result | next`.
 
 ## Now (updated by D at the 18:00 merge, after both blocks are in)
-- Day: Tue 1 Dec. Week of 1–5 Dec: T28, T29, T32, T37, T38, T39. iOS 1.0.0 (1) Waiting for Review since 28 Nov.
+- Day: Thu 3 Dec. Week of 1–5 Dec: T28, T29, T32, T37, T38, T39. iOS 1.0.0 (1) Waiting for Review since 28 Nov.
 - Open decisions: D-30 sign-in, D-31 OTA, D-32 AI provider (rows written, A confirms), D-24, D-25.
-- Blockers: D is not logged in to EAS on the Mac. Red tests: none.
+- Blockers: real AI on dev (A). Red tests: none.
 - Schedules: docs/team/DANILO-UPDATED.md, docs/team/ANDREJ-UPDATED.md.
 
 ## D (Danilo): now and log
-- Now: T38 steps 1–4, T39, T28, T29 (mock) and T37 review merged. Android preview APK 1.1.0 (3) built and sent to A. Next: iPhone build (needs Pavle: Sign in with Apple on the App ID + key, via A), Thu iPhone check of T37, first `eas update`. Still open: release 1.0.0 after approval, revoke the ASC API key.
+- Now: T38 steps 1–5, T39, T28, T29 (mock + fallback fix #80) and T37 review done. Next: in-app terms (PR #75), `gate.test.tsx` timeout, T29 against the real AI (waits for A). Fri: `version`, Android store build, T32. Still open: release 1.0.0 after approval, revoke the ASC API key.
 - For A: `version` is already 1.1.0 (T38); T37 ships in it, no further bump on Friday.
 - ZAHTJEV ZA A: privacy policy and store answers must mention the Expo update server (OS, project id, random token) before the first build with expo-updates.
 - ZAHTJEV ZA A: keep prod awake and `review@fastself.ai` working during review; keepalive must touch the DB.
-- Waiting for A: nothing.
+- Waiting for A: working `meal-suggest` on dev; OTA check on Android.
 - Log:
+  - 2026-12-03 | T38 drill + step 5 | first `eas update` on `preview`, rollback to previous and to built-in checked on iPhone; `docs/OTA.md` | A checks Android; Fri `version` + store build
+  - 2026-12-03 | T37 iPhone check | iOS 1.1.0 preview build via ASC API key; Apple and Google sign-in and account delete pass on dev; App Privacy for 1.1.0 published | —
+  - 2026-12-03 | T29 fix | server fallback was shown as an AI answer, fixed (#80); real AI still unavailable on dev | A: `meal-suggest` logs
   - 2026-12-02 | T38 preview + T37 review | #66 reviewed and merged (A fixed the iOS EAS env check), docs #67; EAS login done (Release Manager); Android APK 1.1.0 (3) on `preview`, sent to A | iPhone build waits for Pavle (capability + key via A); Thu check on iPhone
   - 2026-12-02 | T29 | asistent screen (our recipes, AI tab with mock), consent sheet naming Anthropic, Profil AI switch, Danas entry; AI recipes re-validated, rejected ones only counted; verify green | push; check against real `meal-suggest` on dev (A, 18:00). Open: accusative labels ("ribu"), mentor to confirm rejected-suggestion display (SCREENS §10)
   - 2026-12-02 | T38 step 4 | Profil footer shows the running update (short id, or "ugrađeno u aplikaciju"); expo-updates mocked in the test file; verify | push; check on the phone after the first `eas update` (Thu)
