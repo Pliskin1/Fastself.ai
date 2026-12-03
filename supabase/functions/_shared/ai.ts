@@ -71,7 +71,12 @@ export function mockProvider(): AiProvider {
 
 // ---------------------------------------------------------------- shared by the real providers
 
-export const AI_TIMEOUT_MS = 12_000;
+// Total time for all provider calls of one request (first call plus the retry), not per call. Workers AI (llama 3.3
+// 70b, 3 recipes) answers in about 10 to 13 s; 12 s timed out most calls on dev (3 Dec). Stays under the app's 30 s
+// FUNCTION_TIMEOUT_MS in apps/mobile/src/lib/api.ts.
+export const AI_TIMEOUT_MS = 25_000;
+/** The retry runs only when at least this much of AI_TIMEOUT_MS is left; otherwise built-ins right away. */
+export const MIN_RETRY_MS = 10_000;
 
 export function buildSystemPrompt(input: SuggestInput): string {
   const forbidden = input.forbidden.map((c) => CATEGORY_LABEL[c] ?? c).join(', ') || 'ništa';

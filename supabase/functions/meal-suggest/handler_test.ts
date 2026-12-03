@@ -78,7 +78,7 @@ function scripted(...responses: (RawRecipe[] | Error)[]): AiProvider & { calls: 
 }
 
 const handler = (provider: AiProvider | null, lim = limiter()) =>
-  createHandler({ provider, providerName: 'cloudflare', limiter: lim, timeoutMs: 200 });
+  createHandler({ provider, providerName: 'cloudflare', limiter: lim, timeoutMs: 200, minRetryMs: 50 });
 
 // ---------------------------------------------------------------- input validation
 
@@ -336,6 +336,62 @@ Deno.test('a provider timeout gives fallback', async () => {
   const data = await (await handler(hanging)(post(body()))).json();
   assertEquals(data.fallback, true);
   assertEquals(data.provider, 'cloudflare');
+});
+
+Deno.test('the retry gets only the time left of the shared budget, not a fresh timeout', async () => {
+  let calls = 0;
+  const slowThenHanging: AiProvider = {
+    name: 'cloudflare',
+    suggest: () =>
+      ++calls === 1 ? new Promise((resolve) => setTimeout(() => resolve([bad('A')]), 200)) : new Promise(() => {}),
+  };
+  const h = createHandler({
+    provider: slowThenHanging,
+    providerName: 'cloudflare',
+    limiter: limiter(),
+    timeoutMs: 400,
+    minRetryMs: 100,
+  });
+  const t0 = Date.now();
+  const data = await (await h(post(body()))).json();
+  const ms = Date.now() - t0;
+  assertEquals(calls, 2);
+  assertEquals(data.fallback, true);
+  // A per-call timeout would take 200 + 400 ms; the shared budget ends at about 400 ms.
+  assert(ms < 520, `took ${ms} ms`);
+});
+
+Deno.test('with less than minRetryMs left there is no retry: built-ins right away', async () => {
+  let t = 1_000_000;
+  const provider = scripted([bad('A'), bad('B'), bad('C')]);
+  const slow: AiProvider = {
+    name: 'cloudflare',
+    suggest: (input, note) => {
+      t += 20_000; // the first answer took 20 s of the 25 s budget
+      return provider.suggest(input, note);
+    },
+  };
+  const lines: string[] = [];
+  const log = console.log;
+  console.log = (...a: unknown[]) => lines.push(a.join(' '));
+  let data;
+  try {
+    const h = createHandler({
+      provider: slow,
+      providerName: 'cloudflare',
+      limiter: limiter(),
+      now: () => t,
+      timeoutMs: 25_000,
+      minRetryMs: 10_000,
+    });
+    data = await (await h(post(body()))).json();
+  } finally {
+    console.log = log;
+  }
+  assertEquals(provider.calls.length, 1);
+  assertEquals(data.fallback, true);
+  assert(data.recipes.length > 0, 'no built-ins');
+  assert(lines.join('\n').includes('"retrySkipped":true'), 'retrySkipped not logged');
 });
 
 Deno.test('an unknown or unconfigured provider gives fallback with built-ins', async () => {

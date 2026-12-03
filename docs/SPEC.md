@@ -84,7 +84,7 @@ Kasnije, van dopune: Live Activity, iPad, udaljeno ažuriranje paketa pravila, e
 - **AI:** dobija samo zabranjene kategorije, riječi koje se izbjegavaju, obrok, namirnice i jezik. Nikad ime, email, identifikator korisnika, praksu, vjeru ni lokaciju.
 - **Bezbjednost:** RLS na svim tabelama. Ključevi postoje samo u tajnama edge funkcija; u aplikaciji i gitu nema tajni. AI: 20 poziva dnevno po instalaciji, 60 po IP adresi.
 - **Tačnost:** pravila i Vaskrs za 2026. i 2027. kao zvanični kalendar; vremena za Podgoricu unutar ±2 min od vaktije IZ CG.
-- **Ostalo:** bez mreže radi sve osim AI, prijave i sinhronizacije. Start do ekrana Danas ispod 2 s; AI rok 12 s. Dodirne mete 44 pt, VoiceOver, TalkBack, Dynamic Type, Reduce Motion. Crnogorski, ijekavica; datumi u zoni Europe/Podgorica. OTA nosi samo JavaScript; nativna izmjena ide kroz prodavnicu.
+- **Ostalo:** bez mreže radi sve osim AI, prijave i sinhronizacije. Start do ekrana Danas ispod 2 s; AI rok 25 s. Dodirne mete 44 pt, VoiceOver, TalkBack, Dynamic Type, Reduce Motion. Crnogorski, ijekavica; datumi u zoni Europe/Podgorica. OTA nosi samo JavaScript; nativna izmjena ide kroz prodavnicu.
 
 | Zahtjev iz dopune | Stanje 3.12. |
 |------|---------|
