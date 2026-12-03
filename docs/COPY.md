@@ -313,7 +313,7 @@ reference; when this file and the prototype differ, this file wins.
 | profil.rem.ramadan.sub | 30 minuta prije zore i na akšam |
 | profil.group.privacy | Privatnost i podaci |
 | profil.ai | AI prijedlozi jela |
-| profil.ai.sub | šalje samo listu zabranjenih namirnica |
+| profil.ai.sub | šalje zabranjene namirnice, obrok i sastojke |
 | profil.ai.on / off | AI prijedlozi su uključeni / AI prijedlozi su isključeni |
 | profil.sync | Sinhronizacija |
 | profil.sync.sub | prakse i alergije na serveru u EU, uz nalog |
@@ -347,7 +347,7 @@ reference; when this file and the prototype differ, this file wins.
 | privatnost.server.title | Na server ide |
 | privatnost.server.body | Samo uz nalog i tvoj pristanak: prakse, alergije i istorija, na serverima u EU (Frankfurt). Prijave grešaka idu bez imena. |
 | privatnost.ai.title | AI vidi |
-| privatnost.ai.body | Samo uz pristanak: listu zabranjenih namirnica, obrok i sastojke koje izabereš. Servis: {provider}. Bez imena, emaila, vjere i lokacije. |
+| privatnost.ai.body | Samo uz pristanak: listu zabranjenih namirnica, riječi koje upišeš da se izbjegavaju, obrok i sastojke koje izabereš. Servis: {provider}. Bez imena, emaila, vjere i lokacije. |
 | privatnost.rights.title | Tvoja prava |
 | privatnost.rights.body | Podatke izvoziš i brišeš u Profilu. Pristanke povlačiš bilo kad. Pitanja: {email}. |
 | privatnost.policy | Cijela politika privatnosti |
@@ -406,7 +406,7 @@ Verb agreement changes with the plural form, so `passed` has three keys; pick wi
 | report.sent | Prijava je poslata. Hvala. |
 | ai.consent.title | Dozvoli AI prijedloge? |
 | ai.consent.body | Da bismo predložili jelo, AI servisu treće strane šaljemo samo ovo: |
-| ai.consent.b1 | Listu namirnica koje danas ne smiješ |
+| ai.consent.b1 | Listu namirnica koje danas ne smiješ i riječi koje upišeš da se izbjegavaju |
 | ai.consent.b2 | Obrok i sastojke koje izabereš |
 | ai.consent.b3 | Jezik odgovora |
 | ai.consent.never | Ne šaljemo ime, email, vjeru, lokaciju ni sigurnosne odgovore. Servis: {provider}. Pristanak povlačiš u Profilu. |
