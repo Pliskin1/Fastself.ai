@@ -20,7 +20,7 @@ export default {
   'profil.rem.ramadan.sub': '30 minuta prije zore i na akšam',
   'profil.group.privacy': 'Privatnost i podaci',
   'profil.ai': 'AI prijedlozi jela',
-  'profil.ai.sub': 'šalje samo listu zabranjenih namirnica',
+  'profil.ai.sub': 'šalje zabranjene namirnice, obrok i sastojke',
   'profil.ai.on': 'AI prijedlozi su uključeni',
   'profil.ai.off': 'AI prijedlozi su isključeni',
   'profil.sync': 'Sinhronizacija',
@@ -64,7 +64,7 @@ export default {
     'Samo uz nalog i tvoj pristanak: prakse, alergije i istorija, na serverima u EU (Frankfurt). Prijave grešaka idu bez imena.',
   'privatnost.ai.title': 'AI vidi',
   'privatnost.ai.body':
-    'Samo uz pristanak: listu zabranjenih namirnica, obrok i sastojke koje izabereš. Servis: {provider}. Bez imena, emaila, vjere i lokacije.',
+    'Samo uz pristanak: listu zabranjenih namirnica, riječi koje upišeš da se izbjegavaju, obrok i sastojke koje izabereš. Servis: {provider}. Bez imena, emaila, vjere i lokacije.',
   'privatnost.rights.title': 'Tvoja prava',
   'privatnost.rights.body':
     'Podatke izvoziš i brišeš u Profilu, a nalog brišeš u Profilu pod Obriši nalog. Pristanke povlačiš bilo kad. Pitanja: {email}.',

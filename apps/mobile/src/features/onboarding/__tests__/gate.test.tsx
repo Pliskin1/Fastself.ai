@@ -31,6 +31,9 @@ jest.mock('@/sync/consents', () => ({
   setConsents: jest.fn(async () => ({ ok: true })),
 }));
 
+// The first render loads the whole app directory, which takes longer than 5 s when the full suite runs.
+jest.setTimeout(20_000);
+
 const NOW = at('2026-12-02T16:30');
 
 const PUBLIC = /^(index|uslovi|privatnost|dev|\(onboarding\)\/.*)$/;

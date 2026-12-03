@@ -52,7 +52,7 @@ export default {
   'asistent.pantry.jabuka': 'jabuka',
   'ai.consent.title': 'Dozvoli AI prijedloge?',
   'ai.consent.body': 'Da bismo predložili jelo, AI servisu treće strane šaljemo samo ovo:',
-  'ai.consent.b1': 'Listu namirnica koje danas ne smiješ',
+  'ai.consent.b1': 'Listu namirnica koje danas ne smiješ i riječi koje upišeš da se izbjegavaju',
   'ai.consent.b2': 'Obrok i sastojke koje izabereš',
   'ai.consent.b3': 'Jezik odgovora',
   'ai.consent.never':
