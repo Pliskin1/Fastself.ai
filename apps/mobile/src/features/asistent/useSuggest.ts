@@ -47,7 +47,13 @@ export function useSuggest(args: Args): { state: SuggestState; generate: () => v
         setState({ phase: 'error', error: result.error });
         return;
       }
-      const { passed, rejected } = checkRecipes(result.data.recipes, plan, settings);
+      // `fallback` means the recipes are our built-ins, not an AI answer: never show them as one.
+      const { fallback } = result.data;
+      if (fallback && result.data.rejected.length === 0) {
+        setState({ phase: 'error', error: 'server' });
+        return;
+      }
+      const { passed, rejected } = checkRecipes(fallback ? [] : result.data.recipes, plan, settings);
       haptics.success();
       setState({ phase: 'done', recipes: passed, rejected: rejected + result.data.rejected.length });
     } finally {
