@@ -6,7 +6,7 @@ import { t } from '@/copy/sr';
 import { font } from '@/theme/fonts';
 import { color } from '@/theme/tokens';
 
-export const TERMS_SECTIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
+export const TERMS_SECTIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 
 const open = (url: string) => () => {
   Linking.openURL(url).catch(() => undefined);

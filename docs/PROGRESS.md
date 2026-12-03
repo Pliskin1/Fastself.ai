@@ -11,12 +11,13 @@ Log format, newest first, max 3 lines per task: `date time | task | result | nex
 - Schedules: docs/team/DANILO-UPDATED.md, docs/team/ANDREJ-UPDATED.md.
 
 ## D (Danilo): now and log
-- Now: T38 steps 1–5, T39, T28, T29 (mock + fallback fix #80) and T37 review done. Next: in-app terms (PR #75), `gate.test.tsx` timeout, T29 against the real AI (waits for A). Fri: `version`, Android store build, T32. Still open: release 1.0.0 after approval, revoke the ASC API key.
+- Now: T38 steps 1–5, T39, T28, T29 (mock + fallback fix #80) and T37 review done. In-app terms and `gate.test.tsx` timeout done (PR open). Next: T29 against the real AI (waits for A). Fri: `version`, Android store build, T32. Still open: release 1.0.0 after approval, revoke the ASC API key.
 - For A: `version` is already 1.1.0 (T38); T37 ships in it, no further bump on Friday.
 - ZAHTJEV ZA A: privacy policy and store answers must mention the Expo update server (OS, project id, random token) before the first build with expo-updates.
 - ZAHTJEV ZA A: keep prod awake and `review@fastself.ai` working during review; keepalive must touch the DB.
 - Waiting for A: working `meal-suggest` on dev; OTA check on Android.
 - Log:
+  - 2026-12-03 | in-app terms + gate test (A's ZAHTJEV) | Uslovi match `docs/legal/terms.md` (10 items, 3 Dec), test keeps them in step; `gate.test.tsx` timeout 20 s; verify green | merge, OTA, look on the phone
   - 2026-12-03 | T38 drill + step 5 | first `eas update` on `preview`, rollback to previous and to built-in checked on iPhone; `docs/OTA.md` | A checks Android; Fri `version` + store build
   - 2026-12-03 | T37 iPhone check | iOS 1.1.0 preview build via ASC API key; Apple and Google sign-in and account delete pass on dev; App Privacy for 1.1.0 published | —
   - 2026-12-03 | T29 fix | server fallback was shown as an AI answer, fixed (#80); real AI still unavailable on dev | A: `meal-suggest` logs
