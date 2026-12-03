@@ -33,10 +33,12 @@ Server steps:
 1. Validate; return 400 with `{ error: 'invalid_input' }` on failure.
 2. Rate limit: `private.ai_usage` keyed by `sha256(device + HASH_SALT)` and the day allows 20 a day; an IP bucket in memory
    allows 60 a day. Exceeding either returns 429 `{ error: 'rate_limited' }`.
-3. Call the provider (§5) for 3 recipes, with a timeout of 12 s.
+3. Call the provider (§5) for 3 recipes. All provider calls of one request share one 25 s budget (`AI_TIMEOUT_MS`),
+   which keeps the function under the app's 30 s timeout. A timeout or provider error gives the fallback of step 5 at once.
 4. Map each recipe's ingredients to categories (core `categorize`) and run `validateRecipe` against `forbidden` + `avoid`.
    Drop failures and return their reasons in `rejected` (max 2).
-5. If fewer than 1 recipe passes, retry once with the reasons appended to the prompt. If it still fails, return
+5. If fewer than 1 recipe passes, retry once with the reasons appended to the prompt, using only the time left of the
+   budget; with less than 10 s left (`MIN_RETRY_MS`) there is no retry. If it still fails, or there was no retry, return
    `fallback: true` with up to 3 built-in recipes from core that pass.
 Response 200:
 ```ts

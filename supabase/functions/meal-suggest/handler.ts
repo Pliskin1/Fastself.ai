@@ -1,6 +1,6 @@
 import { z } from 'jsr:@zod/zod@^4.1';
 import type { AiProvider, RawRecipe, SuggestInput } from '../_shared/ai.ts';
-import { AI_TIMEOUT_MS } from '../_shared/ai.ts';
+import { AI_TIMEOUT_MS, MIN_RETRY_MS } from '../_shared/ai.ts';
 import { categorize, CATEGORIES, MEAL_IDS, RECIPES, validateRecipe, type Recipe } from '../_shared/coreApi.ts';
 import { errors, json } from '../_shared/json.ts';
 import { clientIp, type Limiter } from '../_shared/limits.ts';
@@ -31,7 +31,10 @@ export interface Deps {
   providerName: string;
   limiter: Limiter;
   now?: () => number;
+  /** Total time for all provider calls of one request. */
   timeoutMs?: number;
+  /** The retry runs only when at least this much of `timeoutMs` is left. */
+  minRetryMs?: number;
 }
 
 interface Rejected {
@@ -73,6 +76,7 @@ function fallbackRecipes(input: SuggestInput): Recipe[] {
 export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
   const now = deps.now ?? Date.now;
   const timeoutMs = deps.timeoutMs ?? AI_TIMEOUT_MS;
+  const minRetryMs = deps.minRetryMs ?? MIN_RETRY_MS;
 
   return async (req) => {
     if (req.method !== 'POST') return errors.methodNotAllowed();
@@ -112,13 +116,21 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
     let providerFailed = false;
     let providerError: string | undefined;
     let note: string | undefined;
+    let retrySkipped = false;
     const provider = deps.provider;
+    // One budget for both calls, so first call + retry never outlast the app's own timeout.
+    const deadline = now() + timeoutMs;
 
     for (let attempt = 0; provider && attempt < 2 && passed.length === 0 && !providerFailed; attempt++) {
+      const left = deadline - now();
+      if (attempt > 0 && left < minRetryMs) {
+        retrySkipped = true; // too little time for a useful second answer: built-ins now
+        break;
+      }
       calls++;
       let raws: RawRecipe[];
       try {
-        raws = await withTimeout(() => provider.suggest(input, note), timeoutMs);
+        raws = await withTimeout(() => provider.suggest(input, note), left);
       } catch (error) {
         providerFailed = true; // timeout, network or bad response: no retry, built-ins instead
         // Our own messages ("provider status 401", a timeout); never the request, so no user data in the log.
@@ -152,6 +164,7 @@ export function createHandler(deps: Deps): (req: Request) => Promise<Response> {
         fallback,
         providerFailed,
         providerError,
+        retrySkipped,
         ms: now() - started,
       }),
     );
