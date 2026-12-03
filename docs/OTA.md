@@ -89,7 +89,7 @@ Channel `preview`, runtime 1.1.0, commit `2f8fda2`, published for iOS and Androi
 | Second update on top of the first | 41 s | `01a23c1f` |
 | Back to the first update (`update:republish`) | 4 s | `01a23c20` |
 | Back to the built-in bundle (`update:roll-back-to-embedded`) | 5 s | "ugrađeno u aplikaciju" |
-| Latest `main` published again | 32 s | `01a23c24` expected, not yet confirmed |
+| Latest `main` published again | 32 s | `01a23c24` |
 
 - A rollback takes seconds to publish. A phone gets it only after it is opened online and restarted, so users who do
   not open the app keep the old version until they do.
