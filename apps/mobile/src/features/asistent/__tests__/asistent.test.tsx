@@ -161,6 +161,37 @@ describe('Asistent', () => {
     expect(within(screen.getByTestId('list-ours')).getAllByTestId(/-toggle$/).length).toBeGreaterThan(0);
   });
 
+  it('server fallback is not shown as an AI answer: the AI error text and our recipes', async () => {
+    const built = { id: 'x', title: 'Ugrađeni recept', timeMin: 10, meals: ['rucak'], cats: [], ingredients: [], steps: [] };
+    suggest().mockResolvedValueOnce({
+      ok: true,
+      data: { recipes: [built], rejected: [], fallback: true, provider: 'cloudflare' },
+    });
+    await open();
+    consents.set('ai', true);
+    await toAi();
+    await fireEvent.press(screen.getByTestId('btn-generate'));
+    expect(await screen.findByTestId('ai-error')).toBeTruthy();
+    expect(screen.queryByTestId('list-ai')).toBeNull();
+    expect(screen.queryByText('Ugrađeni recept')).toBeNull();
+    expect(screen.getByTestId('list-ours')).toBeTruthy();
+  });
+
+  it('fallback because every AI recipe was rejected: says none passed, shows no built-in as AI', async () => {
+    const built = { id: 'x', title: 'Ugrađeni recept', timeMin: 10, meals: ['rucak'], cats: [], ingredients: [], steps: [] };
+    suggest().mockResolvedValueOnce({
+      ok: true,
+      data: { recipes: [built], rejected: [{ title: 'Riba', reason: 'r' }], fallback: true, provider: 'cloudflare' },
+    });
+    await open();
+    consents.set('ai', true);
+    await toAi();
+    await fireEvent.press(screen.getByTestId('btn-generate'));
+    expect(await screen.findByTestId('ai-rejected')).toBeTruthy();
+    expect(screen.getByText(/Nijedan recept nije prošao provjeru/)).toBeTruthy();
+    expect(screen.queryByText('Ugrađeni recept')).toBeNull();
+  });
+
   it('rate limit shows the limit text', async () => {
     suggest().mockResolvedValueOnce({ ok: false, error: 'rate_limited' });
     await open();
