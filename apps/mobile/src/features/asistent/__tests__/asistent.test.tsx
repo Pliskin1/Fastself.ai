@@ -162,7 +162,15 @@ describe('Asistent', () => {
   });
 
   it('server fallback is not shown as an AI answer: the AI error text and our recipes', async () => {
-    const built = { id: 'x', title: 'Ugrađeni recept', timeMin: 10, meals: ['rucak'], cats: [], ingredients: [], steps: [] };
+    const built = {
+      id: 'x',
+      title: 'Ugrađeni recept',
+      timeMin: 10,
+      meals: ['rucak'],
+      cats: [],
+      ingredients: [],
+      steps: [],
+    };
     suggest().mockResolvedValueOnce({
       ok: true,
       data: { recipes: [built], rejected: [], fallback: true, provider: 'cloudflare' },
@@ -178,7 +186,15 @@ describe('Asistent', () => {
   });
 
   it('fallback because every AI recipe was rejected: says none passed, shows no built-in as AI', async () => {
-    const built = { id: 'x', title: 'Ugrađeni recept', timeMin: 10, meals: ['rucak'], cats: [], ingredients: [], steps: [] };
+    const built = {
+      id: 'x',
+      title: 'Ugrađeni recept',
+      timeMin: 10,
+      meals: ['rucak'],
+      cats: [],
+      ingredients: [],
+      steps: [],
+    };
     suggest().mockResolvedValueOnce({
       ok: true,
       data: { recipes: [built], rejected: [{ title: 'Riba', reason: 'r' }], fallback: true, provider: 'cloudflare' },
