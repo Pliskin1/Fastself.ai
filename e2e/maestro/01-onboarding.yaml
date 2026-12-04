@@ -2,8 +2,9 @@
 # Wednesday 2.12.2026 is voda by tipik (Božićni post + Srijeda); the cap "ulje" must show "Post na ulju".
 appId: ai.fastself.app
 ---
-- launchApp:
-    clearState: true
+# No clearState: it sends a dev build to the Expo launcher. `reset=1` gives the same fresh state.
+- launchApp
+- extendedWaitUntil: { visible: 'Profil|Počni', timeout: 30000 }
 - openLink: 'fastself://dev?reset=1&date=2026-12-02&time=16:30'
 - assertVisible: 'Svaki post ima svoje vrijeme.'
 - tapOn: { id: 'btn-start' }

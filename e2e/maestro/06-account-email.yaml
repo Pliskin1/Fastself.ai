@@ -9,12 +9,18 @@ env:
 - openLink: 'fastself://dev?reset=1&preset=orthodox&date=2026-12-02&time=12:00&tab=profil'
 - tapOn: { id: 'btn-open-account' }
 - assertVisible: { id: 'screen-nalog' }
+- scrollUntilVisible:
+    element: { id: 'seg-auth-mode-signUp' }
 - tapOn: { id: 'seg-auth-mode-signUp' }
+- scrollUntilVisible:
+    element: { id: 'input-email' }
 - tapOn: { id: 'input-email' }
 - inputText: ${EMAIL}
 - tapOn: { id: 'input-password' }
 - inputText: ${PASSWORD}
 - hideKeyboard
+- scrollUntilVisible:
+    element: { id: 'btn-auth-submit' }
 - tapOn: { id: 'btn-auth-submit' }
 - tapOn: { text: 'Not Now', optional: true }
 - assertVisible: 'Šta da sinhronizujemo?'
