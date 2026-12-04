@@ -1,6 +1,6 @@
 # fastself.ai: specifikacija projekta
 
-Verzija 1.1, 3. decembar 2026. Tim: Danilo i Andrej. Stanje koda: glavna grana na dan 3.12.2026.
+Verzija 1.1, 4. decembar 2026. Tim: Danilo i Andrej. Stanje koda: glavna grana na dan 4.12.2026.
 
 ## 1. Uvod
 
@@ -11,7 +11,7 @@ Verzija 1.1, 3. decembar 2026. Tim: Danilo i Andrej. Stanje koda: glavna grana n
 **Verzije.** Jedan kod (Expo) za iOS i Android.
 
 - **1.0.0, objavljena.** Predata na App Store pregled 28.11.2026. i čeka odobrenje; na Google Playu je u zatvorenom testu. Ima uvodni tok, Danas, Kalendar, Plan, Tajmer, Profil, podsjetnike, opcioni nalog sa **emailom i lozinkom**, sinhronizaciju uz pristanak, izvoz, brisanje naloga i prijavu greške. **Nema AI funkcija** (ekran „Šta da jedem” je sakriven) i nema prijave preko Applea ni Googlea.
-- **1.1.0, u izradi.** Osnovni tok iz dopune: sigurnosni korak koji se ne može zaobići, „Šta da jedem” sa AI prijedlogom, prijava preko Googlea i (na iPhoneu) Applea, hrana na kartici dana u Kalendaru, ažuriranja preko mreže (OTA). Android verzija za Google Play pravi se 4.12; App Store pregled zavisi od ishoda pregleda verzije 1.0.0.
+- **1.1.0, izrađena, u provjeri.** Osnovni tok iz dopune: sigurnosni korak koji se ne može zaobići, „Šta da jedem” sa AI prijedlogom, prijava preko Googlea i (na iPhoneu) Applea, hrana na kartici dana u Kalendaru, ažuriranja preko mreže (OTA). Od 4.12. radi na produkcijskoj pozadini. Android verzija (1.1.0, kod 4) je na Google Playu u internom testu; nova Android izdanja idu u interni test. iOS verzija 1.1.0 (2) je na TestFlightu, a TestFlight pregled za mentorku je predat i čeka Apple. App Store pregled verzije 1.1.0 zavisi od ishoda pregleda verzije 1.0.0.
 
 **Načela.** Podaci su prvo na telefonu, a nalog je opcion. Pravila posta su podaci sa verzijom i izvorima, ne kod. AI dobija samo anonimni upit, uz pristanak, i svaki recept se provjerava dva puta. Nema analitike ni praćenja. Aplikacija nije medicinska i to kaže.
 
@@ -62,15 +62,15 @@ Kasnije, van dopune: Live Activity, iPad, udaljeno ažuriranje paketa pravila, e
 
 **Korisničke priče iz dopune.**
 
-| Priča | Zahtjevi | Stanje 3.12.2026. |
+| Priča | Zahtjevi | Stanje 4.12.2026. |
 |---|---|---------|
 | US-FS-01 Uvodni tok i sigurnosni ekran | F-01, F-02, F-04 | Urađeno. U 1.0 se sigurnosni korak mogao preskočiti preko „Već imam nalog”; od 1.1 ne može. IF samo 12:12, 14:10, 16:8; bez praćenja težine. |
 | US-FS-02 Pravoslavni kalendar | F-05, F-09, F-10 | Urađeno i testirano. Poređenje sa zvaničnim kalendarom predstoji. Vaskrs nema naziv na kartici dana. |
 | US-FS-03 Ramazan | F-06, F-15 | Urađeno. Vremena za najbliži od 11 gradova; koordinate se ne čuvaju. |
 | US-FS-04 Povremeni post | F-12 | Urađeno. Post preživljava gašenje aplikacije. Istorija je grafikon 7 dana. |
-| US-FS-05 Obavještenja | F-16 | Urađeno, lokalna. Provjera poslije restarta telefona 4.12. |
-| US-FS-06 AI asistent | F-13, F-14 | Urađeno u 1.1. Razvojni server: dan na vodi dao je tri recepta bez ulja za 8,4 s; čorba od pasulja odbijena kad su mahunarke zabranjene. |
-| US-FS-07 Privatnost | F-17 do F-19 | Urađeno. Bez naloga sve ostaje na telefonu; sa nalogom i pristankom podaci idu na server u EU. AI ne dobija praksu. |
+| US-FS-05 Obavještenja | F-16 | Urađeno, lokalna. Provjera na Androidu 4.12. (kraj IF posta, podsjetnici poslije restarta aplikacije i telefona) je u toku. |
+| US-FS-06 AI asistent | F-13, F-14 | Urađeno u 1.1. Razvojni server: dan na vodi dao je tri recepta bez ulja za 8,4 s; čorba od pasulja odbijena kad su mahunarke zabranjene. Produkcija 4.12.: tri AI recepta, bez odbijenih; AI prijedlog radi na iPhoneu (TestFlight) i na Androidu (Google Play, interni test). |
+| US-FS-07 Privatnost | F-17 do F-19 | Urađeno. Bez naloga sve ostaje na telefonu; sa nalogom i pristankom podaci idu na server u EU. AI ne dobija praksu. Brisanje naloga provjereno 4.12. na produkciji na oba telefona; opoziv Apple prijave vratio je status 200. |
 | US-FS-08 Katolički kalendar | F-21 | Nije započeto: čekaju se pravila i izvor. |
 | US-FS-09 Dijeljeni pregled | F-22 | Nije započeto: oblik nije dogovoren. |
 | US-FS-10 Vidžeti, rad bez mreže | F-23 | Rad bez mreže urađen; vidžet nije. |
@@ -86,12 +86,12 @@ Kasnije, van dopune: Live Activity, iPad, udaljeno ažuriranje paketa pravila, e
 - **Tačnost:** pravila i Vaskrs za 2026. i 2027. kao zvanični kalendar; vremena za Podgoricu unutar ±2 min od vaktije IZ CG.
 - **Ostalo:** bez mreže radi sve osim AI, prijave i sinhronizacije. Start do ekrana Danas ispod 2 s; AI rok 25 s. Dodirne mete 44 pt, VoiceOver, TalkBack, Dynamic Type, Reduce Motion. Crnogorski, ijekavica; datumi u zoni Europe/Podgorica. OTA nosi samo JavaScript; nativna izmjena ide kroz prodavnicu.
 
-| Zahtjev iz dopune | Stanje 3.12. |
+| Zahtjev iz dopune | Stanje 4.12. |
 |------|---------|
 | Unit testovi kalendara za 10+ godina | Urađeno: Vaskrs 2020–2040, granice postova 2026–2036 |
 | Rubni slučajevi: ljetnje vrijeme, prelaz godine, preklapanje postova, sedmice bez posta | Urađeno |
-| Build i demo na pravom telefonu | Android svakodnevno; iPhone: TestFlight 1.0.0 provjeren 28.11. |
-| Tabele pravila kao podaci | Djelimično: zabranjene kategorije po nivou i pravila nafile su još u kodu; prelaze u pakete 4. i 5.12. |
+| Build i demo na pravom telefonu | Android svakodnevno, 1.1.0 iz Google Play internog testa; iPhone: TestFlight 1.1.0 (2) provjeren 4.12. |
+| Tabele pravila kao podaci | Djelimično: zabranjene kategorije po nivou i pravila nafile su još u kodu; prelaze u pakete kasnije, uz dogovor sa Danilom i mentorima, jer izmjena jezgra traži novo izdanje funkcije na produkciji |
 | Ključ LLM-a samo na serveru; praksa ne ide u analitiku | Urađeno |
 
 ## 5. Arhitektura
@@ -143,12 +143,12 @@ Brisanje naloga kaskadno briše sve redove korisnika. Sinhronizacija: pri prijav
 
 | Tačka | Ko zove | Šta radi | Stanje |
 |-----|-----|---------|---|
-| `POST meal-suggest` | poslije AI pristanka | Tri recepta, provjerena na serveru | razvojni server; produkcija 4.12. |
+| `POST meal-suggest` | poslije AI pristanka | Tri recepta, provjerena na serveru | produkcija (4.12.) |
 | `POST meal-plan` | isto | Jelovnik za 7 dana | nije urađeno |
-| `POST apple-token` | prijavljen korisnik | Čuva Apple token | razvojni server; produkcija 4.12. |
+| `POST apple-token` | prijavljen korisnik | Čuva Apple token | produkcija (4.12.) |
 | `POST delete-account` | prijavljen korisnik | Opoziva Apple token, briše korisnika | produkcija |
 | `GET health`, upis u `reports` | svako | Dostupnost; prijava greške | produkcija |
-| Supabase Auth | aplikacija | Email i lozinka; Google; Apple | email u produkciji, ostalo 4.12. |
+| Supabase Auth | aplikacija | Email i lozinka; Google; Apple | produkcija; Google i Apple uključeni 4.12. |
 
 Tačka `POST /api/ai/meal-suggest` iz dopune je naša funkcija `meal-suggest`. Umjesto skupa pravila šalju se samo zabranjene kategorije, da praksa ne napusti telefon. Zahtjev: `{ forbidden, avoid, meal, ingredients, locale, device, rulePackVersion }`; nepoznata polja se odbijaju. Odgovor: `{ recipes, rejected, fallback, provider }`. Ako nijedan recept ne prođe ni u drugom pokušaju, vraćaju se ugrađeni.
 
@@ -168,30 +168,30 @@ Expo SDK 58 (New Architecture), React Native, TypeScript strict, Expo Router, Re
 
 ## 10. Testiranje
 
-| Sloj | Alat | Stanje 3.12. |
+| Sloj | Alat | Stanje |
 |---|---|-----|
-| Jezgro: pravila, Vaskrs, hidžretski datumi, vaktija, provjera recepata | Vitest | 474 testa prolaze |
-| Aplikacija: ekrani, baza, sinhronizacija, prijava, obavještenja | Jest, RNTL | 1271 test prolazi |
+| Jezgro: pravila, Vaskrs, hidžretski datumi, vaktija, provjera recepata | Vitest | 474 testa prolaze (3.12.) |
+| Aplikacija: ekrani, baza, sinhronizacija, prijava, obavještenja | Jest, RNTL | 1271 test prolazi (3.12.) |
 | Baza: šema, RLS, pristanci, kaskadno brisanje | pgTAP | 211 testova, zadnje pokretanje 28.11. |
-| Edge funkcije: ulaz, ograničenja, odbijanje recepata | deno test | 69 testova prolazi |
-| E2E na iOS Simulatoru | Maestro | 8 tokova; tok za demo 4.12. |
+| Edge funkcije: ulaz, ograničenja, odbijanje recepata | deno test | 69 testova prolazi (3.12.) |
+| E2E na iOS Simulatoru | Maestro | 9 tokova; 4.12. na Simulatoru prolaze tok za demo, 01 i 04; 02 staje na slanju prijave, 06 nije pokrenut |
 | Uređaji, tačnost | ručno | matrica uređaja 4. i 5.12; vaktija provjerena 23.11. |
 
 Greška koja blokira izdavanje: pad aplikacije, gubitak podataka, pogrešno pravilo ili vrijeme, alergen prikazan kao dozvoljen.
 
 ## 11. Plan i predaja
 
-Od 1. do 5.12. spojeni su sigurnosni korak, AI prijedlog, Google i Apple prijava, hrana u Kalendaru i podešavanje OTA. Predstoje: produkcija za AI i prijavu i Android verzija (4.12), provjera Apple prijave na iPhoneu, prva OTA objava, tabele pravila kao podaci. Poslije, kad stignu odgovori: biblioteka recepata, katolički kalendar, vidžet, dijeljeni pregled.
+Od 1. do 4.12. spojeni su sigurnosni korak, AI prijedlog, Google i Apple prijava, hrana u Kalendaru i podešavanje OTA, a 4.12. je pozadina prebačena na produkciju i verzija 1.1.0 provjerena na oba telefona. Predstoje: prva OTA objava na kanalu `production`, provjere iz Google Play builda i matrica uređaja (4. i 5.12), tabele pravila kao podaci (uz dogovor sa Danilom i mentorima, jer traže novo izdanje funkcije na produkciji). Poslije, kad stignu odgovori: biblioteka recepata, katolički kalendar, vidžet, dijeljeni pregled.
 
 **Lista za predaju iz dopune.**
 
-| Stavka | Stanje 3.12. |
+| Stavka | Stanje 4.12. |
 |---------|---------|
-| Aplikacija radi na pravom telefonu | Android svakodnevno; iPhone: TestFlight 1.0.0 provjeren 28.11. Verzija 1.1.0 na oba 4. i 5.12. |
+| Aplikacija radi na pravom telefonu | Android svakodnevno; 1.1.0 (4) iz Google Play internog testa provjerena 4.12. na produkciji (prijava, AI, brisanje naloga). iPhone: TestFlight 1.1.0 (2) provjeren 4.12. na produkciji (AI, Apple prijava, brisanje naloga) |
 | Pravoslavna pravila i Vaskrs 2026. i 2027. prema zvaničnom kalendaru | Testovi prolaze (Vaskrs 12.4.2026. i 2.5.2027). Ljudsko poređenje čeka izbor kalendara i recenzenta |
 | Ramazanska vremena za Podgoricu | Unutar ±1 min od vaktije IZ CG za svih 30 dana novembra 2026. |
-| IF tajmer sa obavještenjem | Urađeno; provjera poslije restarta telefona 4.12. |
-| AI vraća usklađen obrok za dan posta | Urađeno u 1.1 na razvojnom serveru; produkcija 4.12. |
+| IF tajmer sa obavještenjem | Urađeno; provjera poslije restarta telefona na Androidu 4.12. je u toku |
+| AI vraća usklađen obrok za dan posta | Urađeno u 1.1; provjereno na produkciji 4.12. na oba telefona |
 | Sigurnosni ekran i napomene | Urađeno |
 | Unit testovi kalendara; specifikacija, README, repozitorijum | 474 testa u jezgru; ovaj dokument; README |
 | Zatim: katolički, dijeljeni pregled, vidžeti i rad bez mreže, biblioteka | Rad bez mreže urađen; ostalo čeka odgovore |
@@ -201,15 +201,15 @@ Od 1. do 5.12. spojeni su sigurnosni korak, AI prijedlog, Google i Apple prijava
 | Korak | Šta pokazujemo | Spremno |
 |---|----------|------|
 | 1. Uvodni tok i sigurnosni ekran | Prakse, sigurnosna pitanja, napomena da nije medicinska | da |
-| 2. Pravoslavni post, Vaskrs ove i sljedeće godine | Danas; Kalendar na 12.4.2026. i 2.5.2027. | da; zvanični kalendar nije u rukama |
+| 2. Pravoslavni post, Vaskrs ove i sljedeće godine | Danas; Kalendar na 12.4.2026. i 2.5.2027. | da, ali kartica tih dana ne nosi naziv „Vaskrs”; zvanični kalendar nije u rukama |
 | 3. Ramazan: Podgorica, metod, korekcija | Ekran Vaktija | da |
 | 4. IF: početak i obavještenje | Tajmer i zakazani podsjetnik | da |
-| 5. AI: usklađen obrok, a obrok koji krši pravilo se ne prihvata | Dan na vodi: recept sa uljem odbijen sa razlogom | poslije 4.12. |
+| 5. AI: usklađen obrok, a obrok koji krši pravilo se ne prihvata | Dan na vodi: recept sa uljem odbijen sa razlogom | da; AI na produkciji provjeren 4.12. |
 | 6. Podaci ostaju na telefonu | Ekran Privatnost; avionski režim | da |
 
 **Otvorena pitanja iz dopune.**
 
-| Pitanje | Odgovor tima 3.12. |
+| Pitanje | Odgovor tima 4.12. |
 |--------|---------|
 | Koji je zvanični pravoslavni kalendar | Otvoreno. Predlog: kalendar Mitropolije crnogorsko-primorske |
 | Metod za Podgoricu i viđenje mjeseca | Metod IZ CG; napomena na ekranu Vaktija |
@@ -220,7 +220,7 @@ Od 1. do 5.12. spojeni su sigurnosni korak, AI prijedlog, Google i Apple prijava
 
 **Pitanja tima za mentore:** (1) datum demoa i predaje; (2) da li je prihvatljivo računati vaktiju za najbliži od 11 gradova umjesto koordinata; (3) da li je prihvatljiv opcioni nalog sa sinhronizacijom uz pristanak, kad dopuna kaže da podaci ostaju na telefonu; (4) smije li se odbijeni AI prijedlog prikazati sa razlogom; (5) da li je prihvatljiv Cloudflare Workers AI umjesto Claude API-ja.
 
-**Rizici.** Verzija 1.1.0 ide na novi App Store pregled, pa mentori sa iPhoneom mogu kasnije dobiti AI i nove prijave; Android ne zavisi od toga. Tačnost kalendara se ne može potvrditi dok nisu poznati kalendar i recenzent. OTA izmjena stiže svima na kanalu, pa se prvo objavljuje na `preview` i provjerava na oba telefona. Brisanje naloga, pristanci i politika privatnosti se nikad ne odlažu.
+**Rizici.** Verzija 1.1.0 ide na novi App Store pregled; do tada mentori sa iPhoneom mogu dobiti AI i nove prijave preko TestFlighta, čim Apple odobri predati pregled. Android ne zavisi od toga: 1.1.0 je u internom testu na Google Playu. Tačnost kalendara se ne može potvrditi dok nisu poznati kalendar i recenzent. OTA izmjena stiže svima na kanalu, pa se prvo objavljuje na `preview` i provjerava na oba telefona. Brisanje naloga, pristanci i politika privatnosti se nikad ne odlažu.
 
 ## 12. Istorija izmjena
 
@@ -228,3 +228,4 @@ Od 1. do 5.12. spojeni su sigurnosni korak, AI prijedlog, Google i Apple prijava
 |--|---|--|---------|
 | 1.0 | 25.11.2026. | Andrej | Prva verzija: sažetak dokumentacije i stanje trećeg dana |
 | 1.1 | 3.12.2026. | Andrej | Dopuna zadatka: korisničke priče, model i API iz dopune, lista za predaju, demo, otvorena pitanja; sadržaj verzije 1.0.0 |
+| 1.1 | 4.12.2026. | Andrej | Stanje na dan 4.12: pozadina na produkciji, 1.1.0 provjerena na oba telefona, Android u internom testu, TestFlight pregled predat, Maestro tok za demo |
