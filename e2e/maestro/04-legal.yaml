@@ -15,6 +15,9 @@ appId: ai.fastself.app
 - scrollUntilVisible:
     element: { id: 'terms-10' }
 - assertNotVisible: 'POPUNI'
+- scrollUntilVisible:
+    element: { id: 'btn-back' }
+    direction: UP
 - tapOn: { id: 'btn-back' }
 - tapOn: { id: 'row-privacy' }
 - assertVisible: { id: 'screen-privatnost' }

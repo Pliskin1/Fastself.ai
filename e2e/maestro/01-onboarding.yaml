@@ -12,7 +12,13 @@ appId: ai.fastself.app
 - tapOn: { id: 'seg-strog-ulje' }
 - tapOn: { id: 'btn-slava' }
 - tapOn: { id: 'chip-slava-nikola' }
+- scrollUntilVisible:
+    element: { id: 'choice-if' }
+    centerElement: true
 - tapOn: { id: 'choice-if' }
+- scrollUntilVisible:
+    element: { id: 'seg-if-16' }
+    centerElement: true
 - tapOn: { id: 'seg-if-16' }
 - tapOn: { id: 'btn-next' }
 - assertVisible: 'Alergije i ishrana'
@@ -25,6 +31,8 @@ appId: ai.fastself.app
 - tapOn: 'Razumijem, nastavi'
 - assertVisible: 'Grad i podsjetnici'
 - tapOn: { id: 'btn-next' }
+- scrollUntilVisible:
+    element: { id: 'btn-skip-account' }
 - tapOn: { id: 'btn-skip-account' }
 - assertVisible: { id: 'screen-danas' }
 - assertVisible: 'Post na ulju'

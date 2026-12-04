@@ -16,6 +16,8 @@ appId: ai.fastself.app
 - tapOn: 'Razumijem, nastavi'
 - assertVisible: 'Grad i podsjetnici'
 - tapOn: { id: 'btn-next' }
+- scrollUntilVisible:
+    element: { id: 'btn-skip-account' }
 - tapOn: { id: 'btn-skip-account' }
 
 # 2. Danas, then Easter 2026 and 2027 in Kalendar.
@@ -68,6 +70,7 @@ appId: ai.fastself.app
 - assertVisible: 'Danas: post na vodi'
 - scrollUntilVisible:
     element: { id: 'list-ours' }
+    visibilityPercentage: 10
 - scrollUntilVisible:
     element: { id: 'btn-back' }
     direction: UP
