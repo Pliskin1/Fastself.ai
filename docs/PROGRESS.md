@@ -17,6 +17,7 @@ Log format, newest first, max 3 lines per task: `date time | task | result | nex
 - ZAHTJEV ZA A: keep prod awake and `review@fastself.ai` working during review; keepalive must touch the DB.
 - Waiting for A: OTA check on Android.
 - Log:
+  - 2026-12-04 | API.md (A's ZAHTJEV) + store build | `docs/API.md` §AI describes Cloudflare only; Android `production` build started 14:30 (versionCode 4, version stays 1.1.0) | .aab to A, iOS TestFlight, T32
   - 2026-12-03 | T29 real AI | after A's 25 s budget (#83) was deployed to dev, AI recipes come through on the iPhone and look good (D) | T29 done
   - 2026-12-03 | in-app terms + gate test (A's ZAHTJEV) | Uslovi match `docs/legal/terms.md` (10 items, 3 Dec), test keeps them in step; `gate.test.tsx` timeout 20 s; verify green | merge, OTA, look on the phone
   - 2026-12-03 | T38 drill + step 5 | first `eas update` on `preview`, rollback to previous and to built-in checked on iPhone; `docs/OTA.md` | A checks Android; Fri `version` + store build

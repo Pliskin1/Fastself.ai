@@ -6,8 +6,8 @@ All functions live in `supabase/functions/<name>/index.ts` (Deno). Shared code i
   (service-role client, never exported to the app).
 
 Secrets (set with `supabase secrets set`, local in `supabase/.env.local`):
-- `AI_PROVIDER` = `anthropic` (default) | `cloudflare`, and `ANTHROPIC_API_KEY`.
-  Optional for Cloudflare: `CF_ACCOUNT_ID` and `CF_API_TOKEN`.
+- `AI_PROVIDER` = `cloudflare` (default) | `mock`. Cloudflare needs `CF_ACCOUNT_ID` and `CF_API_TOKEN` (same account);
+  `CF_AI_MODEL` is optional and picks another Workers AI model with JSON mode.
 - Sign in with Apple: `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` (the .p8 content), `APPLE_CLIENT_ID` = `ai.fastself.app`.
 - `HASH_SALT` for device hashes.
 
@@ -42,7 +42,7 @@ Server steps:
    `fallback: true` with up to 3 built-in recipes from core that pass.
 Response 200:
 ```ts
-{ recipes: Recipe[], rejected: { title: string, reason: string }[], fallback: boolean, provider: 'anthropic'|'cloudflare' }
+{ recipes: Recipe[], rejected: { title: string, reason: string }[], fallback: boolean, provider: string }   // 'cloudflare', or 'mock' locally
 ```
 Logs hold no payload content, only counts and latency.
 
@@ -90,25 +90,22 @@ The app then signs out, clears the outbox and consents, and offers "Obriši i po
 ```ts
 interface AiProvider { suggest(input: SuggestInput, extraNote?: string): Promise<RawRecipe[]> }
 ```
-**Anthropic** (default): POST https://api.anthropic.com/v1/messages with the headers `x-api-key`,
-`anthropic-version: 2023-06-01`, `content-type: application/json`.
-- Body: `model: 'claude-haiku-5-5'`, `max_tokens: 1500`, `temperature: 0.7`, and the system prompt below.
-- Forced tool use: one tool `return_recipes`, whose input_schema is the JSON schema of RawRecipe[] (3 items), with
-  `tool_choice: { type: 'tool', name: 'return_recipes' }`.
-- Read `content[].type === 'tool_use'` → input.
-
 System prompt (keep short; it is a cost driver):
 ```
 Ti si kuvar iz Crne Gore. Predloži 3 jednostavna domaća recepta na crnogorskom (ijekavica, latinica).
 Strogo zabranjeno u sastojcima i koracima: {forbidden_human}. Izbjegavaj i: {avoid}.
 Obrok: {meal}. Koristi koliko možeš: {ingredients}. Bez mesnih zamjena koje kriju zabranjene sastojke.
 Kod posta na vodi ne koristi ulje ni u jednom koraku. Svaki recept 3–5 koraka, vrijeme u minutama.
+Za svaki recept navedi sve sastojke (i so, začine i ulje ako ih koristiš), svaki sa kategorijom.
 Ne daj zdravstvene savjete.
 ```
+Empty fields are filled with „ništa” (forbidden, avoid) and „bilo šta” (ingredients). The user message is
+„Predloži recepte. [retry note] Odgovori samo JSON objektom sa poljem recipes.” The call sends `max_tokens: 1500`, no
+temperature, and `response_format` `json_schema`: exactly 3 recipes, each with 2–12 ingredients and 3–5 steps.
 RawRecipe: `{ title, timeMin, ingredients: { name, category }[], steps: string[] }`. The category enum is from core.
 
-**Cloudflare** (fallback option): Workers AI REST `@cf/meta/llama-3.1-8b-instruct` (or newer) with JSON mode. The same
-interface applies; validation catches quality issues.
+**Cloudflare** (the only provider): Workers AI REST `@cf/meta/llama-3.3-70b-instruct-fp8-fast` with JSON mode
+(`CF_DEFAULT_MODEL` in `supabase/functions/_shared/ai.ts`).
 
 To change providers, change the secret `AI_PROVIDER` and the provider name in COPY `ai.consent.provider` and in the
 privacy policy, then ship a new build (the consent text names the provider).
