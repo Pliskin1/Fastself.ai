@@ -1,20 +1,25 @@
-# v1 has no Šta da jedem (AI hidden), so flow 04 checks what App Review opens: terms and privacy inside the app.
+# What App Review opens: terms and privacy inside the app.
 appId: ai.fastself.app
 ---
 - launchApp
 - extendedWaitUntil: { visible: 'Profil|Počni', timeout: 30000 }
 - openLink: 'fastself://dev?reset=1&preset=orthodox&date=2026-12-02&time=12:00&tab=profil'
 - assertVisible: { id: 'screen-profil' }
-- assertNotVisible: { id: 'sw-ai' }
+- scrollUntilVisible:
+    element: { id: 'sw-ai' }
 - scrollUntilVisible:
     element: { id: 'row-terms' }
 - tapOn: { id: 'row-terms' }
 - assertVisible: { id: 'screen-uslovi' }
 - assertVisible: 'Nije medicinski savjet'
 - scrollUntilVisible:
-    element: { id: 'terms-9' }
+    element: { id: 'terms-10' }
 - assertNotVisible: 'POPUNI'
+- scrollUntilVisible:
+    element: { id: 'btn-back' }
+    direction: UP
 - tapOn: { id: 'btn-back' }
 - tapOn: { id: 'row-privacy' }
 - assertVisible: { id: 'screen-privatnost' }
-- assertNotVisible: { id: 'privacy-ai' }
+- scrollUntilVisible:
+    element: { id: 'privacy-ai' }

@@ -1,0 +1,87 @@
+# The six demo steps of the Nov 2026 scope update, on the dev clock. No account and no network call.
+appId: ai.fastself.app
+---
+- launchApp
+- extendedWaitUntil: { visible: 'Profil|Počni', timeout: 30000 }
+
+# 1. Onboarding with the safety step.
+- openLink: 'fastself://dev?reset=1&date=2026-12-02&time=16:30'
+- assertVisible: 'Svaki post ima svoje vrijeme.'
+- tapOn: { id: 'btn-start' }
+- tapOn: { id: 'choice-orthodox' }
+- tapOn: { id: 'btn-next' }
+- assertVisible: 'Alergije i ishrana'
+- tapOn: { id: 'btn-next' }
+- assertVisible: 'Prije nego što počneš'
+- tapOn: 'Razumijem, nastavi'
+- assertVisible: 'Grad i podsjetnici'
+- tapOn: { id: 'btn-next' }
+- scrollUntilVisible:
+    element: { id: 'btn-skip-account' }
+- tapOn: { id: 'btn-skip-account' }
+
+# 2. Danas, then Easter 2026 and 2027 in Kalendar.
+- assertVisible: { id: 'screen-danas' }
+- openLink: 'fastself://dev?reset=1&preset=orthodox&date=2026-04-12&time=12:00&tab=kalendar'
+- tapOn: { id: 'cal-2026-04-12' }
+- scrollUntilVisible:
+    element: { id: 'selected-day-card' }
+- assertVisible: '.*Vaskrs.*'
+- openLink: 'fastself://dev?reset=1&preset=orthodox&date=2027-05-02&time=12:00&tab=kalendar'
+- tapOn: { id: 'cal-2027-05-02' }
+- scrollUntilVisible:
+    element: { id: 'selected-day-card' }
+- assertVisible: '.*Vaskrs.*'
+
+# 3. Vaktija for Podgorica: another method, and the start of Ramadan moved by a day.
+- openLink: 'fastself://dev?reset=1&preset=ramadan-nafila&date=2027-02-10&time=12:00&tab=profil'
+- scrollUntilVisible:
+    element: { id: 'row-vaktija' }
+- tapOn: { id: 'row-vaktija' }
+- assertVisible: { id: 'screen-vaktija' }
+- assertVisible: 'Podgorica'
+- scrollUntilVisible:
+    element: { id: 'radio-method-mwl' }
+- tapOn: { id: 'radio-method-mwl' }
+- scrollUntilVisible:
+    element: { id: 'btn-shift-plus' }
+- tapOn: { id: 'btn-shift-plus' }
+- assertVisible: { id: 'val-shift', text: '\+1 dana' }
+- scrollUntilVisible:
+    element: { id: 'btn-back' }
+    direction: UP
+- tapOn: { id: 'btn-back' }
+
+# 4. Intermittent fasting: start the timer and see the reminder field.
+- openLink: 'fastself://dev?reset=1&preset=if14&date=2026-12-03&time=20:15&tab=tajmer'
+- assertVisible: { id: 'screen-tajmer' }
+- tapOn: { id: 'timer-toggle' }
+- tapOn: { text: 'Allow', optional: true }
+- assertVisible: 'Postiš'
+- scrollUntilVisible:
+    element: { id: 'stat-reminder' }
+
+# 5. Šta da jedem on a water day.
+- openLink: 'fastself://dev?reset=1&preset=orthodox&date=2026-12-02&time=16:30&tab=danas'
+- scrollUntilVisible:
+    element: { id: 'btn-what-to-eat' }
+- tapOn: { id: 'btn-what-to-eat' }
+- assertVisible: { id: 'screen-asistent' }
+- assertVisible: 'Danas: post na vodi'
+- scrollUntilVisible:
+    element: { id: 'list-ours' }
+    visibilityPercentage: 10
+- scrollUntilVisible:
+    element: { id: 'btn-back' }
+    direction: UP
+- tapOn: { id: 'btn-back' }
+
+# 6. The privacy summary.
+- openLink: 'fastself://dev?reset=1&preset=orthodox&date=2026-12-02&time=16:30&tab=profil'
+- scrollUntilVisible:
+    element: { id: 'row-privacy' }
+- tapOn: { id: 'row-privacy' }
+- assertVisible: { id: 'screen-privatnost' }
+- assertVisible: 'Na telefonu ostaje'
+- scrollUntilVisible:
+    element: { id: 'privacy-ai' }
