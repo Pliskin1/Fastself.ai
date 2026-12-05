@@ -102,7 +102,7 @@ It was published with `--environment production` and took 40 s. `env:list` showe
 
 | Platform | Update id starts with | Checked |
 |---|---|---|
-| iOS (TestFlight 1.1.0 (2)) | `01a24682` | not yet |
+| iOS (TestFlight 1.1.0 (2)) | `01a24682` | footer shows it (D) |
 | Android (Play internal 1.1.0 (4)) | `01a24682` | not yet (A) |
 
 Who gets it: every build on the `production` channel, which includes TestFlight and Play testing tracks, not only the
