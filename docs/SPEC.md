@@ -68,7 +68,7 @@ Kasnije, van dopune: Live Activity, iPad, udaljeno ažuriranje paketa pravila, e
 | US-FS-02 Pravoslavni kalendar | F-05, F-09, F-10 | Urađeno i testirano. Poređenje sa zvaničnim kalendarom predstoji. Vaskrs nema naziv na kartici dana. |
 | US-FS-03 Ramazan | F-06, F-15 | Urađeno. Vremena za najbliži od 11 gradova; koordinate se ne čuvaju. |
 | US-FS-04 Povremeni post | F-12 | Urađeno. Post preživljava gašenje aplikacije. Istorija je grafikon 7 dana. |
-| US-FS-05 Obavještenja | F-16 | Urađeno, lokalna. Provjera na Androidu 4.12. (kraj IF posta, podsjetnici poslije restarta aplikacije i telefona) je u toku. |
+| US-FS-05 Obavještenja | F-16 | Urađeno, lokalna. Provjera na Androidu 4. i 5.12: podsjetnici stižu kad je aplikacija zatvorena i poslije restarta telefona; obavještenje o kraju IF posta poslije restarta telefona stiglo je tek kad je aplikacija otvorena, 3 h kasnije (QA-001, otvoreno). |
 | US-FS-06 AI asistent | F-13, F-14 | Urađeno u 1.1. Razvojni server: dan na vodi dao je tri recepta bez ulja za 8,4 s; čorba od pasulja odbijena kad su mahunarke zabranjene. Produkcija 4.12.: tri AI recepta, bez odbijenih; AI prijedlog radi na iPhoneu (TestFlight) i na Androidu (Google Play, interni test). |
 | US-FS-07 Privatnost | F-17 do F-19 | Urađeno. Bez naloga sve ostaje na telefonu; sa nalogom i pristankom podaci idu na server u EU. AI ne dobija praksu. Brisanje naloga provjereno 4.12. na produkciji na oba telefona; opoziv Apple prijave vratio je status 200. |
 | US-FS-08 Katolički kalendar | F-21 | Nije započeto: čekaju se pravila i izvor. |
@@ -190,7 +190,7 @@ Od 1. do 4.12. spojeni su sigurnosni korak, AI prijedlog, Google i Apple prijava
 | Aplikacija radi na pravom telefonu | Android svakodnevno; 1.1.0 (4) iz Google Play internog testa provjerena 4.12. na produkciji (prijava, AI, brisanje naloga). iPhone: TestFlight 1.1.0 (2) provjeren 4.12. na produkciji (AI, Apple prijava, brisanje naloga) |
 | Pravoslavna pravila i Vaskrs 2026. i 2027. prema zvaničnom kalendaru | Testovi prolaze (Vaskrs 12.4.2026. i 2.5.2027). Ljudsko poređenje čeka izbor kalendara i recenzenta |
 | Ramazanska vremena za Podgoricu | Unutar ±1 min od vaktije IZ CG za svih 30 dana novembra 2026. |
-| IF tajmer sa obavještenjem | Urađeno; provjera poslije restarta telefona na Androidu 4.12. je u toku |
+| IF tajmer sa obavještenjem | Urađeno; na Androidu poslije restarta telefona obavještenje o kraju posta čeka dok se aplikacija ne otvori (QA-001) |
 | AI vraća usklađen obrok za dan posta | Urađeno u 1.1; provjereno na produkciji 4.12. na oba telefona |
 | Sigurnosni ekran i napomene | Urađeno |
 | Unit testovi kalendara; specifikacija, README, repozitorijum | 474 testa u jezgru; ovaj dokument; README |
