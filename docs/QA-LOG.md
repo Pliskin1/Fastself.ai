@@ -31,9 +31,9 @@ S1 blocks the release. S2 is fixed or written up in the review notes. S3 is fixe
 | Apple sign in (iOS), email OTP, sync iPhone ↔ Android | Apple with Hide My Email ok (4 Dec), email ok; sync iPhone ↔ Android not checked | | |
 | Export JSON, delete account, Apple revoke confirmed | export and account delete ok; Apple revoke ok (4 Dec) | | |
 | Notifications: evening, sehur, iftar, IF end | | | window close 19:30 on time with the app swiped away; after a restart window open 08:00 arrived 08:12 without opening the app; IF end late (QA-001); evening, sehur, iftar not seen in this run |
-| Largest Dynamic Type, VoiceOver pass, Reduce Motion | | | |
+| Largest Dynamic Type, VoiceOver pass, Reduce Motion | ok: largest text, VoiceOver, Reduce Motion | | |
 | Airplane mode: everything except AI, sync, auth | ok | | |
-| Dark sky at night, dusk, day (dev clock) | | | |
+| Dark sky at night, dusk, day (dev clock) | not checked (TestFlight has no dev clock) | | |
 
 ## Bugs
 
