@@ -37,7 +37,7 @@ S1 blocks the release. S2 is fixed or written up in the review notes. S3 is fixe
 
 ## Bugs
 
-### QA-001  S2  IF end notification held back after a phone restart until the app is opened
+### QA-001  S2  IF end notification held back after a phone restart until the app is opened (Android only)
 - Build: 1.1.0 (4), Play internal testing, prod backend
 - Device: Galaxy S25 (SM-S931B), Android 17, battery setting for fastself "Optimized" (default)
 - Steps:
@@ -47,6 +47,7 @@ S1 blocks the release. S2 is fixed or written up in the review notes. S3 is fixe
 - Actual: the plan reminder "Prozor za jelo je otvoren" (due 08:00) arrived 08:12 on its own; "Post je završen"
   arrived at 11:31, the moment the app was opened, 3 h late.
 - Evidence: Android notification history, Tajmer screenshot (4–5 Dec, on A's phone)
+- iOS: not affected. On the iPhone (iOS 26.5) the same steps gave "Post je završen" at 08:08 without opening the app (D, 6 Dec).
 - Area: notif
 - Status: open. Workaround: open the app once after a restart, or set fastself's battery to "Unrestricted". A fix with
   exact alarms (`SCHEDULE_EXACT_ALARM`) changes PLATFORMS §4 and the Play permission declaration: decide with D and
