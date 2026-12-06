@@ -20,20 +20,20 @@ S1 blocks the release. S2 is fixed or written up in the review notes. S3 is fixe
 ```
 
 ## Device matrix results (fill in on Fri, TESTING §8)
-| check | iPhone (iOS __) | Simulator 17 Pro Max | Android smoke (Galaxy S25 SM-S931B, Android 17) |
+| check | iPhone (iOS 26.5) | Simulator 17 Pro Max | Android smoke (Galaxy S25 SM-S931B, Android 17) |
 |---|---|---|---|
-| fresh install, onboarding, guest | | | |
-| Danas on a fast day, a Ramadan day (dev clock), a free day | | | |
-| Kalendar month swipe, selected day, report | | | |
-| Plan 7/30, meal plan, shopping list | | | |
-| Tajmer start, kill app, notification at goal, stop | | | Play 1.1.0 (4): 12:12 started 20:32, app swiped away, phone restarted 20:33; "Post je završen" due 08:32 arrived only when the app was opened at 11:31 (QA-001); stop at 11:47 shows "Post je završen: 15 h 15 min." |
-| Šta da jedem: ours, AI with consent, AI offline fallback | | | |
-| Apple sign in (iOS), email OTP, sync iPhone ↔ Android | | | |
-| Export JSON, delete account, Apple revoke confirmed | | | |
-| Notifications: evening, sehur, iftar, IF end | | | window close 19:30 on time with the app swiped away; after a restart window open 08:00 arrived 08:12 without opening the app; IF end late (QA-001); evening, sehur, iftar not seen in this run |
-| Largest Dynamic Type, VoiceOver pass, Reduce Motion | | | |
-| Airplane mode: everything except AI, sync, auth | | | |
-| Dark sky at night, dusk, day (dev clock) | | | |
+| fresh install, onboarding, guest | TestFlight 1.1.0 (2): ok (5 Dec) | | |
+| Danas on a fast day, a Ramadan day (dev clock), a free day | ok on today, a fast day; Ramadan and free day not checked (TestFlight has no dev clock) | | |
+| Kalendar month swipe, selected day, report | ok | | |
+| Plan 7/30, meal plan, shopping list | 7/30 ok; meal plan and shopping list are switched off in this build (`flags.mealPlan`) | | |
+| Tajmer start, kill app, notification at goal, stop | 12:12 started Sat 5 Dec ~20:05, app swiped away, phone restarted; "Post je završen" arrived on its own on Sun 6 Dec morning, without opening the app at 08:08 (due ~08:05) | | Play 1.1.0 (4): 12:12 started 20:32, app swiped away, phone restarted 20:33; "Post je završen" due 08:32 arrived only when the app was opened at 11:31 (QA-001); stop at 11:47 shows "Post je završen: 15 h 15 min." |
+| Šta da jedem: ours, AI with consent, AI offline fallback | ok: ours, AI, offline fallback | | |
+| Apple sign in (iOS), email OTP, sync iPhone ↔ Android | Apple with Hide My Email ok (4 Dec), email ok; sync iPhone ↔ Android not checked | | |
+| Export JSON, delete account, Apple revoke confirmed | export and account delete ok; Apple revoke ok (4 Dec) | | |
+| Notifications: evening, sehur, iftar, IF end | evening reminder arrived Sat ~20:00 on time and opened the app; IF end arrived after a restart (see Tajmer row); sehur, iftar not seen | | window close 19:30 on time with the app swiped away; after a restart window open 08:00 arrived 08:12 without opening the app; IF end late (QA-001); evening, sehur, iftar not seen in this run |
+| Largest Dynamic Type, VoiceOver pass, Reduce Motion | ok: largest text, VoiceOver, Reduce Motion | | |
+| Airplane mode: everything except AI, sync, auth | ok | | |
+| Dark sky at night, dusk, day (dev clock) | not checked (TestFlight has no dev clock) | | |
 
 ## Bugs
 

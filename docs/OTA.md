@@ -95,3 +95,15 @@ Channel `preview`, runtime 1.1.0, commit `2f8fda2`, published for iOS and Androi
   not open the app keep the old version until they do.
 - The built-in bundle of the test build did not have that day's asistent fix, so rolling back to it brought the bug back.
 - Android: not yet checked (A).
+
+## 7. First production update, 5 December 2026
+Commit `3a82679`, runtime 1.1.0, iOS and Android; the app code is the same as in the store builds (`25d3aaf`).
+It was published with `--environment production` and took 40 s. `env:list` showed all four `EXPO_PUBLIC_*` variables.
+
+| Platform | Update id starts with | Checked |
+|---|---|---|
+| iOS (TestFlight 1.1.0 (2)) | `01a24682` | footer shows it (D) |
+| Android (Play internal 1.1.0 (4)) | `01a24682` | not yet (A) |
+
+Who gets it: every build on the `production` channel, which includes TestFlight and Play testing tracks, not only the
+public store versions.
