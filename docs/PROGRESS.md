@@ -5,7 +5,7 @@ Each person edits **only his own block** (D block here, A block at the bottom) s
 Log format, newest first, max 3 lines per task: `date time | task | result | next`.
 
 ## Now (updated by D at the 18:00 merge, after both blocks are in)
-- Day: Thu 3 Dec. Week of 1–5 Dec: T28, T29, T32, T37, T38, T39. iOS 1.0.0 (1) Waiting for Review since 28 Nov.
+- Day: Mon 7 Dec. Week of 7–11 Dec: T34, T35, T41, T30, T42; demo Tue 15 Dec, freeze Fri 11 Dec 13:00. iOS 1.0.0 (1) Waiting for Review since 28 Nov.
 - Open decisions: D-30 sign-in, D-31 OTA, D-32 AI provider (rows written, A confirms), D-24, D-25.
 - Blockers: none. Red tests: none.
 - Schedules: docs/team/DANILO-UPDATED.md, docs/team/ANDREJ-UPDATED.md.
@@ -17,6 +17,8 @@ Log format, newest first, max 3 lines per task: `date time | task | result | nex
 - ZAHTJEV ZA A: keep prod awake and `review@fastself.ai` working during review; keepalive must touch the DB.
 - Waiting for A: OTA check on Android.
 - Log:
+  - 2026-12-07 | T35 share a day or a week | system share sheet, no server; exception days read "Nema posta"; checked on the Simulator; PR #93 | A checks the text and Android
+  - 2026-12-07 | T34 start | D-33 `expo-widgets` (PR #92); placeholder widget shows on the Simulator, kept local on `t/34-widget` (version 1.2.0) | App Group from Pavle; Tue: data from the app
   - 2026-12-05 | T38 first production update + keepalive | `eas update` on `production` from `3a82679` (same app code as the store builds), `docs/OTA.md` §7; keepalive now fails without `PROD_HEALTH_URL` (A's ZAHTJEV) | check the footer on both phones; iPhone column of QA-LOG; IF end after a restart on the iPhone (QA-001)
   - 2026-12-04 | TestFlight 1.1.0 (2) on prod (A's request) | installed from TestFlight; AI suggestions, Apple sign-in with Hide My Email and account delete pass, fastself.ai gone from the phone's Sign in with Apple list | A: check `delete-account` logs for `bad_key`
   - 2026-12-04 | T32 D part | `e2e/maestro/09-demo.yaml` (six demo steps), 01 no longer uses `clearState`, 02/04/06 updated for 1.1; on the Simulator 09 (twice), 01 and 04 pass; 02 stops at sending the report and 06 was not run (local Supabase off) | D looks at 09; iOS 1.1.0 (2) uploaded to TestFlight
