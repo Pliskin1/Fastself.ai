@@ -11,6 +11,7 @@ never edit the same file; `src/copy/sr/index.ts` merges them and exports `t()`.
 | `ocjena.ts` | ocjena.*, feedback.* | D |
 | `danas.ts` | day.*, dial.*, danas.*, prayer.*, exception.* | D |
 | `kalendar.ts` | kal.* | D |
+| `dijeljenje.ts` | dijeljenje.* | D |
 | `tajmer.ts` | tajmer.* | D |
 | `profil.ts` | profil.*, vaktija.*, privatnost.* | D |
 | `asistent.ts` | asistent.*, ai.consent.* | D |

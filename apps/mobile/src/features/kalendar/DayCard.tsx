@@ -5,6 +5,7 @@ import { Caption, GlassCard, LinkButton, Pill, PlateLists, Text } from '@/compon
 import { t } from '@/copy/sr';
 import type { LevelKey } from '@/theme/tokens';
 import { levelTitle } from '@/features/danas/model';
+import { ShareButton } from '@/features/dijeljenje/ShareButton';
 import type { CellModel } from './model';
 
 type Props = { cell: CellModel; settings: Settings };
@@ -17,7 +18,12 @@ export function DayCard({ cell, settings }: Props) {
   const jul = julianDate(plan.n);
   return (
     <GlassCard contentStyle={styles.card} testID="selected-day-card">
-      <Text variant="title">{longDate(plan.n)}</Text>
+      <View style={styles.head}>
+        <Text variant="title" style={styles.headTitle}>
+          {longDate(plan.n)}
+        </Text>
+        <ShareButton n={plan.n} testID="btn-share-selected" />
+      </View>
       {settings.practices.orthodox ? (
         <Caption>{t('kal.julian', { date: `${jul.d}. ${MONTHS_GEN[jul.m - 1]}` })}</Caption>
       ) : null}
@@ -60,6 +66,8 @@ export function DayCard({ cell, settings }: Props) {
 
 const styles = StyleSheet.create({
   card: { padding: 16, gap: 10 },
+  head: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  headTitle: { flex: 1 },
   reason: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   reasonText: { flex: 1, gap: 2 },
   plate: { gap: 12 },

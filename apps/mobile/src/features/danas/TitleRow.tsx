@@ -5,7 +5,7 @@ import { Body, Chip, Display } from '@/components';
 import { t } from '@/copy/sr';
 import { level as levels } from '@/theme/tokens';
 
-function practiceLabels(settings: Settings): string[] {
+export function practiceLabels(settings: Settings): string[] {
   const p = settings.practices;
   const out: string[] = [];
   if (p.orthodox) out.push(t('prakse.orthodox.title'));

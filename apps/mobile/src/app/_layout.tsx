@@ -65,6 +65,7 @@ function RootStack() {
         <Stack.Screen name="(sheets)/brisanje" options={SHEET} />
         <Stack.Screen name="(sheets)/izuzetak" options={SHEET} />
         <Stack.Screen name="(sheets)/kupovina" options={SHEET} />
+        <Stack.Screen name="(sheets)/podijeli" options={TALL_SHEET} />
       </Stack.Protected>
     </Stack>
   );

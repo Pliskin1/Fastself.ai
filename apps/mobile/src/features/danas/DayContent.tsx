@@ -26,6 +26,7 @@ import {
   useToast,
 } from '@/components';
 import { t } from '@/copy/sr';
+import { ShareButton } from '@/features/dijeljenje/ShareButton';
 import { useUpdateSettings } from '@/hooks';
 import { font } from '@/theme/fonts';
 import { color } from '@/theme/tokens';
@@ -122,7 +123,10 @@ export function ExceptionCard({ plan, settings }: { plan: DayPlan; settings: Set
 export function PlateCard({ plan, settings }: { plan: DayPlan; settings: Settings }) {
   return (
     <GlassCard contentStyle={styles.card} testID="plate-card">
-      <Title>{t('danas.plate.title')}</Title>
+      <View style={styles.cardHead}>
+        <Title style={styles.cardTitle}>{t('danas.plate.title')}</Title>
+        <ShareButton n={plan.n} testID="btn-share-today" />
+      </View>
       <PlateLists plan={plan} settings={settings} freeText={t('danas.plate.free')} />
     </GlassCard>
   );
@@ -207,6 +211,8 @@ const styles = StyleSheet.create({
   compNumber: { fontFamily: font.serif, fontSize: 30, lineHeight: 44, color: color.paper },
   compText: { textAlign: 'center', fontSize: 12, lineHeight: 15 },
   card: { padding: 16, gap: 12 },
+  cardHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  cardTitle: { flex: 1 },
   actions: { gap: 10 },
   dashed: { borderStyle: 'dashed' },
   reason: { flexDirection: 'row', alignItems: 'center', gap: 12 },
