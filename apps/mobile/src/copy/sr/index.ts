@@ -3,6 +3,7 @@ import asistent from './asistent';
 import brisanje from './brisanje';
 import common from './common';
 import danas from './danas';
+import dijeljenje from './dijeljenje';
 import kalendar from './kalendar';
 import legal from './legal';
 import nalog from './nalog';
@@ -21,6 +22,7 @@ const strings: Record<string, string> = {
   ...nalog,
   ...danas,
   ...kalendar,
+  ...dijeljenje,
   ...tajmer,
   ...profil,
   ...asistent,
