@@ -1,61 +1,100 @@
-# Danilo: plan za 1.–5.12.
+# Danilo: plan za 7.–11.12.
 
 Ti praviš sve što korisnik vidi i dodiruje: dizajn sistem, navigaciju, onboarding, Danas, Kalendar, Tajmer, Profil,
 Šta da jedem i prijavu. Ti si jedini sa Macom i iPhoneom, pa su tvoji i Simulator, Maestro E2E, konfiguracija
-aplikacije i buildovi. Andrej pravi mozak i server aplikacije (pravila posta, lokalna baza, Supabase, AI, prijava,
-sync), i sve provjerava na Androidu. Ova sedmica ima pet radnih dana, od utorka do subote. Radite istovremeno, svako u
-svojim folderima, i spajate se dva puta dnevno. Kad ti treba nešto od Andreja, a on to još nije spojio, radiš sa mockom
-(lažnim podacima istog oblika) i ne čekaš. Neke tvoje stvari Andrej čeka (označene ⚡): njih spajaš čim su gotove.
+aplikacije, buildovi i OTA objave. Andrej pravi mozak i server aplikacije (pravila posta, lokalna baza, Supabase, AI,
+prijava, sync) i sve provjerava na Androidu. Ovo je posljednja radna sedmica prije demoa u utorak 15.12. Vikend 12. i
+13.12. ne radite, pa je sve što se pokazuje na demou na oba telefona do **petka u 13:00**. Poslije toga samo proba i
+ispravke. Kad ti treba nešto od Andreja, a on to još nije spojio, radiš sa mockom i ne čekaš. Neke tvoje stvari Andrej
+čeka (označene ⚡): njih spajaš čim su gotove.
 
-**Šta je novo.** Mentori su 30.11. poslali dopunu zadatka („Projekat 3: fastself.ai, definicija scope-a za tim”): AI
-prijedlog jela je sada dio osnovnog toka, a katolički kalendar, dijeljeni pregled, vidžeti i biblioteka recepata sa
-ljudskim pregledom rade se poslije njega. Ove sedmice radiš novi zadatak **T38 OTA ažuriranje** (tražio ga je mentor)
-i svoj dio osnovnog toka iz dopune (T28, T29, T39, T32). Andrej radi T37 (Google i Apple prijava) i svoje dijelove.
-Oznaka T28–T39 još nema u `docs/PLAN.md`, pa svaki zadatak ispod nosi svoj izvor.
+**Šta je novo (ponedjeljak 7.12. uveče).** Mentori su odgovorili na svih sedam pitanja; tabela ispod kaže šta iz
+svakog odgovora slijedi. Dva odgovora mijenjaju tvoju sedmicu: porodica mora da se poveže **unutar aplikacije, kodom
+ili linkom** (dijeljenje poruke, tvoj T35 od danas, nije dovoljno samo), i svaki korisnik mora moći da **lično ispravi
+pravilo dana**. Zato ste odlučili: ti radiš **T45 Porodica** i **T43 ekran za korekciju dana**, uz T41 (istorija
+postova) i OTA objavu u četvrtak. **T34 vidžet ide poslije demoa**: nema builda 1.2.0, grana `t/34-widget` i red D-33
+ostaju za kasnije. Andrej radi T46 (tabele pravila i podaci za vaktiju dolaze sa servera), jezgro za T43 i T45,
+poređenje sa kalendarom, landing i SPEC 1.2. T30 (biblioteka recepata) i T33 (katolički) takođe idu poslije demoa. Sve
+što radimo je JavaScript i server i stiže tvojom OTA objavom na instalirane buildove (TestFlight 1.1.0 (2), Play
+interni test 1.1.0 (4)).
+
+**Tvoj odgovor na plan (7.12. kasno uveče) je ugrađen.**
+
+1. Ispravka dana važi za sve prakse, kako si predložio: za svaku „postim / ne postim”, a za pravoslavnu i nivo;
+   vremena se ne mijenjaju. T43 ekran zato ima red po praksi, a Andrejev ugovor stiže u 17:00 umjesto u 16:30.
+2. Rezervna kopija tabela i vremena vaktije kao tabela: upisano kao dogovoreno. Provjera koju si tražio: tabela
+   vremena pokriva 1.12.2026–31.12.2027 (oko 440 KB); kad istekne, telefon računa ista vremena, pa korisnik ne vidi
+   razliku. Ono što stvarno ističe su počeci hidžretskih mjeseci: poznati su do 29.11.2027. Poslije toga aplikacija
+   nastavlja računskim kalendarom, koji može da odstupi jedan dan (prvi put za Ramazan 2028), dok Andrej ne upiše
+   novu verziju paketa na server; nova objava aplikacije za to ne treba.
+3. Porodični kod kao snimak **nije odlučen**: vidi „Otvorena odluka: porodični kod” ispod.
+
+## Odgovori mentora (7.12.) i šta iz njih slijedi
+| # | Odgovor | Šta slijedi | Ko |
+|---|---|---|---|
+| 1 | Pravoslavni kalendar: izvor biramo mi, Mitropolija je u redu. Tabela pravila ide na server, ne u kod | Poređenje sa kalendarom Mitropolije (četvrtak). T46: aplikacija čita pakete pravila sa servera i kešira ih; verzija u podnožju Profila je ona koja je stvarno u upotrebi | Andrej; ti dva reda koda (T46 D dio) |
+| 2 | Vaktija: pristup biramo mi. Gradovi, metodi i vremena dolaze sa servera i keširaju se | Ostaje najbliži od 11 gradova. Liste gradova i metoda na ekranima čitaju se iz podataka, ne iz tekstova. Tabela vremena pokriva 1.12.2026–31.12.2027; van nje telefon računa ista vremena | Andrej; ti liste (T46 D dio) |
+| 3 | Cloudflare Workers AI odobren za demo i predaju | Red D-32 dobija „odobrili mentori 7.12.” | ti (red odluke) |
+| 4 | Ručna korekcija: korisnik lično prilagođava dan i pravilo dana; može i da prijavi netačan dan | T43 ekran za sve prakse (tvoj prijedlog): za svaku „postim / ne postim”, za pravoslavnu i nivo; vremena se ne mijenjaju. Prijava već postoji: tvoje kartice u Danas i Kalendaru otvaraju „Prijavi grešku” sa datumom | Andrej jezgro, ti ekran |
+| 5 | Recenzenti: ljudi iz našeg okruženja, po jedan za svaku konfesiju | Dva imena do srijede 12:00; na dogovoru u utorak odlučite ko koga pita. Andrej šalje listove za pregled | oba |
+| 6 | Katolički kalendar: odluka naša, uz poštovanje specifikacije | T33 ide poslije demoa, sa skupom pravila koji smo predložili | — |
+| 7 | Porodica se povezuje unutar aplikacije, kodom ili linkom | T45 Porodica. **Otvoreno:** kod kao snimak praksi bez servera (prijedlog) ili ključ ka podacima na serveru; odluka u utorak do 17:00. T35 ostaje kao dodatak | Andrej kod i čuvanje, ti ekran |
 
 ## Tvoja sedmica
 | Dan | Ti radiš | Spajaš do | Andrej ti daje |
 |---|---|---|---|
-| Uto | T38 izbor OTA pristupa + odluka (9–11), sva tri reda odluka u jednom PR-u (11:00), T38 `expo-updates` + `runtimeVersion` sa pravilom, `updates.url`, kanali u `eas.json` (11–13), T28 zaštita ruta + korak naloga (14–16), T39 detalj dana u Kalendaru (16–18) | ⚡ odluke (jedan PR) u 11:00, T38 paket (poseban PR) u 13:00, ⚡ T38 konfiguracija + T28 u 18:00, T39 u 18:00 | tekst dva reda odluka u 9:00, potvrdu OTA odluke u 11:00, ⚡ T28 polje, dev presete i test fixture u 12:30, pravo objave na EAS projektu |
-| Sri | T38 oznaka ažuriranja u Profilu (9–10:30), T29 ekran „Šta da jedem” sa mockom (10:30–13), T38 preview buildovi sa T37: Android APK i iPhone (14–15), T29 pristanak + red u Profilu + ulaz sa ekrana Danas (15–18) | T38 oznaka u Profilu u 13:00, ⚡ preview build (APK) Andreju uveče, T29 u 18:00 | ⚡ T37 (tvoja četiri fajla) i EAS varijable za `preview` u 13:00, ⚡ T29 `meal-suggest` na dev u 18:00 |
-| Čet | provjera Andrejevog T37 na iPhoneu: Apple i Google prijava (9–10), T38 prva objava na kanal `preview` (10–11:30), T38 proba vraćanja (11:30–13), T29 sa pravom funkcijom na dev + testovi (14–16), T38 `docs/OTA.md` (16–18) | ⚡ javi Andreju rezultat provjere u 10:00, T29 + `docs/OTA.md` u 18:00 | provjeru ažuriranja i vraćanja na Androidu u 12:00, T37 ispravke u 13:00, pravne tekstove za AI u 18:00 |
-| Pet | T38 nova `version` + provjera da su T37, T38 i T29 spojeni (9–11), T38 store build za Android (11–13), T32 Maestro tok za demo (14–17) | ⚡ .aab fajl Andreju u 13:00, T32 u 18:00 | ⚡ "prod spreman" i EAS varijable za `production` u 11:00, upload u Play u 14:00 |
-| Sub | T38 prva objava na kanal `production` i provjera na Play buildu, kad ga Play objavi (9–11), T32 provjere na iPhoneu za demo (11–13), dopuna `docs/OTA.md`, rezerva | do 15:00 | provjeru Play builda na Androidu |
+| Pon (uveče) | pročitaj i odobri plan (Andrejev PR) | odobrenje do utorka 9:00 | plan u PR-u |
+| Uto | odluka o porodičnom kodu na dogovoru u 9:00, redovi odluka u jednom PR-u (9:15–10), merge T35 poslije Andrejevog pregleda teksta, T41 istorija postova u Tajmeru (10–13), T43 ekran „Ispravi dan” sa redom po praksi (14–18, do 17:00 sa mockom) | odluke u 10:00, T41 u 13:00 | pregled T35 u 9:30, ⚡ `fastingSessions.list` u 10:30, ⚡ „Vaskrs” u 13:00, ⚡ T43 ugovor u 17:00, ⚡ T45 ugovor u 18:30 |
+| Sri | T43 završetak i provjera na iPhoneu (9–10:30), T45 Porodica: moj kod, dodavanje člana, lista, dan i sedmica člana (10:30–18) | T43 u 13:00, prva verzija Porodice u 18:00 | T46 jezgro u 13:00 (`rulePackVersion`, `getCities`, `getMethods`), T46 keš u 18:00 |
+| Čet | T45 završetak + T46 D dio: verzija paketa i liste iz podataka (9–11), OTA `preview` + provjera na iPhoneu (11:30–13), screenshoti za landing (13:00), OTA `production` poslije Andrejevog OK (13:30), provjera na TestFlight 1.1.0, ispravke, T42 ako ostane vremena (14–18) | ⚡ `preview` u 11:30, screenshoti u 13:00, ⚡ `production` u 13:30 | ⚡ „prod spreman” u 10:30, ⚡ OK sa Androida u 13:30 |
+| Pet | ispravke ili T42 ako ostane vremena (9–11), Maestro 09 sa novim koracima + iPhone kolona QA-LOG-a (11–13), **zamrzavanje 13:00**, D blok i „Now” u PROGRESS, proba demoa (15–17) | druga OTA objava u 11:30 samo ako ima šta i oba provjerite do 13:00; Maestro i QA-LOG u 13:00 | SPEC 1.2 u 13:00 |
 
 ⚡ = spoji odmah, ne čekaj termin, jer Andrej čeka na to.
 
-Na dogovoru u utorak u 9:00 donosite tri odluke, jer bez njih zadaci ne mogu da počnu: Google prijava (D-04 danas
-kaže „No Google login”), OTA pristup (T38) i AI provajder (D-07 je otvoren, a dopuna navodi Claude API). Sva tri reda u
-`docs/DECISIONS.md` upisuješ ti u jednom PR-u u 11:00, da se dva PR-a ne sudare na istom mjestu i sa istim brojem.
-Andrej ti na dogovoru daje tekst za prijavu i za AI provajdera.
+## Otvorena odluka: porodični kod
 
-## Poslije ove sedmice (čeka odgovore)
-| Zadatak | Ti radiš | Čeka na | Andrej radi |
-|---|---|---|---|
-| T38 iOS build sa `expo-updates` | novi iOS build i prvu objavu za iPhone | odobrenje verzije 1.0.0 (čeka pregled od 28.11.) | — |
-| T30 biblioteka recepata | oznaku pregleda uz recept | Andreja: T30; recenzenta | jezgro i funkciju |
-| T33 katolički kalendar | karticu u Praksama i tekstove | Andreja: jezgro; mentora: izvor pravila | jezgro, paket pravila, bazu |
-| T34 vidžet | izbor biblioteke, vidžet za iOS i Android | odluku (D-27 kaže „later”); Andreja: dane unaprijed | funkciju u jezgru |
-| T35 dijeljeni pregled | ekran | dogovor o obliku dijeljenja; Andreja: backend | šemu, RLS, pristanak |
-| T36 jezik | prevod tekstova, red „Jezik” u Profilu | mentora: treba li engleski | tekstove jezgra |
+Rekao si da nisi siguran da je snimak dovoljan, pa ovo **nije odlučeno**. Odlučujete na dogovoru u utorak u 9:00, a
+najkasnije do 17:00, kad počinje Andrejev dio T45. Ako hoćete mišljenje mentora, pitanje ide ujutro: „Da li je za
+demo dovoljno da kod nosi snimak podešavanja, bez servera, ili član porodice mora da vidi izmjene uživo?”
+
+| | Snimak u kodu (kako je u planu) | Živa veza preko servera |
+|---|---|---|
+| Šta član vidi | stanje od dana kad je kod poslat; poslije izmjene praksi šalje se novi kod | uvijek trenutno stanje |
+| Prekid dijeljenja | primalac ukloni člana; poslati kod se ne može povući | dijeljenje se gasi na serveru |
+| Podaci | ništa ne ide na naš server | prakse člana (dakle i vjera) stoje na serveru: novi pristanak, izmjena politike privatnosti i odgovora u prodavnicama |
+| Posao | staje u ovu sedmicu, bez servera | tabela ili funkcija, zaštita, testovi i tekstovi: 1–1,5 dan Andrejevog rada, kojeg ove sedmice nema ako T46 ostaje cio |
+| Zahtjev US-FS-09 | dijeljenje je izričito i ništa ne ide u analitiku: ispunjeno | ispunjeno uz pristanak |
+
+Šta god odlučite, ekran Porodica je isti, pa ga u srijedu radiš po planu; razlikuje se samo odakle stižu podaci člana
+i dvije rečenice na ekranu. Format koda ima verziju (`FS1-`), pa živa veza može doći kasnije kao `FS2-` bez izmjene
+ekrana.
 
 ## Zajednički ritam
-- **09:00** dogovor 10 min: šta je spojeno, šta danas, šta blokira.
-- **13:00 i 18:00** spajanje: oba otvorite PR-ove, pregledate jedan drugom (5–10 min), merge, `git pull`. Zatim ti
-  pokreneš aplikaciju na iPhoneu i otvoriš Andrejeve ekrane (Plan, sheetove), a on tvoje na Androidu. Greške upišite u
-  `docs/QA-LOG.md`.
-- Poslije merge-a: `/clear` i novi zadatak u novoj grani.
-- Ti ažuriraš samo svoj blok u `docs/PROGRESS.md` (D blok) i "Now" u 18:00.
+- **09:00** dogovor 10 min: šta je spojeno, šta danas, šta blokira. U utorak i: ko pita kog recenzenta i ko nabavlja
+  kalendar Mitropolije za 2026. i 2027. (treba Andreju u četvrtak u 10:30, a tebi pored aplikacije na demou).
+- **13:00 i 18:00** spajanje: oba otvorite PR-ove, pregledate jedan drugom (5–10 min), merge, `git pull`. Ti otvoriš
+  Andrejeve stvari na iPhoneu, on tvoje na Androidu. Greške u `docs/QA-LOG.md`.
+- Kapije: **uto 17:00** odluka o porodičnom kodu; **uto 18:30** T43 i T45 ugovori spojeni; **sri 12:00** oba
+  recenzenta imaju listove; **sri 18:00** prva
+  verzija Porodice i T46 koraci 1–3; **čet 10:30** „prod spreman”; **čet 11:30** `preview` objava; **čet 13:30**
+  `production` objava poslije Andrejevog OK sa Androida; **pet 11:30** posljednja OTA objava, samo ako ima šta i ako
+  oba stignete da provjerite do 13:00; **pet 13:00** zamrzavanje; **pet 15:00** proba demoa.
+- Ako Porodica nije spojena u četvrtak u 11:00: četvrtkova objava ide bez nje, a ona ide u objavu u petak u 11:30.
+  Ako ni tada nije zelena, na demou ostaje T35 (poruka), a u SPEC piše da povezivanje u aplikaciji nije završeno.
+- Ispravka pravila poslije četvrtka ne traži tvoju OTA objavu: Andrej upiše novu verziju paketa na server, a telefon
+  je preuzme i primijeni pri sljedećem pokretanju.
+- Poslije merge-a: `/clear` i novi zadatak u novoj grani. Ti ažuriraš samo D blok u `docs/PROGRESS.md` i „Now” u 18:00.
 
 ## Pravila da se ne sudarate
 - Diraš samo svoje putanje (lista ispod). Ako ti treba izmjena kod Andreja, Claude će napisati "ZAHTJEV ZA A: ...":
   pošalji mu to, ne mijenjaj sam.
-- Izuzetak samo za T37: zadatak je cijeli Andrejev, pa on za njega mijenja četiri tvoja fajla (lista putanja). Ti
-  pregledaš taj PR i provjeriš prijavu na iPhoneu.
-- Pakete dodaješ samo za svoj dio i u posebnom malom PR-u. Ako `pnpm-lock.yaml` ima konflikt: uzmi verziju iz `main`,
-  `pnpm install`, commit.
-- Mali PR-ovi (jedan zadatak). PR bez zelenog CI-ja se ne spaja.
+- Ove sedmice nema nativnih izmjena: nijedan zadatak ne smije dodati paket sa nativnim kodom, dozvolu ili config
+  plugin, jer sve ide OTA objavom na 1.1.0. `version` ostaje 1.1.0.
+- Redoslijed u četvrtak: Andrejeva prod migracija i funkcija, OTA `preview`, provjera na oba telefona, OTA `production`.
+- Mali PR-ovi (jedan zadatak). PR bez zelenog CI-ja se ne spaja. Ako `pnpm-lock.yaml` ima konflikt: uzmi verziju iz
+  `main`, `pnpm install`, commit.
 - Objavu ažuriranja (`eas update`), posebno na kanal `production`, pokrećeš ti ručno u terminalu, nikad Claude.
+- Poslije petka 13:00 ništa novo: samo ispravke onoga što demo koristi, i samo ako oba telefona to provjere.
 
 ---
 
@@ -63,216 +102,199 @@ Andrej ti na dogovoru daje tekst za prijavu i za AI provajdera.
 
 You are working with **Danilo (D)** on a **Mac with an iPhone**. He runs the iOS Simulator and the iPhone; Andrej (A)
 works in parallel on Windows with an Android phone. Follow CLAUDE.md. This section lists what D owns, what he provides
-to A, what he consumes from A, and the prompt for each of his tasks. The human pastes one prompt per session.
+to A, what he consumes from A, and the prompt for each of his tasks. The human pastes one prompt per session. The demo
+is on Tue 15 Dec; the code freeze is Fri 11 Dec at 13:00. There is no native build this week: everything ships by OTA
+to the installed 1.1.0, so no task may add a native dependency, a permission or a config plugin.
 
 ## D owns (edit only these)
 - `apps/mobile/app.config.ts`, `apps/mobile/eas.json`, `apps/mobile/assets/**`, `scripts/icons.mjs`
-- `apps/mobile/plugins/**` (config plugins; T38 and T34 add to them)
+- `apps/mobile/plugins/**` (config plugins)
 - `apps/mobile/src/app/**` **except** `(tabs)/plan.tsx`, `(sheets)/prijava-greske.tsx`, `(sheets)/brisanje.tsx`,
   `(sheets)/kupovina.tsx` (A owns those)
 - `apps/mobile/src/components/**`, `src/theme/**`, `src/features/**` except `src/features/plan/**`,
   `src/features/report/**`, `src/features/brisanje/**`, `src/features/dev/sections/notifications.tsx`
-- `apps/mobile/src/copy/sr/{index,common,onboarding,nalog,danas,kalendar,tajmer,profil,asistent}.ts`
-- `apps/mobile/src/config.ts` (A sends the legal URLs), `e2e/**`, `store/screenshots/**`, D block of `docs/PROGRESS.md`
-- `docs/OTA.md` (new, T38); the widget target and its config plugin (T34, path set in the plan)
-- **T37 only:** A edits the sign-in entries in `app.config.ts` and `plugins/with-no-unused-entitlements.js`, the
-  sign-in buttons in `src/features/onboarding/AccountFlow.tsx` and new keys in `src/copy/sr/nalog.ts`. You review
-  that PR; afterwards the files are yours alone again.
+- `apps/mobile/src/copy/sr/{index,common,onboarding,nalog,danas,kalendar,tajmer,profil,asistent,dijeljenje}.ts` and
+  new area files you add (`porodica.ts` for T45), with their row in `docs/COPY.md`
+- `apps/mobile/src/config.ts`, `e2e/**`, `store/screenshots/**`, `docs/OTA.md`, `docs/DECISIONS.md` rows you both
+  agreed, D block of `docs/PROGRESS.md`
+- After the demo: the widget target and its config plugin (T34, D-33, branch `t/34-widget`)
 
 ## D provides to A this week (keep these names stable; A builds on them)
 | What | Where | By |
 |---|---|---|
-| All three decision rows in one PR: Google sign-in and AI provider (A's text), OTA approach (T38) | `docs/DECISIONS.md` (both agree) | ⚡ Tue 11:00 |
-| T38 config: `updates.url`, `runtimeVersion`, channels. A edits `app.config.ts` on Wed morning, so it must be in by then | `apps/mobile/app.config.ts`, `apps/mobile/eas.json` | ⚡ Tue 18:00 |
-| Route guard on `settings.safetyAcceptedAt`; the account step no longer skips sigurnost (T28). A edits `AccountFlow.tsx` on Wed morning | `src/app/**`, `src/features/onboarding/**` | ⚡ Tue 18:00 |
-| T37: review of A's PR in your four files | PR | Wed 13:00 |
-| Preview builds with T37 and `expo-updates`: Android APK for A, iPhone for you | EAS | ⚡ Wed evening |
-| T37 on the iPhone: Apple (also "Hide My Email") and Google sign-in, account deletion | iPhone | ⚡ Thu 10:00 |
-| First update on the `preview` channel, then the rollback drill (T38) | EAS | Thu 11:30 |
-| Asistent screen, consent sheet, Profil switch (T29) | `src/app/asistent.tsx`, `src/features/asistent/**` | Thu 18:00 |
-| OTA (T38): the publish and rollback steps and the runtime version rule, written down | `docs/OTA.md` | Thu 18:00 |
-| The Android store build with `expo-updates`, T37 and T29 (.aab for the Play closed test) | EAS | ⚡ Fri 13:00 |
-The names delivered in the week of 23 Nov stay as they are (`docs/team/DANILO.md`, "D provides to A").
+| Decision rows in one PR (A's text): reference data from the server with a phone cache; the per-user day override; family linking by a code with a snapshot, no server; Mitropolija calendar as the official source and the reviewers; T30, T33 and the D-33 widget moved after the demo; D-32 approved by the mentors | `docs/DECISIONS.md` | Tue 10:00 |
+| T35 merged after A's review of the text (PR #93) | `main` | Tue 10:00 |
+| T41 history list on the iPhone against A's `list()` | iPhone | Tue 13:00 |
+| T43 "Ispravi dan" sheet on the Kalendar and Danas cards | `src/features/kalendar/**`, `src/features/danas/**` | Wed 13:00 |
+| T45 Porodica, first version: my code, add a member, the member's day and week | `src/app/porodica.tsx`, `src/features/porodica/**` | Wed 18:00 |
+| OTA update on `preview`, from `main`, `version` 1.1.0 | EAS | ⚡ Thu 11:30 |
+| Four iPhone screenshots for the landing page (Danas, Kalendar, Vaktija, Šta da jedem) | to A | Thu 13:00 |
+| OTA update on `production`, after A's OK from Android | EAS | ⚡ Thu 13:30 |
+| Maestro `09-demo.yaml` with the new steps, green; iPhone column of `docs/QA-LOG.md` | `e2e/**`, `docs/QA-LOG.md` | Fri 13:00 |
+The names delivered in the weeks of 23 Nov and 1 Dec stay as they are (`docs/team/DANILO.md`,
+`git show 45b1f71:docs/team/DANILO-UPDATED.md`).
 
 ## D consumes from A this week (use the mock or fixtures until it is merged)
 | What | Signature | Merged by | Until then |
 |---|---|---|---|
-| safety (T28) | `settings.safetyAcceptedAt: number \| null`, `acceptSafety(): void`; A's dev presets and `fixtureSettings` set it together with `onboarded` | ⚡ Tue 12:30 | T28 starts at 14:00 |
-| auth, Google (T37) | `signInGoogle(): Promise<AuthResult>`; `useSession().provider` gains `'google'`. A also adds the buttons, so there is nothing for you to code | ⚡ Wed 13:00 | review only |
-| EAS variables (T37) | the Google client ids as `EXPO_PUBLIC_` variables | ⚡ Wed 13:00 (`preview`), ⚡ Fri 11:00 (`production`) | no preview build before they exist |
-| AI (T29) | `suggestMeals` (API.md §8, unchanged), `setConsents` from `@/sync/consents`, the provider's name for the consent text | ⚡ Wed 18:00 on dev | `src/lib/api.mock.ts` |
-| legal texts (T29, T37) | the policy names the AI provider and the sign-in services; `fastself-site` republished | Thu 18:00 | — |
-| prod backend | both sign-in providers, `apple-token` and `meal-suggest` on prod; "prod spreman" | ⚡ Fri 11:00 | no store build before it |
-The signatures from the week of 23 Nov stay as they are (`docs/team/DANILO.md`, "D consumes from A"). If a signature is
-missing or wrong when you need it, write "ZAHTJEV ZA A: ..." and continue with a local adapter in your own feature
-folder; never edit A's files.
+| IF history (T41) | `fastingSessions.list(limit = 30): FastingSession[]` from `@/db/repo`, newest first, finished fasts only; `FastingSession` unchanged | ⚡ Tue 10:30 | start the list with a local fixture at 10:00 |
+| "Vaskrs" (T31) | `dayPlan(n, s).title === "Vaskrs"` on 12.4.2026 and 2.5.2027; nothing to code, the card shows `title` | ⚡ Tue 13:00 | — |
+| day override (T43), every practice | from `@fastself/core`: `overrideRows(n, settings): OverrideRow[]`, one row per practice that is on: `{ practice: 'orthodox' \| 'islamic' \| 'if'; computedFast; fast; computedLevel?; level?; canFast; overridden }` (`islamic` covers Ramadan and a voluntary fast; the level fields are on the Orthodox row only). `withDayOverride(settings, n, change \| null)` returns the new `dayOverrides` for `useUpdateSettings()`; `change` is `{ orthodox?: FoodLevel \| null; islamic?: boolean \| null; ifOn?: boolean \| null; reason?: string }` (`orthodox: 'mrsno'` = "ne postim") and `null` resets the day. `plan.overridden: boolean`; `plan.ruleLevel` is the computed Orthodox level; the other plan fields already say what the person does that day, so the cards read them as before | ⚡ Tue 17:00 | local types and fixture rows |
+| family (T45) | from `@fastself/core`: `FamilyShare`, `familyShareOf(settings, name)`, `encodeFamilyCode(share): string` (`FS1-…`), `decodeFamilyCode(text): FamilyShare \| null` (bare code or `fastself://porodica?k=` link), `familyDayPlan(n, share): DayPlan`. From `@/hooks`: `useFamily(): { members; add(code): Promise<FamilyMember \| null>; remove(id): void }`, `FamilyMember = { id; name; share; addedAt }`. The form of the code is an open decision; the screen is the same either way | ⚡ Tue 18:30 | — (start Wed 10:30) |
+| reference data (T46) | `rulePackVersion(): string`; `getCities(): { id; name; lat; lng }[]`; `getMethods(): { id; name }[]`; `CITIES` keeps its shape; `CityId` and `PrayerMethod` become `string` | ⚡ Wed 13:00 | nothing breaks: `RULE_PACK_VERSION` and `CITIES` stay exported |
+| prod | pack rows and `meal-suggest` on prod; "prod spreman" | ⚡ Thu 10:30 | no `preview` publish before it |
+| privacy sentences | the two sentences for the app's Privatnost text (public reference data; the family code) | Wed 18:00 | — |
+If a signature is missing or wrong when you need it, write "ZAHTJEV ZA A: ..." and continue with a local adapter in
+your own feature folder; never edit A's files.
 
 ## Tasks and prompts (paste one per session, after `/clear`, on a new branch `t/<id>-<name>`)
 
-### T38 OTA updates (Tue 9:00, main, Sonnet, plan mode)
-New this week, asked for by the mentor, and yours alone: push fixes to installed apps without a new store build. An
-update can change JavaScript and assets only. A library with native code, a permission, a config plugin or an SDK
-upgrade still needs a normal store release.
+### Tue 9:15–10:00, you, not Claude: decisions and T35
+One PR in `docs/DECISIONS.md` with A's rows (proposed text in `ANDREJ-UPDATED.md`, "Decision rows for D"; next free
+ids after D-33): reference data from the server; the per-user day override for every practice; family linking by a
+code, which goes in as **open** until you two decide its form; the official calendar and the reviewers; what moved
+after the demo. If you disagree with a row, settle it at the 9:00 sync before pasting it. Add "approved by the
+mentors on 7 Dec" to the status of D-32 and "after the demo" to D-33. Merge PR #92 with it. Merge T35 (PR #93) once
+A has checked the text.
 
-Prerequisites and blockers (you, not Claude):
-- **Decision first.** Neither the stack nor the docs name an OTA mechanism: `package.json` has no `expo-updates`,
-  `eas.json` has no channels, the app config has no `runtimeVersion`. D-23 says "EAS Build only for TestFlight and App
-  Store" and D-27 lists only "remote rule-pack updates", as later. Choosing the approach is step 1, and it ends with a
-  new row in `docs/DECISIONS.md` agreed with A by 11:00 (a dependency outside the fixed stack). You put that row and
-  A's two rows (Google sign-in, AI provider) into one PR, so two PRs do not append at the same place with the same id.
-- **Access:** publish rights on the EAS project `@pliskin1s-team/fastselfai`, and the update limits of the EAS plan
-  (expo.dev/pricing).
-- **EAS variables:** `eas env:list --environment preview` and `--environment production` must show both
-  `EXPO_PUBLIC_SUPABASE_*` values. `eas update` needs `--environment` since SDK 55.
-- **A native build comes first.** `expo-updates` is native, so no installed app receives updates until it has a store
-  build that contains it. Android: a new .aab for the Play closed test on Friday (the Play Console account is A's, he
-  uploads it). iOS: 1.0.0 (1) is Waiting for Review since 28 Nov. Do not replace that build; OTA starts on iOS with
-  the next version.
-- **T37 and T29 ride in the same build.** A's Google and Apple sign-in adds a native library and the Apple
-  entitlement, so it cannot go OTA. Agree the new `version` with A (PLATFORMS.md §6 keeps it at 1.0.0 until review
-  passes).
-- **Store rules:** an update may not change what the app is for, and a visible change of behaviour can need review.
-  Read both stores' rules in step 1.
-- **Backend order:** an update that needs a new function or migration goes out after A has deployed it.
+### T41 IF history, D part (Tue 10:00, ui-builder, Sonnet), merge at 13:00
+```
+Task T41 (D part). Use the ui-builder subagent. Owner D. Source: US-FS-04 "vidim historiju"; its AC "historija čuva
+početak, kraj, raspored". Only edit src/features/tajmer/**, src/copy/sr/tajmer.ts. Under the 7-day chart, a list
+"Istorija" from fastingSessions.list(30) (A, merged Tue 10:30): one row per finished fast with the date, start and end
+times, the plan (12:12, 14:10, 16:8 or nafila) and the length; reached the goal or stopped early. Empty state text. No
+rule logic in the UI; times through core's formatting helpers.
+Done when: jest shows three fasts in order with the right plan labels and the empty state; /verify green.
+```
 
+### T43 Manual correction of a day, D part (Tue 14:00, ui-builder, Sonnet), merge Wed 13:00
+The mentors' answer 4: every user can adjust a day for himself, including the day's rule, and report a wrong day. Your
+proposal of 7 Dec is the form: for every practice "postim / ne postim", for the Orthodox one also the level; times
+never change. The report exists (your cards open "Prijavi grešku" with the date).
 ```
-Task T38: OTA updates. Owner D. Plan only first. docs/PLATFORMS.md §6–§7, docs/DECISIONS.md D-23 and D-27.
-Use the Expo plugin and the Expo SDK 58 docs for every command and config key; do not use memory.
-Only edit: apps/mobile/app.config.ts, apps/mobile/eas.json, apps/mobile/package.json (the dependency, own small PR),
-src/features/profil/**, src/copy/sr/profil.ts, docs/OTA.md (new).
-1. Choose the approach and write it down. Compare EAS Update (expo-updates on our EAS project), a self-hosted
-   expo-updates server, and Google Play in-app updates (it only asks the user to install a new store build, so it is
-   not OTA). Give me the DECISIONS row; I agree it with A before step 2.
-2. Setup, if EAS Update is chosen: npx expo install expo-updates, then eas update:configure. The app config must end
-   up with updates.url and runtimeVersion, and eas.json with "channel": "preview" on the preview profile and
-   "channel": "production" on production. Our config is app.config.ts: add the keys by hand if the command cannot.
-3. Runtime version: propose the policy (the docs recommend "appVersion" and call "fingerprint" experimental) and the
-   rule that goes with it: every native change raises `version` before the build, so an update never reaches a build
-   it was not made for.
-4. Profil footer: next to the app version and the rule pack version, show the running update (a short id, or that the
-   bundle is the built-in one when Updates.isEmbeddedLaunch), so a tester can say what he runs. Jest test with
-   expo-updates mocked inside that test file, not in apps/mobile/jest.setup.js (A mocks the Google library this week).
-5. docs/OTA.md: how to publish to preview and to production, how to check on a phone, how to roll back, what may
-   never go OTA. Do not run eas update yourself; give me the commands.
-Done when: /verify green and I have done the drill below on both phones.
+Task T43 (D part). Use the ui-builder subagent. Owner D. Source: the update's CalendarOverride (per tradition), the
+state "Calendar day: computed / manually overridden", demo step 3 "primjer ručne korekcije", and the mentors' answer
+of 7 Dec.
+Only edit src/features/kalendar/**, src/features/danas/**, src/app/(sheets)/ispravi-dan.tsx (new), src/app/_layout.tsx
+(the sheet's Stack.Screen), src/copy/sr/{kalendar,danas}.ts. On the Kalendar selected-day card and on the Danas card,
+for a user with at least one practice on, a button "Ispravi dan" opens a sheet for that date.
+The sheet shows one row per entry of overrideRows(n, settings) (A, merged Tue 17:00; until then local types and
+fixture rows): the practice name, what the rules give (computedFast, and computedLevel on the Orthodox row) and a
+choice "Postim / Ne postim" set from fast. The Orthodox row also has the level (voda, ulje, riba, bez mesa) while
+"Postim" is chosen; "Ne postim" is the level mrsno, and switching to "Postim" on a free day starts from
+settings.strictness. A row with canFast false cannot be switched to "Postim" and says why in one line.
+Below the rows: a short reason (optional, at most 80 characters), "Sačuvaj" and, when the day is corrected, "Vrati
+izračunato". Save calls useUpdateSettings with { dayOverrides: withDayOverride(settings, n, change) }; reset passes
+null. The sheet says the change is only for this person, stays on the phone and changes no time, and offers "Prijavi
+da kalendar nije tačan", which opens the existing report sheet with the date and type pravilo. On an exception day
+("Danas ne postim") the rows are disabled and one line says the exception is on. The sheet does not replace
+ExceptionCard or the voluntary-day card.
+A corrected day shows "Ručno ispravljeno" on both cards and a mark in the month grid (with an accessibilityLabel),
+from plan.overridden. No rule logic in the UI: the rows and the patch come from core, the cards read the plan as
+before.
+Done when: jest shows a row per practice from fixture rows, an Orthodox level change and a Ramadan day switched to
+"Ne postim" reach useUpdateSettings through withDayOverride, the reset passes null, a row with canFast false is
+locked, and the report link carries the date; /verify green.
 ```
-The sessions: steps 1 to 3 on Tue 9:00–13:00, step 4 on Wed 9:00, step 5 on Thu 16:00. Merge the config
-(`app.config.ts`, `eas.json`) on Tue 18:00 and do not reopen `app.config.ts` until Friday's `version`: A edits it on
-Wednesday morning for T37. By hand:
-- **Wed 14:00, testing channel builds:** `eas build -p android --profile preview` (APK, A installs it) and a preview
-  build on your iPhone, both after A's T37 is merged at 13:00.
-- **Thu 10:00, first update:** `eas update --channel preview --environment preview --message "..."`. Force-close and
-  reopen the app up to twice; the Profil footer shows the new id. A checks the same on Android at 12:00.
-- **Thu 11:30, rollback:** `eas update:rollback`, once back to the previous update and once back to the built-in
-  bundle. Check the footer after each. Write the steps and the time it took into `docs/OTA.md`.
-- **Fri 11:00, store build:** raise `version`, then `eas build -p android --profile production`, after A says "prod
-  spreman". Give him the .aab by 13:00. The iOS build follows when 1.0.0 is approved; the free EAS plan has 15 iOS
-  builds a month (D-23).
-- **Sat, production channel:** when Play publishes the build, publish the same commit again with
-  `eas update --channel production --environment production --message "..."`. Do not republish a preview update into
-  production: a bundle carries the `EXPO_PUBLIC_SUPABASE_*` values of the environment it was published with (confirm
-  this in step 1). For a risky change start with `--rollout-percentage 10` and raise it with `eas update:edit`.
+After A's merge, check on the Simulator: a Ramadan day switched to "Ne postim" shows no iftar card and no Ramadan
+window, and the days before and after are unchanged.
 
-### T28 Safety gate, D part (Tue 14:00, ui-builder, Sonnet)
+### T45 Porodica: family linked in the app (Wed 10:30, ui-builder, Sonnet, plan mode), first version Wed 18:00
+The mentors' answer 7: the family connects inside the app, by a code or a link. **Open (your doubt of 7 Dec):** the
+plan below has the code carry a snapshot of what the person shares (name, practices, IF plan, strictness, city,
+method, Ramadan shift), so there is no server, no account and nothing in analytics, and after a change of practices
+the person sends a new code. The other form is a key to the member's data on the server. You decide with A by Tue
+17:00 ("Otvorena odluka: porodični kod" above). The screen is the same in both forms, so this task does not wait:
+only the notes "a picture of today's settings" and "nothing goes to our server" depend on the decision. A's part
+(core, storage, `useFamily`) is merged Tue 18:30.
 ```
-Task T28 (D part). Use the ui-builder subagent. Owner D. Source: US-FS-01 of the Nov 2026 scope update: without
-passing the safety screen there is no further use of the app.
-Only edit: src/app/index.tsx, src/app/_layout.tsx, src/app/(tabs)/_layout.tsx, src/app/(onboarding)/**,
-src/features/onboarding/**. Reproduce first with a failing jest test: from welcome, "Već imam nalog" opens the account
-step, where a sign-in and btn-skip-account both call finishOnboarding(), so sigurnost is never shown; and nothing but
-index.tsx guards the tabs. Then: tabs and pushed screens redirect to onboarding until settings.safetyAcceptedAt is set
-(A, merged Tue 12:30); the sigurnost CTA calls acceptSafety(); a returning sign-in and the skip continue to sigurnost
-when it is not set. A's dev presets and fixtureSettings already set safetyAcceptedAt, so flows that start from
-fastself://dev and tests that use withProviders must still land on the tabs: check one of each.
-Done when: the jest flow test proves the tabs cannot be reached without acceptance on both paths,
-e2e/maestro/01-onboarding.yaml still passes (I run maestro), /verify green.
+Task T45 (D part). Use the ui-builder subagent. Plan only first. Owner D. Source: US-FS-09: a shared family view;
+sharing is explicit; another person's regime never goes to analytics; the mentors' answer of 7 Dec: linking inside
+the app by a code or a link.
+Only edit src/app/porodica.tsx (new route; fastself://porodica?k=<code> opens it with the param), src/app/_layout.tsx
+(its Stack.Screen), src/features/porodica/** (new), src/features/profil/** (one row "Porodica"),
+src/copy/sr/porodica.ts (new, merged in src/copy/sr/index.ts), docs/COPY.md (its row). No new dependency.
+1. "Moj kod": a name field (1 to 24 characters); a plain list of everything the code holds (ime, prakse, mjera
+   posta, IF plan, grad i metod vaktije, pomak Ramazana) and what it never holds (alergije, zdravstveni odgovori,
+   izuzeci, ispravke dana, nalog); one line that whoever gets the code can read these; the button "Podijeli kod"
+   calls Share.share with one message: a sentence, the code from encodeFamilyCode(familyShareOf(settings, name)) and
+   the link fastself://porodica?k=<code>. A note: the code is a picture of today's settings; send a new one after
+   changing practices; nothing goes to our server.
+2. "Dodaj člana": a field to paste a code or a link and the button "Dodaj", which awaits useFamily().add(code) (it is
+   async, so a code backed by the server can come later without a change of the screen); null shows an error text.
+   When the screen is opened by a link, the field is pre-filled and the person still confirms with "Dodaj": never
+   add silently.
+3. Members: name, the date the code was added ("stanje od ...", from addedAt) and today's line from
+   familyDayPlan(today, member.share) (level title, Ramadan day, window), reusing the row or card components of Danas
+   and Plan. A member opens a detail with today and the next seven days and one line: the view follows the member's
+   practices, not his choices for single days (izuzeci, ispravke dana, izabrani dobrovoljni dani, slava are not in
+   the code). "Ukloni" with a confirmation. Empty state text.
+No rule logic in the UI; everything comes from familyDayPlan. Touch targets 44 pt, accessibilityLabels, Dynamic Type,
+Reduce Motion.
+Done when: jest shows a member added from a fixture code with the right day line, an invalid code refused, a link
+param pre-filled but not added without the tap, and a member removed; /verify green.
 ```
-A edits the sign-in buttons in the same `AccountFlow.tsx` for T37 on Wednesday morning, so merge T28 at 18:00.
+Wed 18:00: the first version merged (steps 1 to 3 working on the Simulator). Thu 9:00: finish and check the link on
+the iPhone from Notes and from Viber (a custom-scheme link is not always tappable in chat apps, which is why the code
+itself is in the message). Thu 11:00 is the last merge for Thursday's update.
 
-### T39 Kalendar day detail (Tue 16:00, ui-builder, Sonnet)
+### T46 Reference data, D part (Thu 9:30, ui-builder, Sonnet), merge at 11:00
+A's T46 makes the app read the rule packs, the cities and the prayer methods from the server, with a cache on the
+phone. Nothing breaks without this task, but the screens would show the bundled version and fixed lists.
 ```
-Task T39. Use the ui-builder subagent. Owner D. Source: the update's screen list: "Pravoslavni kalendar: mjesec, nivo
-pravila po danu, detalj dana (meso, mliječno, ulje, riba)".
-Only edit src/features/kalendar/**, src/copy/sr/kalendar.ts. The selected-day card also lists what is allowed and what
-is not on that day, from forbiddenFor(plan, settings) (A). Reuse the plate from Danas; no rule logic in the UI.
-Done when: jest tests for a voda, an ulje, a riba and a mrsno day pass, /verify green.
+Task T46 (D part). Use the ui-builder subagent. Owner D. Source: the mentors' answers 1 and 2 of 7 Dec. Only edit
+src/features/danas/DayContent.tsx, src/features/profil/**, src/app/(onboarding)/dozvole.tsx,
+src/copy/sr/{profil,danas}.ts. The "why" caption on Danas and the Profil footer show rulePackVersion() instead of
+RULE_PACK_VERSION. The city lists (onboarding and Vaktija) and the method list read getCities() and getMethods(); a
+method keeps its description from copy when its id is known and shows only its name otherwise. The app's Privatnost
+text (the privatnost.* keys in src/copy/sr/profil.ts) gains the two sentences A sent. Done when: jest shows a twelfth
+city and a fifth method from a fixture appear in the lists; /verify green.
 ```
-A list of past fasts on Tajmer (start, end, plan) only if the mentor reads "historija" as a list; today it is the
-7-day chart.
 
-### T29 AI back on, D part = T14 UI reopened (Wed 10:30, ui-builder, Sonnet, plan mode)
-Reopened by the scope update: US-FS-06 and the DoD line "AI vrati usklađen obrok za izabrani dan posta". v1.0 shipped
-with the AI entry points hidden. Blocker: the provider's name for the consent text (decided Tue 9:00). Until A has
-`meal-suggest` on dev (⚡ Wed 18:00), use `src/lib/api.mock.ts`.
-```
-Task T29 (D part), which is T14 (UI part) from docs/PLAN.md again. Use the ui-builder subagent.
-docs/SCREENS.md §10–11, docs/API.md §1, docs/COPY.md §7. Owner D. Only edit: src/app/asistent.tsx,
-src/app/(sheets)/ai-pristanak.tsx, src/features/asistent/**, src/copy/sr/asistent.ts, src/features/profil/** (the
-sw-ai row), src/features/danas/** (the entry point). Both routes redirect to Danas today and asistent.ts is empty:
-restore the texts from COPY.md §7 and name the provider A confirms. Use suggestMeals from src/lib/api (A). Consent
-through setConsents from @/sync/consents. Validate every recipe again on the device with validateRecipe before
-rendering. Each recipe says how it fits the day's rule (the update: "obrazloženje u odnosu na pravilo").
-Done when: jest proves a forbidden recipe from the mock is never rendered; a "voda" day shows no oil; airplane mode
-shows our recipes and the AI error text; /verify green.
-```
-Wed 10:30: the screen with the mock. Wed 15:00: consent sheet, Profil row, entry point. Thu 14:00: the same against the
-real function on dev. Open with the mentor: the update says a suggestion that breaks the rule is not shown; SCREENS.md
-§10 shows its title struck through with the reason. Keep §10 until he answers.
+### Thu 11:30–18:00, you in the terminal, not Claude: the OTA
+1. After A's "prod spreman" (10:30): `eas update` on `preview` from `main` (`docs/OTA.md` §3). Force-close and reopen
+   twice; the Profil footer shows the new update id and the pack version from the server. Check on the iPhone: Kalendar
+   12.4.2026 says "Vaskrs"; Tajmer history; "Ispravi dan" corrects and resets a day for each practice you have on;
+   Porodica: A's code added on your phone shows his day, yours on his; Vaktija lists; airplane mode changes nothing.
+   A checks Android by 13:30.
+2. 13:00: the four screenshots to A for the landing page.
+3. 13:30, after A's OK: `eas update` on `production` (`docs/OTA.md` §7). Check on the TestFlight 1.1.0 (2) build.
+4. 14:00–18:00: fixes from both checks; T42 only if nothing is open.
 
-### Thu 9:00: A's T37 on the iPhone ⚡ result to A at 10:00
-On the preview build: Sign in with Apple (also with "Hide My Email"), Sign in with Google, the sync consent after each,
-sign out, then delete the account. Tell A what failed; he fixes it by 13:00. This is a check, not your task.
-
-### T32 Demo flow and iPhone checks, D part (Fri 14:00, main + test-runner, Sonnet)
+### T42 Own ingredients for the AI (Thu afternoon or Fri 9:00, ui-builder, Sonnet), only if time is left
+Only if everything above is live and there is time left; otherwise after the demo. The function already accepts up to
+12 free ingredient words of 30 characters (`meal-suggest` schema), so there is no A part. Typed ingredients steer the
+suggestion; every recipe is still validated on the server and on the device, and the screen must not promise more.
 ```
-Task T32 (D part). Owner D. Source: the update's demo script (six steps) and the DoD line "aplikacija radi na pravom
-telefonu". Write e2e/maestro/09-demo.yaml with the dev clock: onboarding with the safety step; Danas, then Kalendar on
-12.4.2026 and 2.5.2027; Vaktija for Podgorica with a method change and a shift of the start of Ramadan; Tajmer start
-and the reminder field; asistent on a "voda" day; Privatnost. Do not run maestro yourself; give me the command.
+Task T42. Use the ui-builder subagent. Owner D. Source: US-FS-06 "uz aktivna pravila i (opciono) sastojke"; the
+update's screen "AI obroci: unos sastojaka (opciono)". Only edit src/features/asistent/**, src/copy/sr/asistent.ts.
+Next to the pantry chips, a text field "Dodaj namirnicu": a word becomes a chip, lowercase, letters, spaces and hyphens
+only, max 30 characters, at most 12 chosen in all; removable. The chosen words go into suggestMeals ingredients as
+today. Dynamic Type and 44 pt targets.
+Done when: jest shows a typed word becomes a chip and is sent, and the 13th is refused; /verify green.
+```
+If it is ready by Fri 11:30 and both phones can check it by 13:00, it goes into the last OTA; otherwise after the demo.
+
+### T32 Demo flow and iPhone checks, D part (Fri 11:00, main + test-runner, Sonnet), merge at 13:00
+```
+Task T32 (D part), version 1.2. Owner D. Only edit e2e/maestro/09-demo.yaml and docs/QA-LOG.md. Add to the demo flow:
+Kalendar on 12.4.2026 says "Vaskrs"; Tajmer shows "Istorija"; "Ispravi dan" changes a voda day to ulje and the card
+says "Ručno ispravljeno"; in the Ramadan step, "Ispravi dan" switches a Ramadan day to "Ne postim" and back (the
+update's "primjer ručne korekcije"); Porodica adds a member from a fixed test code and shows his day. Do not run
+maestro yourself; give me the command.
 Done when: I paste a green run.
 ```
-Sat 11:00: fill the iPhone and Simulator columns of the device matrix in `docs/QA-LOG.md` by hand. Pull first: A
-fills the Android column of the same rows on Friday, and each row is one line.
+Then the iPhone column of the device matrix in `docs/QA-LOG.md` (A filled Android on Thursday), the D block and "Now"
+in PROGRESS.md, and the rehearsal at 15:00 on the iPhone: the six demo steps from SPEC §11 with the Mitropolija
+calendar next to the phone for step 2, then the history list, a corrected day, the family view, and a pack version A
+changes on the server and the phone picks up.
 
----
-
-## After this week (no dates yet)
-
-### T30 Recipe library, D part (ui-builder, Sonnet)
-After A's T30: the recipe card on the asistent screen shows that a person reviewed it (`reviewedBy`, `reviewedAt`),
-and the list comes from `recipesFor`, not from a filter in the screen. US-FS-11.
-
-### T33 Catholic calendar, D part (ui-builder, Sonnet)
-Blocker: A's T33 (core, rule pack, database) and the mentor's source for the rules.
-```
-Task T33 (D part). Use the ui-builder subagent. Owner D. Source: US-FS-08: a Catholic fasting calendar as an
-additional tradition, guidance plus manual correction. docs/SCREENS.md §1.2.
-Only edit src/features/onboarding/PraksePicker.tsx, src/app/prakse.tsx, src/copy/sr/{onboarding,profil,danas,kalendar}.ts.
-Add the choice card choice-catholic under its own group heading. The text says the dates are guidance. Data only
-from Settings.practices.catholic and dayPlan (A).
-Done when: jest shows the card switches the practice and Danas shows the Catholic reason on a golden day from A's
-tests; /verify green.
-```
-
-### T34 Widget (main, Sonnet, plan mode)
-Blockers: D-27 lists widgets as "later", and a widget library is a dependency outside the fixed stack, so a new
-DECISIONS row comes first. It needs native targets, so it ships in a store build, never OTA. iOS also needs an App
-Group on the App ID.
-```
-Task T34. Owner D. Plan only first. Source: US-FS-10: a home screen widget shows today's rule or the timer; the
-calendar of rules already loaded works offline.
-1. Choose the widget library from the Expo SDK 58 docs (use the Expo plugin, not memory) and give me the DECISIONS row.
-2. Native targets for iOS and Android through config plugins; never edit ios/ or android/ by hand.
-3. A small widget with today's level and window, or the running IF timer. The data is written by the app from A's core
-   function (days ahead); the widget holds no rule logic and shows the right day after midnight with the app closed.
-Done when: the widget is right for today and tomorrow on my iPhone and on A's Android phone with the app closed;
-/verify green.
-```
-
-### T35 Shared view, D part (ui-builder, Sonnet)
-Blocker: the form of sharing is not agreed (the update leaves it open), and A's backend. US-FS-09: sharing is explicit.
-The screen must say what the other person will see before anything is shared, and offer a way to stop.
-
-### T36 Language, D part (only if the mentor asks for English)
-The update lists "jezik" under settings and leaves the demo language open. If English is asked for: a second copy
-folder next to `src/copy/sr`, a "Jezik" row in Profil, and every screen checked at the longer English texts.
+## After the demo (decided 7 Dec; prompts in `git show 45b1f71:docs/team/DANILO-UPDATED.md` where they existed)
+- **T34 Widget** (D-33, `expo-widgets`, iOS first, App Group from Pavle, build 1.2.0). The branch `t/34-widget` stays.
+- **T30 reviewed label** after A's library: the review is read with `reviewOf(recipe.id)`, never from new recipe
+  fields (the installed apps parse AI recipes with a strict schema).
+- **T33 Catholic calendar, D part**: the card in Prakse and the texts, after A's core.
+- **T45 live family link** through the server, if the decision of 8 Dec keeps the snapshot for the demo.
+- Mark Hijri dates past the known month starts (29 Nov 2027) as approximate; A publishes the months of 1449 as a new
+  pack version when the source has them.
+- T36 English, QA-001 exact alarms, T42 if it did not fit.
