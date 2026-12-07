@@ -12,6 +12,7 @@ import {
   hijriDate,
 } from '../../src/index';
 import type { Settings } from '../../src/index';
+import { EASTER_GOLDEN } from '../golden/easter';
 
 const day = (iso: string) => parseIsoDate(iso)!;
 // TESTING 3.5 is specified for city Podgorica, MWL, offsets 0, so pin the method instead of using the default (izcg).
@@ -110,6 +111,26 @@ describe('dayPlan, TESTING 3.5', () => {
     expect(p.level).toBe('mrsno');
     expect(p.ramadanDay).toBe(0);
     expect(p.title).toBe('Danas nema posta');
+  });
+});
+
+describe('dayPlan, Vaskrs (T31)', () => {
+  it.each([['2026-04-12'], ['2027-05-02']])('%s is Vaskrs, mrsno', (iso) => {
+    const p = dayPlan(day(iso), mk({ orthodox: true }));
+    expect(p.level).toBe('mrsno');
+    expect(p.orthodox!.reasons[0]!.label).toBe('Vaskrs');
+    expect(p.sub.startsWith('Vaskrs,')).toBe(true);
+  });
+  it.each([['2026-04-13'], ['2026-04-18']])('%s is still Svijetla sedmica, mrsno', (iso) => {
+    const p = dayPlan(day(iso), mk({ orthodox: true }));
+    expect(p.level).toBe('mrsno');
+    expect(p.orthodox!.reasons[0]!.label).toBe('Svijetla sedmica');
+    expect(p.sub.startsWith('Svijetla sedmica,')).toBe(true);
+  });
+  it.each(EASTER_GOLDEN.filter(([y]) => y >= 2026 && y <= 2030))('Easter %i (%s) is Vaskrs', (_y, iso) => {
+    const p = dayPlan(day(iso), mk({ orthodox: true }));
+    expect(p.level).toBe('mrsno');
+    expect(p.orthodox!.reasons[0]!.label).toBe('Vaskrs');
   });
 });
 

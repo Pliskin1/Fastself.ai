@@ -1,7 +1,7 @@
 {
   "$comment": "Orthodox fasting rules as data (D-06). Dates are Gregorian MM-DD, already shifted +13 days from the Julian church calendar (valid 1901-2099); 'os' is the old-style date as the source states it. 'easter' offsets are days from Orthodox Easter. Weekday keys: mon..sun. Evaluation order: free (first match returns) -> periods + oneDay + weekly (strictest wins; oneDay suppresses the weekly reason) -> relax (only if stricter than riba) -> user strictness cap. src: 'svetosavlje' = the page below, 'domain' = docs/DOMAIN.md section 2 (not on that page).",
   "id": "orthodox",
-  "version": "0.1",
+  "version": "0.2",
   "calendar": "julian",
   "dateStyle": "gregorian",
   "julianOffsetDays": 13,
@@ -36,6 +36,14 @@
       "os": "01-06",
       "level": "mrsno",
       "src": "domain"
+    },
+    {
+      "id": "vaskrs",
+      "name": "Vaskrs",
+      "sub": "praznik, nema posta",
+      "easter": 0,
+      "level": "mrsno",
+      "src": "svetosavlje"
     },
     {
       "id": "svijetla",
