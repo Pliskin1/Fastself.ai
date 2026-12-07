@@ -1,6 +1,8 @@
 import { DEFAULT_SETTINGS, toDayNum } from '@fastself/core';
+import type { IfPlan } from '@fastself/core';
 import { setDb } from '@/db';
 import { consents, dayMarks, fastingSessions, safety } from '@/db/repo';
+import type { FastingSession } from '@/db/repo';
 import { kvSet } from '@/db/repo/kv';
 import type { Db } from '@/db/types';
 import { freezeClock } from '@/lib/clock';
@@ -188,6 +190,49 @@ describe('fastingSessions', () => {
     expect(fastingSessions.last7().every((day) => day.hours === 0)).toBe(true);
     freezeClock(at('2026-12-01T09:00')); // six days after 25 Nov: still inside
     expect(fastingSessions.last7()[0]).toEqual({ n: toDayNum(2026, 11, 25), hours: 16, running: false });
+  });
+
+  /** A fast started and stopped through the repo, at Podgorica times. */
+  const finishedFast = (start: string, end: string, plan: IfPlan = 16): FastingSession => {
+    freezeClock(at(start));
+    fastingSessions.start(plan);
+    freezeClock(at(end));
+    const ended = fastingSessions.stop();
+    if (!ended) throw new Error('no fast was running');
+    return ended;
+  };
+
+  it('list gives the finished fasts newest first and leaves out the running fast', () => {
+    const first = finishedFast('2026-11-28T20:00', '2026-11-29T12:00', 16);
+    const second = finishedFast('2026-11-30T20:00', '2026-12-01T10:00', 14);
+    const third = finishedFast('2026-12-01T19:00', '2026-12-02T07:00', 12);
+    freezeClock(at('2026-12-02T16:30'));
+    fastingSessions.start(16);
+    expect(fastingSessions.list()).toEqual([third, second, first]);
+  });
+
+  it('list leaves out deleted fasts', () => {
+    const kept = finishedFast('2026-11-30T20:00', '2026-12-01T12:00');
+    const gone = finishedFast('2026-12-01T20:00', '2026-12-02T12:00');
+    db.run('UPDATE fasting_sessions SET deleted = 1 WHERE id = ?', [gone.id]);
+    expect(fastingSessions.list()).toEqual([kept]);
+  });
+
+  it('list gives at most limit fasts, 30 by default', () => {
+    const DAY = 24 * 60 * 60 * 1000; // no clock change in Podgorica between 1 Nov and 2 Dec
+    for (let i = 0; i < 31; i++) {
+      freezeClock(at('2026-11-01T20:00') + i * DAY);
+      fastingSessions.start(16);
+      freezeClock(at('2026-11-02T12:00') + i * DAY);
+      fastingSessions.stop();
+    }
+    const history = fastingSessions.list();
+    expect(history).toHaveLength(30);
+    expect(history[0]?.startedAt).toBe(at('2026-12-01T20:00'));
+    expect(history[29]?.startedAt).toBe(at('2026-11-02T20:00')); // the oldest of the 31 is left out
+    expect(fastingSessions.list(2)).toEqual(history.slice(0, 2));
+    expect(fastingSessions.list(0)).toEqual([]);
+    expect(fastingSessions.list(-1)).toEqual([]);
   });
 });
 

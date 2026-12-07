@@ -91,6 +91,16 @@ export const fastingSessions = {
     return open ? toSession(open) : null;
   },
 
+  /** Finished fasts, newest first, at most `limit` of them. The running fast is not in the list. */
+  list(limit = 30): FastingSession[] {
+    // SQLite reads a negative LIMIT as "no limit", so clamp it.
+    const rows = getDb().all<Row>(
+      `SELECT ${COLUMNS} FROM fasting_sessions WHERE ended_at IS NOT NULL AND deleted = 0 ORDER BY started_at DESC LIMIT ?`,
+      [Math.max(0, Math.floor(limit))],
+    );
+    return rows.map(toSession);
+  },
+
   /** Seven days, oldest first and today last. A fast counts on the day it ended; a running fast counts today. */
   last7(): FastDay[] {
     const now = nowMs();
