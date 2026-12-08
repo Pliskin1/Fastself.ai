@@ -289,6 +289,13 @@ reference; when this file and the prototype differ, this file wins.
 | tajmer.early | Završio si poslije {h} h {m} min. I to se računa. |
 | tajmer.combo | Danas je i {level}. Prozor za jelo prati IF, a tanjir prati post. |
 | tajmer.week | Zadnjih 7 dana |
+| tajmer.history.title | Istorija |
+| tajmer.history.empty | Još nema završenih postova. Kad završiš post, vidjećeš ga ovdje. |
+| tajmer.history.nafila | Nafila |
+| tajmer.history.times | {start} – {end} |
+| tajmer.history.length | {h} h {m} min |
+| tajmer.history.reached / early | Cilj ostvaren / Prekinut ranije |
+| tajmer.history.a11y | {date}. Od {start} do {end}. Plan {plan}. Trajanje {h} h {m} min. {outcome}. |
 | tajmer.safety | Ako osjetiš vrtoglavicu, slabost ili mučninu, prekini post. Tajmer radi i kad je aplikacija zatvorena. |
 
 ## 6. Profil and pushed screens

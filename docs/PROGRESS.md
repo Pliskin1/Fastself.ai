@@ -17,8 +17,9 @@ Log format, newest first, max 3 lines per task: `date time | task | result | nex
 - ZAHTJEV ZA A: keep prod awake and `review@fastself.ai` working during review; keepalive must touch the DB.
 - Waiting for A: OTA check on Android.
 - Log:
+  - 2026-12-08 | T41 history list in Tajmer | "Istorija" under the 7-day chart from `fastingSessions.list(30)`; verify green (1300 app tests) | D looks on the phone
   - 2026-12-07 | T35 share a day or a week | system share sheet, no server; exception days read "Nema posta"; checked on the Simulator; PR #93 | A checks the text and Android
-  - 2026-12-07 | T34 start | D-33 `expo-widgets` (PR #92); placeholder widget shows on the Simulator, kept local on `t/34-widget` (version 1.2.0) | App Group from Pavle; Tue: data from the app
+  - 2026-12-07 | T34 start | D-33 `expo-widgets` (PR #92); placeholder widget shows on the Simulator, kept local on `t/34-widget` (version 1.2.0) | moved after the demo
   - 2026-12-05 | T38 first production update + keepalive | `eas update` on `production` from `3a82679` (same app code as the store builds), `docs/OTA.md` §7; keepalive now fails without `PROD_HEALTH_URL` (A's ZAHTJEV) | check the footer on both phones; iPhone column of QA-LOG; IF end after a restart on the iPhone (QA-001)
   - 2026-12-04 | TestFlight 1.1.0 (2) on prod (A's request) | installed from TestFlight; AI suggestions, Apple sign-in with Hide My Email and account delete pass, fastself.ai gone from the phone's Sign in with Apple list | A: check `delete-account` logs for `bad_key`
   - 2026-12-04 | T32 D part | `e2e/maestro/09-demo.yaml` (six demo steps), 01 no longer uses `clearState`, 02/04/06 updated for 1.1; on the Simulator 09 (twice), 01 and 04 pass; 02 stops at sending the report and 06 was not run (local Supabase off) | D looks at 09; iOS 1.1.0 (2) uploaded to TestFlight
@@ -98,6 +99,7 @@ Log format, newest first, max 3 lines per task: `date time | task | result | nex
 - Waiting for D: whether exact alarms for QA-001 go to the mentors.
 - Log:
   - 2026-12-08 | report sheet `type` param (ZAHTJEV ZA A for T43) | `prijava-greske` preselects `pravilo`, `vrijeme`, `recept` or `drugo` from `type`, an unknown value is ignored; 2 tests, app 1291 and lint green | D passes `type: 'pravilo'` from the T43 sheet
+  - 2026-12-08 | T43 A part, day override | core: `DayOverride`, `Settings.dayOverrides`, `overrideRows`, `withDayOverride`, `islamicFastAllowed`, `DayPlan.overridden`; switched-off Ramadan day counts in kazaCount; kv `day_overrides` local only; core 518, app 1305, lint green | D: T43 sheet; ZAHTJEV ZA D: DATABASE.md §1 kv row
   - 2026-12-07 | T41 A part | `fastingSessions.list(limit = 30)`: finished fasts only, newest first by start, deleted rows left out, a negative limit gives none; 3 repo tests; app 1289, lint, typecheck green (locally the 3 Dec route types lack D's `podijeli`: one `pnpm android` regenerates them) | D: T41 list in Tajmer
   - 2026-12-06 | OTA Android + QA-001 on iPhone | footer on Play 1.1.0 (4) shows `01a24682`, OTA.md §7 Android row filled; D's iPhone run: IF end after a restart arrives without opening the app, so QA-001 is Android only (QA-LOG, SPEC US-FS-05) | T31 step 3 after 1.0.0 approval; exact alarms open
   - 2026-12-05 | Sat checks on Play 1.1.0 (4), prod | Google sign-in, AI suggestions on a fast day (real AI recipes) and account delete back to guest pass; production OTA footer `01a24682`; `delete-account` logs: no `bad_key`, `apple_revoke` 200 at 15:09 | D: QA-001 on the iPhone; decide T31 step 3 and exact alarms

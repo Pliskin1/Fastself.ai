@@ -1,12 +1,13 @@
 import { WEEKDAYS_SHORT, fromDayNum, longDate, type DayPlan, type Settings } from '@fastself/core';
 import { router, type Href } from 'expo-router';
+import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Body, Caption, GlassCard, SecondaryButton, Text, Title } from '@/components';
 import { t } from '@/copy/sr';
-import type { FastDay } from '@/db/repo';
+import { fastingSessions, type FastDay } from '@/db/repo';
 import { levelTitle } from '@/features/danas/model';
 import { color } from '@/theme/tokens';
-import { clockOf, weekBars, type TimerModel } from './model';
+import { clockOf, historyRow, weekBars, type TimerModel } from './model';
 
 export function OffCard() {
   return (
@@ -81,7 +82,7 @@ export function ComboNote({ plan }: { plan: DayPlan }) {
   );
 }
 
-export function WeekChart({ days, goalHours, today }: { days: FastDay[]; goalHours: number; today: number }) {
+function WeekCard({ days, goalHours, today }: { days: FastDay[]; goalHours: number; today: number }) {
   const bars = weekBars(days, goalHours);
   return (
     <GlassCard contentStyle={styles.card} testID="week-chart">
@@ -116,6 +117,51 @@ export function WeekChart({ days, goalHours, today }: { days: FastDay[]; goalHou
   );
 }
 
+/** `days` is read again after every start and stop, so a new array is the signal to read the list again. */
+function History({ days }: { days: FastDay[] }) {
+  const sessions = useMemo(() => (days ? fastingSessions.list(30) : []), [days]);
+  return (
+    <GlassCard contentStyle={styles.card} testID="history">
+      <Caption accessibilityRole="header">{t('tajmer.history.title')}</Caption>
+      {sessions.length === 0 ? (
+        <Body tone="mist" testID="history-empty">
+          {t('tajmer.history.empty')}
+        </Body>
+      ) : (
+        sessions.map(historyRow).map((row) => (
+          <View
+            key={row.id}
+            style={styles.row}
+            testID={`history-row-${row.id}`}
+            accessible
+            accessibilityLabel={row.a11y}
+          >
+            <View style={styles.rowLine}>
+              <Text variant="bodyStrong">{row.date}</Text>
+              <Text variant="bodyStrong">{row.length}</Text>
+            </View>
+            <View style={styles.rowLine}>
+              <Caption>{row.times}</Caption>
+              <Caption>{row.plan}</Caption>
+              <Caption>{row.outcome}</Caption>
+            </View>
+          </View>
+        ))
+      )}
+    </GlassCard>
+  );
+}
+
+/** The 7-day chart with the list of finished fasts under it. */
+export function WeekChart(props: { days: FastDay[]; goalHours: number; today: number }) {
+  return (
+    <>
+      <WeekCard {...props} />
+      <History days={props.days} />
+    </>
+  );
+}
+
 const styles = StyleSheet.create({
   card: { padding: 16, gap: 12 },
   stats: { flexDirection: 'row', gap: 10 },
@@ -126,4 +172,6 @@ const styles = StyleSheet.create({
   track: { flex: 1, width: '100%', justifyContent: 'flex-end', alignItems: 'center' },
   bar: { width: 18, borderRadius: 9 },
   barLabel: { textAlign: 'center' },
+  row: { gap: 4 },
+  rowLine: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: 12, rowGap: 2 },
 });
