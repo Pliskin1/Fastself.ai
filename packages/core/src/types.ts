@@ -83,6 +83,23 @@ export interface Settings {
   dayOverrides: Record<DayNum, DayOverride>;
 }
 
+/**
+ * What another family member sees of a person (US-FS-09, D-36): a name and the practices that decide a day.
+ * `practices.ifOn` is the effective value (off for a minor). Never shared: allergies, diets, custom avoid words,
+ * safety answers (minor), exceptions, day overrides, picked voluntary days (nafilaDays), slava, minute offsets, account.
+ */
+export interface FamilyShare {
+  v: 1;
+  /** One line, trimmed, 1 to 24 characters. */
+  name: string;
+  practices: Practices;
+  ifPlan: IfPlan;
+  strictness: Strictness;
+  city: CityId;
+  prayerMethod: PrayerMethod;
+  ramadanShift: -1 | 0 | 1;
+}
+
 /** A person's correction of one day (D-35). Local only, never synced. */
 export interface DayOverride {
   orthodox?: FoodLevel;

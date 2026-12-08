@@ -41,6 +41,8 @@ describe('public exports (docs/team/ANDREJ.md)', () => {
       'overrideRows',
       'withDayOverride',
       'islamicFastAllowed',
+      'familyShareOf',
+      'familyDayPlan',
     ]) {
       expect(typeof (core as Record<string, unknown>)[name], name).toBe('function');
     }
