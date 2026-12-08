@@ -5,24 +5,12 @@ import DanasScreen from '@/app/(tabs)/danas';
 import KalendarScreen from '@/app/(tabs)/kalendar';
 import { ToastProvider } from '@/components';
 import { IspraviDanForm } from '@/features/kalendar/IspraviDanForm';
-import * as contract from '@/features/kalendar/overrideContract';
-import type { OverrideRow } from '@/features/kalendar/overrideContract';
 import { getSettings } from '@/store/settings';
 import { at, fixtureSettings, withProviders, type FixturePatch } from '@/test/utils';
 
 jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn() } }));
 
 const DAY = toDayNum(2026, 12, 2);
-const row = (practice: OverrideRow['practice'], patch: Partial<OverrideRow> = {}): OverrideRow => ({
-  practice,
-  computedFast: true,
-  fast: true,
-  canFast: true,
-  overridden: false,
-  ...patch,
-});
-const ORTHODOX = row('orthodox', { computedLevel: 'ulje', level: 'ulje' });
-
 const ALL: FixturePatch = { orthodox: true, ramadan: true, ifOn: true, strictness: 'voda' };
 
 const wrap = (el: React.ReactElement, patch: FixturePatch) =>
@@ -34,68 +22,48 @@ const wrap = (el: React.ReactElement, patch: FixturePatch) =>
   );
 const sheet = (patch: FixturePatch = ALL) => wrap(<IspraviDanForm date="2026-12-02" from="kalendar" />, patch);
 
-const stored = () => (getSettings() as unknown as { dayOverrides?: unknown }).dayOverrides;
+const stored = () => getSettings().dayOverrides;
 
 afterEach(() => {
-  jest.restoreAllMocks();
   jest.clearAllMocks();
 });
 
 describe('Ispravi dan', () => {
-  it('shows a row per practice from the contract with what the rules give', async () => {
-    jest
-      .spyOn(contract, 'overrideRows')
-      .mockReturnValue([ORTHODOX, row('islamic', { computedFast: false, fast: false }), row('if')]);
+  it('shows a row per practice with what the rules give', async () => {
     await sheet();
     expect(screen.getByTestId('row-override-orthodox')).toBeTruthy();
     expect(screen.getByTestId('row-override-islamic')).toBeTruthy();
     expect(screen.getByTestId('row-override-if')).toBeTruthy();
-    expect(screen.getByText('Po pravilima: Post na ulju')).toBeTruthy();
+    expect(screen.getByText('Po pravilima: Post na vodi')).toBeTruthy();
     expect(screen.getByText('Po pravilima: nema posta')).toBeTruthy();
     expect(screen.queryByTestId('btn-override-reset')).toBeNull();
   });
 
-  it('sends an Orthodox level change and an Islamic "ne postim" through withDayOverride', async () => {
-    jest.spyOn(contract, 'overrideRows').mockReturnValue([ORTHODOX, row('islamic')]);
-    const result = { [DAY]: { orthodox: 'riba' as const, islamic: false, reason: 'put' } };
-    const patch = jest.spyOn(contract, 'withDayOverride').mockReturnValue(result);
+  it('saves an Orthodox level change and IF "ne postim" with the reason', async () => {
     await sheet();
     await fireEvent.press(screen.getByTestId('opt-override-level-riba'));
-    await fireEvent.press(screen.getByTestId('opt-override-islamic-free'));
+    await fireEvent.press(screen.getByTestId('opt-override-if-free'));
     await fireEvent.changeText(screen.getByTestId('input-override-reason'), 'put');
     await fireEvent.press(screen.getByTestId('btn-override-save'));
-    expect(patch).toHaveBeenCalledWith(expect.anything(), DAY, { orthodox: 'riba', islamic: false, reason: 'put' });
-    expect(stored()).toEqual(result);
+    expect(stored()[DAY]).toEqual({ orthodox: 'riba', ifOn: false, reason: 'put' });
     expect(router.back).toHaveBeenCalled();
   });
 
-  it('"ne postim" is mrsno, and "postim" on a free day starts from the strictness', async () => {
-    jest
-      .spyOn(contract, 'overrideRows')
-      .mockReturnValue([row('orthodox', { computedFast: false, fast: false, computedLevel: 'mrsno', level: 'mrsno' })]);
-    const patch = jest.spyOn(contract, 'withDayOverride').mockReturnValue({});
-    await sheet();
-    expect(screen.queryByTestId('opt-override-level-voda')).toBeNull();
+  it('saves a Ramadan day switched to "ne postim"', async () => {
+    await wrap(<IspraviDanForm date="2027-02-10" from="kalendar" />, { ramadan: true });
+    await fireEvent.press(screen.getByTestId('opt-override-islamic-free'));
     await fireEvent.press(screen.getByTestId('btn-override-save'));
-    expect(patch).toHaveBeenLastCalledWith(expect.anything(), DAY, { orthodox: 'mrsno', reason: '' });
-    await fireEvent.press(screen.getByTestId('opt-override-orthodox-fast'));
-    await fireEvent.press(screen.getByTestId('btn-override-save'));
-    expect(patch).toHaveBeenLastCalledWith(expect.anything(), DAY, { orthodox: 'voda', reason: '' });
+    expect(stored()[toDayNum(2027, 2, 10)]).toEqual({ islamic: false, reason: '' });
   });
 
-  it('reset passes null', async () => {
-    jest.spyOn(contract, 'overrideRows').mockReturnValue([row('islamic', { overridden: true, fast: false })]);
-    const patch = jest.spyOn(contract, 'withDayOverride');
-    await sheet();
+  it('reset removes the day', async () => {
+    await sheet({ orthodox: true, dayOverrides: { [DAY]: { orthodox: 'riba', reason: '' } } });
     await fireEvent.press(screen.getByTestId('btn-override-reset'));
-    expect(patch).toHaveBeenCalledWith(expect.anything(), DAY, null);
+    expect(stored()[DAY]).toBeUndefined();
   });
 
-  it('locks "postim" when the row cannot fast and says why', async () => {
-    jest
-      .spyOn(contract, 'overrideRows')
-      .mockReturnValue([row('islamic', { computedFast: false, fast: false, canFast: false })]);
-    await sheet();
+  it('locks "postim" on bajram and says why', async () => {
+    await wrap(<IspraviDanForm date="2027-03-09" from="kalendar" />, { ramadan: true });
     expect(screen.getByTestId('opt-override-islamic-fast').props.accessibilityState.disabled).toBe(true);
     expect(screen.getByText('Na bajram se ne posti, pa post ne može da se uključi.')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('opt-override-islamic-fast'));
@@ -142,7 +110,7 @@ describe('Ispravi dan on the cards', () => {
   it('marks a corrected day on the card and in the grid', async () => {
     await wrap(<KalendarScreen />, {
       orthodox: true,
-      ...contract.overridePatch({ [DAY]: { orthodox: 'riba', reason: '' } }),
+      dayOverrides: { [DAY]: { orthodox: 'riba', reason: '' } },
     });
     expect(screen.getByText('Ručno ispravljeno')).toBeTruthy();
     expect(screen.getByTestId('cal-override-2026-12-02')).toBeTruthy();

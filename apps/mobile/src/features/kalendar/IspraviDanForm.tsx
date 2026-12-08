@@ -1,4 +1,14 @@
-import { isoDate, longDate, parseIsoDate, type DayNum, type FoodLevel } from '@fastself/core';
+import {
+  isoDate,
+  longDate,
+  overrideRows,
+  parseIsoDate,
+  withDayOverride,
+  type DayNum,
+  type DayOverrideChange,
+  type FoodLevel,
+  type OverrideRow,
+} from '@fastself/core';
 import { router, type Href } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -21,15 +31,6 @@ import { t } from '@/copy/sr';
 import { levelTitle } from '@/features/danas/model';
 import { useDayPlan, useSettings, useToday, useUpdateSettings } from '@/hooks';
 import { color, layout, radius } from '@/theme/tokens';
-import {
-  overridePatch,
-  overrideRows,
-  planOverridden,
-  storedReason,
-  withDayOverride,
-  type OverrideChange,
-  type OverrideRow,
-} from './overrideContract';
 
 const LEVELS: FoodLevel[] = ['voda', 'ulje', 'riba', 'bezmesa'];
 const MAX_REASON = 80;
@@ -60,8 +61,8 @@ function Option({ label, selected, disabled, testID, onPress }: OptionProps) {
 /** What the person keeps that day, per practice. The level exists on the Orthodox row only. */
 type Choice = { fast: boolean; level?: FoodLevel };
 
-function toChange(rows: OverrideRow[], choices: Record<string, Choice>, reason: string): OverrideChange {
-  const change: OverrideChange = { reason };
+function toChange(rows: OverrideRow[], choices: Record<string, Choice>, reason: string): DayOverrideChange {
+  const change: DayOverrideChange = { reason };
   for (const { practice } of rows) {
     const choice = choices[practice];
     if (!choice) continue;
@@ -81,12 +82,12 @@ export function IspraviDanForm({ date, from }: { date?: string; from?: string })
   const toast = useToast();
   const rows = overrideRows(n, settings);
   const locked = plan.exception !== null;
-  const corrected = planOverridden(plan, settings) || rows.some((r) => r.overridden);
+  const corrected = plan.overridden || rows.some((r) => r.overridden);
 
   const [choices, setChoices] = useState<Record<string, Choice>>(() =>
     Object.fromEntries(rows.map((r) => [r.practice, { fast: r.fast, level: r.level }])),
   );
-  const [reason, setReason] = useState(() => storedReason(settings, n));
+  const [reason, setReason] = useState(() => settings.dayOverrides[n]?.reason ?? '');
 
   const set = (practice: string, choice: Choice) => setChoices((c) => ({ ...c, [practice]: choice }));
 
@@ -108,8 +109,8 @@ export function IspraviDanForm({ date, from }: { date?: string; from?: string })
     return t('kal.override.computed', { value });
   };
 
-  const save = (change: OverrideChange | null) => {
-    update(overridePatch(withDayOverride(settings, n, change)));
+  const save = (change: DayOverrideChange | null) => {
+    update({ dayOverrides: withDayOverride(settings, n, change) });
     haptics.success();
     toast.show(t(change ? 'kal.override.saved' : 'kal.override.restored'));
     router.back();
@@ -129,7 +130,7 @@ export function IspraviDanForm({ date, from }: { date?: string; from?: string })
         return (
           <GlassCard key={row.practice} contentStyle={styles.card} testID={`row-override-${row.practice}`}>
             <Title>{name(row.practice)}</Title>
-            <Caption>{computed(row)}</Caption>
+            {locked ? null : <Caption>{computed(row)}</Caption>}
             <View style={styles.options} accessibilityRole="radiogroup">
               <Option
                 testID={`${id}-fast`}

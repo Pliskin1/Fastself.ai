@@ -43,7 +43,7 @@ export const weekdayHeader = (): string[] => t('kal.weekdays').split(', ');
 /** Grid slots (Monday first) with a null for the blanks around the month. */
 export const gridSlots = (ref: MonthRef): (DayNum | null)[] => monthGrid(ref.y, ref.m);
 
-export function cellModel(plan: DayPlan, slavaName: string | null, overridden = false): CellModel {
+export function cellModel(plan: DayPlan, slavaName: string | null): CellModel {
   return {
     n: plan.n,
     day: plan.date.d,
@@ -52,7 +52,7 @@ export function cellModel(plan: DayPlan, slavaName: string | null, overridden = 
     level: plan.level,
     nafila: plan.nafila !== null,
     slava: slavaName,
-    overridden,
+    overridden: plan.overridden,
   };
 }
 

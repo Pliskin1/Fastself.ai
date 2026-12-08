@@ -1,10 +1,9 @@
-import { isoDate, type DayPlan, type Settings } from '@fastself/core';
+import { isoDate, overrideRows, type DayPlan, type Settings } from '@fastself/core';
 import { router, type Href } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { SecondaryButton, Text } from '@/components';
 import { t } from '@/copy/sr';
 import { color } from '@/theme/tokens';
-import { overrideRows, planOverridden } from './overrideContract';
 
 type Props = { plan: DayPlan; settings: Settings; from: 'danas' | 'kalendar'; testID: string };
 
@@ -13,7 +12,7 @@ export function OverrideEntry({ plan, settings, from, testID }: Props) {
   if (overrideRows(plan.n, settings).length === 0) return null;
   return (
     <View style={styles.wrap}>
-      {planOverridden(plan, settings) ? (
+      {plan.overridden ? (
         <Text variant="bodyStrong" style={styles.mark} testID={`${testID}-mark`}>
           {t('kal.override.mark')}
         </Text>
