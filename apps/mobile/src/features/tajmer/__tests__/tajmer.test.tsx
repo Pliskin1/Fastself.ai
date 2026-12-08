@@ -2,6 +2,7 @@ import { toDayNum } from '@fastself/core';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import TajmerScreen from '@/app/(tabs)/tajmer';
+import { getDb } from '@/db';
 import { fastingSessions } from '@/db/repo';
 import { freezeClock } from '@/lib/clock';
 import { cancelIfEnd, scheduleIfEnd } from '@/notifications';
@@ -105,5 +106,51 @@ describe('Tajmer', () => {
     await render(ui({ orthodox: true, strictness: 'ulje' }));
     expect(screen.getByTestId('timer-combo')).toBeTruthy();
     expect(screen.getByText(/Danas je i post na ulju/)).toBeTruthy();
+  });
+
+  it('history is empty before the first finished fast, also while one is running', async () => {
+    await render(ui());
+    expect(screen.getByText('Istorija')).toBeTruthy();
+    expect(screen.getByTestId('history-empty')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('timer-toggle'));
+    expect(screen.getByTestId('history-empty')).toBeTruthy();
+    expect(screen.queryByTestId(/^history-row-/)).toBeNull();
+  });
+
+  it('history lists finished fasts newest first with plan, times, length and outcome', async () => {
+    const element = ui();
+    const fast = async (from: string, to: string, plan: 12 | 14 | 16) => {
+      await act(async () => freezeClock(at(from)));
+      const { id } = fastingSessions.start(plan);
+      await act(async () => freezeClock(at(to)));
+      fastingSessions.stop();
+      return id;
+    };
+    const first = await fast('2026-11-28T20:00', '2026-11-29T08:00', 12);
+    const second = await fast('2026-11-30T19:00', '2026-12-01T05:30', 14);
+    const third = await fast('2026-12-01T18:00', '2026-12-02T10:15', 16);
+    getDb().run("UPDATE fasting_sessions SET kind = 'nafila' WHERE id = ?", [first]);
+    await act(async () => freezeClock(NOW));
+    await render(element);
+
+    expect(screen.getAllByTestId(/^history-row-/).map((row) => row.props.accessibilityLabel)).toEqual([
+      'Srijeda, 2. decembar. Od 18:00 do 10:15. Plan 16:8. Trajanje 16 h 15 min. Cilj ostvaren.',
+      'Utorak, 1. decembar. Od 19:00 do 05:30. Plan 14:10. Trajanje 10 h 30 min. Prekinut ranije.',
+      'Nedjelja, 29. novembar. Od 20:00 do 08:00. Plan Nafila. Trajanje 12 h 0 min. Cilj ostvaren.',
+    ]);
+    expect(screen.getByTestId(`history-row-${third}`)).toBeTruthy();
+    expect(screen.getByTestId(`history-row-${second}`)).toBeTruthy();
+    expect(screen.getByText('18:00 – 10:15')).toBeTruthy();
+    expect(screen.queryByTestId('history-empty')).toBeNull();
+  });
+
+  it('stopping a fast adds it to the history', async () => {
+    await render(ui());
+    await fireEvent.press(screen.getByTestId('timer-toggle'));
+    await act(async () => freezeClock(NOW + 3 * HOUR));
+    await fireEvent.press(screen.getByTestId('timer-toggle'));
+    expect(screen.getAllByTestId(/^history-row-/)).toHaveLength(1);
+    expect(screen.getByText('Prekinut ranije')).toBeTruthy();
+    expect(screen.queryByTestId('history-empty')).toBeNull();
   });
 });
