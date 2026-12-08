@@ -63,7 +63,7 @@ describe('Orthodox override', () => {
     const p = dayPlan(WED, s);
     expect(p.orthFast).toBe(false);
     expect(p.headline).toBe('none');
-    expect(p.title).toBe('Danas ne postiš');
+    expect(p.title).toBe('Ne postiš');
     expect(p.sub).toBe('Božićni post, 5. dan od 40');
     expect(p.overridden).toBe(true);
     expect(rangeStats(WED, 1, s).free).toBe(1);
@@ -94,7 +94,7 @@ describe('Ramadan override', () => {
     expect(p.kaza).toBe(true);
     expect(p.overridden).toBe(true);
     expect(p.headline).toBe('none');
-    expect(p.title).toBe('Danas ne postiš');
+    expect(p.title).toBe('Ne postiš');
     expect(p.sub).toBe('3. ramazan, dan za naknadu');
     expect(p.ramadan!.kazaCount).toBe(ramadanMonth(RAM, base)!.kazaCount + 1);
     expect(p.ramadan!.exceptionDays).toEqual([]);
@@ -176,7 +176,7 @@ describe('Voluntary fast override', () => {
     const p = dayPlan(MON, s);
     expect(p.nafilaFast).toBe(false);
     expect(p.nafila).toBeNull();
-    expect(p.title).toBe('Danas ne postiš');
+    expect(p.title).toBe('Ne postiš');
     expect(p.sub).toBe('Ponedjeljak, sunnet post');
     expect(p.overridden).toBe(true);
   });

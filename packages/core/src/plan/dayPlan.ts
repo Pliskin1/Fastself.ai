@@ -106,13 +106,13 @@ export function dayPlan(n: DayNum, s: Settings): DayPlan {
     headline = 'none';
     title = 'Danas nema posta';
     if (offRam) {
-      title = 'Danas ne postiš';
+      title = 'Ne postiš';
       sub = `${cRam}. ramazan, dan za naknadu`;
     } else if (offOrth) {
-      title = 'Danas ne postiš';
+      title = 'Ne postiš';
       sub = orthSub;
     } else if (offNaf) {
-      title = 'Danas ne postiš';
+      title = 'Ne postiš';
       sub = naf!;
     } else {
       sub = naf

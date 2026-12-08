@@ -165,7 +165,7 @@ describe('plan model with a day override', () => {
     const rows = rowModels(plans, settings);
     expect(plans[0]!.overridden).toBe(true);
     expect(rows[0]!.level).toBeNull();
-    expect(rows[0]!.title).toBe('Danas ne postiš');
+    expect(rows[0]!.title).toBe('Ne postiš');
     expect(rows[0]!.label).not.toContain('tajna');
     expect(rows[1]).toEqual(rowModels(nextDays(DEC_2, 3, base), base)[1]);
     expect(mealsFor(plans[0]!)).toEqual(mealsFor(nextDays(DEC_2, 1, base)[0]!));
