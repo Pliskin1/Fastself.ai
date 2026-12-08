@@ -24,6 +24,7 @@ import R19 from '@/app/(sheets)/brisanje';
 import R20 from '@/app/(sheets)/izuzetak';
 import R21 from '@/app/(sheets)/kupovina';
 import R22 from '@/app/uslovi';
+import R23 from '@/app/(sheets)/ispravi-dan';
 
 const routes: [string, ComponentType, string][] = [
   ['welcome', R0, 'screen-welcome'],
@@ -47,6 +48,7 @@ const routes: [string, ComponentType, string][] = [
   ['izuzetak', R20, 'screen-izuzetak'],
   ['kupovina', R21, 'screen-kupovina'],
   ['uslovi', R22, 'screen-uslovi'],
+  ['ispravi-dan', R23, 'screen-ispravi-dan'],
 ];
 
 describe('route stubs', () => {

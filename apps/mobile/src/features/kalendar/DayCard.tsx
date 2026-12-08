@@ -7,6 +7,7 @@ import type { LevelKey } from '@/theme/tokens';
 import { levelTitle } from '@/features/danas/model';
 import { ShareButton } from '@/features/dijeljenje/ShareButton';
 import type { CellModel } from './model';
+import { OverrideEntry } from './OverrideEntry';
 
 type Props = { cell: CellModel; settings: Settings };
 
@@ -50,6 +51,7 @@ export function DayCard({ cell, settings }: Props) {
       <View style={styles.plate} testID="selected-day-plate">
         <PlateLists plan={plan} settings={settings} freeText={t('kal.plate.free')} />
       </View>
+      <OverrideEntry plan={plan} settings={settings} from="kalendar" testID="btn-override-selected" />
       <LinkButton
         testID="btn-report-selected"
         label={t('kal.report')}

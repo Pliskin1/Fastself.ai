@@ -16,6 +16,7 @@ export interface CellModel {
   level: FoodLevel;
   nafila: boolean;
   slava: string | null;
+  overridden: boolean;
 }
 
 export const monthOf = (n: DayNum): MonthRef => {
@@ -42,7 +43,7 @@ export const weekdayHeader = (): string[] => t('kal.weekdays').split(', ');
 /** Grid slots (Monday first) with a null for the blanks around the month. */
 export const gridSlots = (ref: MonthRef): (DayNum | null)[] => monthGrid(ref.y, ref.m);
 
-export function cellModel(plan: DayPlan, slavaName: string | null): CellModel {
+export function cellModel(plan: DayPlan, slavaName: string | null, overridden = false): CellModel {
   return {
     n: plan.n,
     day: plan.date.d,
@@ -51,6 +52,7 @@ export function cellModel(plan: DayPlan, slavaName: string | null): CellModel {
     level: plan.level,
     nafila: plan.nafila !== null,
     slava: slavaName,
+    overridden,
   };
 }
 
@@ -66,5 +68,6 @@ export function cellA11y(cell: CellModel, isToday: boolean): string {
     title: cell.plan.title,
     today: isToday ? t('kal.cell.todaySuffix') : '',
   });
-  return cell.slava ? base + t('kal.cell.slavaSuffix', { name: cell.slava }) : base;
+  const slava = cell.slava ? t('kal.cell.slavaSuffix', { name: cell.slava }) : '';
+  return base + slava + (cell.overridden ? t('kal.cell.overriddenSuffix') : '');
 }

@@ -27,6 +27,7 @@ import {
 } from '@/components';
 import { t } from '@/copy/sr';
 import { ShareButton } from '@/features/dijeljenje/ShareButton';
+import { OverrideEntry } from '@/features/kalendar/OverrideEntry';
 import { useUpdateSettings } from '@/hooks';
 import { font } from '@/theme/fonts';
 import { color } from '@/theme/tokens';
@@ -128,6 +129,7 @@ export function PlateCard({ plan, settings }: { plan: DayPlan; settings: Setting
         <ShareButton n={plan.n} testID="btn-share-today" />
       </View>
       <PlateLists plan={plan} settings={settings} freeText={t('danas.plate.free')} />
+      <OverrideEntry plan={plan} settings={settings} from="danas" testID="btn-override-day" />
     </GlassCard>
   );
 }
