@@ -51,6 +51,7 @@ Na Vaskrs aplikacija piše „Vaskrs, praznik, nema posta”.
 | Gospojinski post | voda | voda | voda | voda | voda | ulje | ulje |
 
 Izuzeci od ove tabele:
+
 - **Božićni post:** od 31. decembra do 6. januara subota i nedjelja su na ulju, ne na ribi. Badnji dan (6. januar) je
   na vodi i aplikacija ga piše kao „posljednji dan Božićnog posta”.
 - **Veliki post:** Veliki petak (10. april 2026, 30. april 2027) je na vodi, a Velika subota (11. april 2026,
@@ -77,6 +78,7 @@ Dan poslije Krstovdana, 19. januara, aplikacija piše „Bogojavljenje, praznik,
 ## 5. Srijeda i petak
 
 Van četiri posta srijeda i petak su **post na vodi** cijele godine, osim:
+
 - **Od Tomine nedjelje do Duhova** srijeda i petak su na ulju („srijeda i petak na ulju”): od 22. aprila do 29. maja
   2026, od 12. maja do 18. juna 2027.
 - **Praznici kad je dozvoljena riba:** Prepolovljenje (srijeda 6. maj 2026, srijeda 26. maj 2027), Odanije Vaskrsa

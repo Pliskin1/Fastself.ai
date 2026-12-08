@@ -66,6 +66,7 @@ traje od zore do akšama, kao u Ramazanu.
 | Ašura | 9. i 10. muharem | 14. i 15. jun |
 
 Aplikacija nikad ne predlaže post:
+
 - u Ramazanu;
 - na 1. ševval (Ramazanski bajram: 9. mart 2027);
 - od 10. do 13. zul-hidždže (Kurban-bajram i tri dana poslije: 16. – 19. maj 2027).
