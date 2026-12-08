@@ -281,4 +281,11 @@ describe('exportData', () => {
     share.mockRejectedValueOnce(new Error('sheet failed'));
     await expect(exportData()).resolves.toEqual({ ok: false, error: 'failed' });
   });
+
+  it('includes the day overrides in settings', () => {
+    const db = installTestDb();
+    const dayOverrides = { [toDayNum(2026, 12, 2)]: { orthodox: 'ulje' as const, reason: 'gost' } };
+    updateSettings({ dayOverrides });
+    expect(buildExport(db, at('2026-12-02T10:00')).settings.dayOverrides).toEqual(dayOverrides);
+  });
 });

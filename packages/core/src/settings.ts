@@ -43,6 +43,13 @@ const SlavaSchema = z.enum([
   'stefan',
 ]);
 const dayKey = z.string().regex(/^-?\d+$/);
+const FoodLevelSchema = z.enum(['voda', 'ulje', 'riba', 'bezmesa', 'mrsno']);
+export const DayOverrideSchema = z.object({
+  orthodox: FoodLevelSchema.optional(),
+  islamic: z.boolean().optional(),
+  ifOn: z.literal(false).optional(),
+  reason: z.string().max(80),
+});
 
 export const SettingsSchema = z.object({
   practices: z.object({ orthodox: z.boolean(), ramadan: z.boolean(), nafila: z.boolean(), ifOn: z.boolean() }),
@@ -59,6 +66,7 @@ export const SettingsSchema = z.object({
   ramadanShift: z.union([z.literal(-1), z.literal(0), z.literal(1)]),
   exceptions: z.record(dayKey, z.enum(['zdravlje', 'putovanje', 'drugo'])),
   nafilaDays: z.record(dayKey, z.literal(true)),
+  dayOverrides: z.record(dayKey, DayOverrideSchema),
 });
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -76,6 +84,7 @@ export const DEFAULT_SETTINGS: Settings = {
   ramadanShift: 0,
   exceptions: {},
   nafilaDays: {},
+  dayOverrides: {},
 };
 
 /** Validates stored settings JSON. Missing top-level keys fall back to DEFAULT_SETTINGS; invalid values throw. */

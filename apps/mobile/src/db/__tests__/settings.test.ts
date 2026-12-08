@@ -26,6 +26,7 @@ const FULL: AppSettings = {
   ramadanShift: 1,
   exceptions: { [DEC_2]: 'zdravlje', [FEB_8]: 'putovanje' },
   nafilaDays: { [NOV_30]: true },
+  dayOverrides: { [DEC_2]: { orthodox: 'ulje', ifOn: false, reason: 'gost' }, [FEB_8]: { islamic: false, reason: '' } },
   onboarded: true,
   reminders: { evening: false, ramadan: true, window: false, ifEnd: true },
   safetyAcceptedAt: at('2026-11-30T21:15'),
@@ -373,5 +374,48 @@ describe('safety acceptance (kv safety_accepted_at)', () => {
     // Sync sends the profile when this row's updated_at moves (src/sync/state.ts), so it must stay as it was.
     expect(db.first("SELECT value, updated_at FROM kv WHERE key = 'settings'")).toEqual(profile);
     expect(JSON.stringify(profile)).not.toContain('safety');
+  });
+
+  it('day overrides are stored in kv on the phone, survive a restart and are never queued', () => {
+    const db = installTestDb();
+    kvSet(db, 'auth_user_id', 'user-1');
+    kvSet(db, 'consent_sync_practices', '1');
+    kvSet(db, 'consent_sync_allergies', '1');
+    kvSet(db, 'consent_sync_history', '1');
+    const dayOverrides = { [DEC_2]: { orthodox: 'ulje' as const, reason: 'putovanje' } };
+    updateSettings({ dayOverrides });
+    expect(getSettings().dayOverrides).toEqual(dayOverrides);
+    expect(JSON.parse(kvGet(db, 'day_overrides') ?? '')).toEqual(dayOverrides);
+    expect(restart(db).dayOverrides).toEqual(dayOverrides);
+    expect(rows(db, 'SELECT tbl, row_id FROM outbox')).toEqual([]);
+    expect(rows(db, 'SELECT day FROM day_marks')).toEqual([]);
+    updateSettings({ dayOverrides: {} });
+    expect(kvGet(db, 'day_overrides')).toBeNull();
+    expect(restart(db).dayOverrides).toEqual({});
+  });
+
+  it('a broken stored day is dropped alone', () => {
+    const db = installTestDb();
+    kvSet(
+      db,
+      'day_overrides',
+      JSON.stringify({
+        [DEC_2]: { orthodox: 'ulje', reason: '' },
+        [FEB_8]: { orthodox: 'nesto', reason: '' },
+        [NOV_30]: { ifOn: true, reason: '' },
+        abc: { islamic: true, reason: '' },
+      }),
+    );
+    expect(restart(db).dayOverrides).toEqual({ [DEC_2]: { orthodox: 'ulje', reason: '' } });
+    kvSet(db, 'day_overrides', '{oops');
+    expect(restart(db).dayOverrides).toEqual({});
+  });
+
+  it('wiping the phone clears the day overrides', () => {
+    const db = installTestDb();
+    updateSettings({ dayOverrides: { [DEC_2]: { islamic: true, reason: '' } } });
+    resetLocalData();
+    expect(getSettings().dayOverrides).toEqual({});
+    expect(kvGet(db, 'day_overrides')).toBeNull();
   });
 });

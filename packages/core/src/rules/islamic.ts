@@ -18,8 +18,22 @@ export function nafilaSuggestion(n: DayNum, h: HijriDate): string | null {
   return null;
 }
 
-/** The Ramadan that day n belongs to (calendar only: practice flags are the caller's concern), or null. */
-export function ramadanMonth(n: DayNum, s: Pick<Settings, 'ramadanShift' | 'exceptions'>): RamadanMonth | null {
+/** False on 1 Shawwal and 10-13 Dhu al-Hijja: fasting is not allowed, so a person cannot switch those days on. */
+export function islamicFastAllowed(h: HijriDate): boolean {
+  if (h.m === 10 && h.d === 1) return false;
+  if (h.m === 12 && h.d >= 10 && h.d <= 13) return false;
+  return true;
+}
+
+/**
+ * The Ramadan that day n belongs to (calendar only: practice flags are the caller's concern), or null.
+ * kazaCount counts exception days and days the person switched off (dayOverrides islamic false), each day once;
+ * overrides are ignored when `practices` says Ramadan is off. exceptionDays lists exceptions only.
+ */
+export function ramadanMonth(
+  n: DayNum,
+  s: Pick<Settings, 'ramadanShift' | 'exceptions'> & Partial<Pick<Settings, 'dayOverrides' | 'practices'>>,
+): RamadanMonth | null {
   const h = hijriDate(n, s.ramadanShift);
   if (h.m !== 9) return null;
   const start = n - (h.d - 1);
@@ -28,6 +42,13 @@ export function ramadanMonth(n: DayNum, s: Pick<Settings, 'ramadanShift' | 'exce
     .map(Number)
     .filter((e) => e >= start && e < start + length)
     .sort((a, b) => a - b);
+  const kaza = new Set(exceptionDays);
+  if (s.practices?.ramadan !== false) {
+    for (const [k, o] of Object.entries(s.dayOverrides ?? {})) {
+      const d = Number(k);
+      if (o.islamic === false && d >= start && d < start + length) kaza.add(d);
+    }
+  }
   return {
     year: h.y,
     day: h.d,
@@ -35,7 +56,7 @@ export function ramadanMonth(n: DayNum, s: Pick<Settings, 'ramadanShift' | 'exce
     start,
     qadr: start + 25,
     bajram: start + length,
-    kazaCount: exceptionDays.length,
+    kazaCount: kaza.size,
     exceptionDays,
   };
 }
