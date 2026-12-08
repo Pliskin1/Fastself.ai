@@ -77,8 +77,8 @@ dana, ali ne na ove bajramske dane.
 **Pitanje 2.** Šest dana ševvala aplikacija predlaže od 2. ševvala (10. mart). Po kalendaru Diyaneta 10. i 11. mart su
 drugi i treći dan Ramazanskog bajrama. Da li je to u redu ili prijedlog treba da počne poslije bajrama?
 
-**Pitanje 3.** Da li je u redu da korisnik sam uključi dobrovoljni post bilo kojeg dana osim 1. ševvala i od 10. do
-13. zul-hidždže?
+**Pitanje 3.** Da li je u redu da korisnik sam uključi dobrovoljni post bilo kojeg dana osim 1. ševvala i od 10.
+do 13. zul-hidždže?
 
 ## 4. Zora i akšam u Podgorici, prva sedmica Ramazana
 

@@ -54,8 +54,8 @@ Izuzeci od ove tabele:
 
 - **Božićni post:** od 31. decembra do 6. januara subota i nedjelja su na ulju, ne na ribi. Badnji dan (6. januar) je
   na vodi i aplikacija ga piše kao „posljednji dan Božićnog posta”.
-- **Veliki post:** Veliki petak (10. april 2026, 30. april 2027) je na vodi, a Velika subota (11. april 2026,
-  1. maj 2027) na ulju, kao i ostale subote.
+- **Veliki post:** Veliki petak (10. april 2026, 30. april 2027) je na vodi, a Velika subota (11. april 2026, 1. maj
+  2027) na ulju, kao i ostale subote.
 - **Praznici u toku posta kad je dozvoljena riba:**
 
 | Praznik | 2026. | 2027. |
