@@ -1,4 +1,4 @@
-import { formatHm, localFromEpoch, type IfPlan } from '@fastself/core';
+import { formatHm, localFromEpoch, longDate, type IfPlan } from '@fastself/core';
 import { t } from '@/copy/sr';
 import type { FastDay, FastingSession } from '@/db/repo';
 
@@ -46,12 +46,45 @@ export function hm(ms: number): { h: number; m: number } {
 /** "HH:MM" on the Podgorica wall clock. */
 export const clockOf = (epochMs: number): string => formatHm(localFromEpoch(epochMs).minutes);
 
+const goalReached = (session: FastingSession, spentMs: number): boolean => spentMs >= session.targetHours * HOUR_MS;
+
 /** The kind message after stopping: done at or past the goal, a gentle "that counts too" before it. Never guilt. */
 export function resultMessage(session: FastingSession): string {
   const ended = session.endedAt ?? session.startedAt;
   const spent = ended - session.startedAt;
   const { h, m } = hm(spent);
-  return t(spent >= session.targetHours * HOUR_MS ? 'tajmer.done' : 'tajmer.early', { h, m });
+  return t(goalReached(session, spent) ? 'tajmer.done' : 'tajmer.early', { h, m });
+}
+
+export interface HistoryRow {
+  id: string;
+  /** The day the fast ended, the same day the week chart counts it on. */
+  date: string;
+  times: string;
+  plan: string;
+  length: string;
+  outcome: string;
+  a11y: string;
+}
+
+export function historyRow(session: FastingSession): HistoryRow {
+  const ended = session.endedAt ?? session.startedAt;
+  const spent = ended - session.startedAt;
+  const { h, m } = hm(spent);
+  const date = longDate(localFromEpoch(ended).n);
+  const start = clockOf(session.startedAt);
+  const end = clockOf(ended);
+  const plan = session.kind === 'nafila' ? t('tajmer.history.nafila') : t(`prakse.if.${session.targetHours}`);
+  const outcome = t(goalReached(session, spent) ? 'tajmer.history.reached' : 'tajmer.history.early');
+  return {
+    id: session.id,
+    date,
+    times: t('tajmer.history.times', { start, end }),
+    plan,
+    length: t('tajmer.history.length', { h, m }),
+    outcome,
+    a11y: t('tajmer.history.a11y', { date, start, end, plan, h, m, outcome }),
+  };
 }
 
 export function stateLabel(state: TimerState): string {
