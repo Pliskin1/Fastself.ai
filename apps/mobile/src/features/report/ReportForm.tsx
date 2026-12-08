@@ -19,10 +19,11 @@ import { t } from '@/copy/sr';
 import { sendReport, type ReportType } from '@/lib/api';
 import { color, layout, radius } from '@/theme/tokens';
 import { RatingForm } from './RatingForm';
-import { buildReport, canSend, MAX_LENGTH, REPORT_TYPES, validDay } from './model';
+import { buildReport, canSend, MAX_LENGTH, REPORT_TYPES, validDay, validType } from './model';
 
 // The entry point contract (docs/team/ANDREJ.md): context is one of these, and 'recipe' may come with a recipeId.
-type Props = { date?: string; context?: string; recipeId?: string; mode?: string };
+// `type` chooses a report type ahead (one of REPORT_TYPES, e.g. 'pravilo'); an unknown value is ignored.
+type Props = { date?: string; context?: string; recipeId?: string; mode?: string; type?: string };
 
 type Mode = 'report' | 'rate';
 
@@ -39,11 +40,13 @@ function contextLine(date?: string, context?: string): string {
   return t('report.context', { value: parts.length > 0 ? parts.join(', ') : t('report.context.general') });
 }
 
-export function ReportForm({ date, context, recipeId, mode: initialMode }: Props) {
+export function ReportForm({ date, context, recipeId, mode: initialMode, type: initialType }: Props) {
   const toast = useToast();
   const [mode, setMode] = useState<Mode>(initialMode === 'ocjena' ? 'rate' : 'report');
-  // Coming from a recipe, the recipe type is already chosen; the user can still change it.
-  const [type, setType] = useState<ReportType | null>(context === 'recipe' ? 'recept' : null);
+  // A type the caller chose ahead wins; coming from a recipe, the recipe type is chosen. The user can still change it.
+  const [type, setType] = useState<ReportType | null>(
+    () => validType(initialType) ?? (context === 'recipe' ? 'recept' : null),
+  );
   const [text, setText] = useState('');
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);

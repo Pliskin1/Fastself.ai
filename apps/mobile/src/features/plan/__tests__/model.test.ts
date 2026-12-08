@@ -1,6 +1,14 @@
 import { isoDate, nextDays, rangeStats, toDayNum, validateRecipe, type Recipe } from '@fastself/core';
 import { fixtureSettings } from '@/test/utils';
-import { buildMealPlanInput, keepValidRecipes, planIsCurrent, rowModels, shoppingCount, summaryItems } from '../model';
+import {
+  buildMealPlanInput,
+  keepValidRecipes,
+  mealsFor,
+  planIsCurrent,
+  rowModels,
+  shoppingCount,
+  summaryItems,
+} from '../model';
 
 const DEC_2 = toDayNum(2026, 12, 2);
 
@@ -144,5 +152,22 @@ describe('meal plan input and validation', () => {
     expect(shoppingCount(3)).toBe('za 3 obroka');
     expect(shoppingCount(2)).toBe('za 2 obroka');
     expect(shoppingCount(5)).toBe('za 5 obroka');
+  });
+});
+
+describe('plan model with a day override', () => {
+  it('a corrected day changes through the plan fields only', () => {
+    const base = fixtureSettings({ orthodox: true });
+    const plain = rowModels(nextDays(DEC_2, 3, base), base)[0]!;
+    expect(plain.level).toBe('voda');
+    const settings = { ...base, dayOverrides: { [DEC_2]: { orthodox: 'mrsno' as const, reason: 'tajna' } } };
+    const plans = nextDays(DEC_2, 3, settings);
+    const rows = rowModels(plans, settings);
+    expect(plans[0]!.overridden).toBe(true);
+    expect(rows[0]!.level).toBeNull();
+    expect(rows[0]!.title).toBe('Danas ne postiš');
+    expect(rows[0]!.label).not.toContain('tajna');
+    expect(rows[1]).toEqual(rowModels(nextDays(DEC_2, 3, base), base)[1]);
+    expect(mealsFor(plans[0]!)).toEqual(mealsFor(nextDays(DEC_2, 1, base)[0]!));
   });
 });

@@ -38,6 +38,9 @@ describe('public exports (docs/team/ANDREJ.md)', () => {
       'monthGrid',
       'localFromEpoch',
       'epochFromLocal',
+      'overrideRows',
+      'withDayOverride',
+      'islamicFastAllowed',
     ]) {
       expect(typeof (core as Record<string, unknown>)[name], name).toBe('function');
     }

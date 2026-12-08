@@ -79,6 +79,36 @@ export interface Settings {
   exceptions: Record<DayNum, ExceptionReason>;
   /** User chose to fast a suggested voluntary day. */
   nafilaDays: Record<DayNum, true>;
+  /** Local only, never synced (D-35): the person's corrections of single days. */
+  dayOverrides: Record<DayNum, DayOverride>;
+}
+
+/** A person's correction of one day (D-35). Local only, never synced. */
+export interface DayOverride {
+  orthodox?: FoodLevel;
+  islamic?: boolean;
+  ifOn?: false;
+  /** At most 80 characters, may be empty. */
+  reason: string;
+}
+/** A change to one day's override: undefined keeps the stored value, null removes it, a value sets it. */
+export interface DayOverrideChange {
+  orthodox?: FoodLevel | null;
+  islamic?: boolean | null;
+  ifOn?: boolean | null;
+  reason?: string;
+}
+export type OverridePractice = 'orthodox' | 'islamic' | 'if';
+/** One line of the "correct this day" sheet. */
+export interface OverrideRow {
+  practice: OverridePractice;
+  computedFast: boolean;
+  fast: boolean;
+  computedLevel?: FoodLevel;
+  level?: FoodLevel;
+  /** False when the day cannot be switched to a fast (for example 1 Shawwal). */
+  canFast: boolean;
+  overridden: boolean;
 }
 
 // ---- Meals ----
@@ -177,8 +207,9 @@ export interface RamadanMonth {
   qadr: DayNum;
   /** 1 Shawwal. */
   bajram: DayNum;
-  /** Exception days inside this Ramadan (to be made up). */
+  /** Exception days plus Ramadan days the person switched off (to be made up), each day once. */
   kazaCount: number;
+  /** Exception days only (override days are not listed here). */
   exceptionDays: DayNum[];
 }
 
@@ -206,12 +237,12 @@ export type Headline = 'orthodox' | 'ramadan' | 'nafila' | 'free' | 'if' | 'none
 export interface DayPlan {
   n: DayNum;
   date: LocalDate;
-  /** Level shown to the user (mrsno on an exception day). */
+  /** Level shown to the user: the person's own override if any, mrsno on an exception day. */
   level: FoodLevel;
-  /** Level the Orthodox rule gives, ignoring exceptions. */
+  /** Level the Orthodox rule gives, ignoring exceptions and overrides. */
   ruleLevel: FoodLevel;
   orthodox: OrthodoxResult | null;
-  /** True when the Orthodox rule makes this a fast day (level is not mrsno). */
+  /** True when the shown level is not mrsno (the rule, or the person's override). */
   orthFast: boolean;
   hijri: HijriDate;
   /** 0 when not Ramadan (or Ramadan practice is off). */
@@ -228,8 +259,10 @@ export interface DayPlan {
   title: string;
   sub: string;
   exception: ExceptionReason | null;
-  /** Exception day inside Ramadan: counts toward kaza. */
+  /** Exception day inside Ramadan, or a Ramadan day the person switched off: counts toward kaza. */
   kaza: boolean;
+  /** True when the person's override of this day changes the plan (level, Ramadan, nafila or IF). */
+  overridden: boolean;
 }
 /** Each day counts once: its level if orthFast, else ramadan, else free. Exception days count as free. nafila is separate. */
 export interface RangeStats {
