@@ -256,6 +256,25 @@ reference; when this file and the prototype differ, this file wins.
 | kal.report | Prijavi grešku za ovaj dan |
 | kal.plate.free | Za ovaj dan nema zabranjenih namirnica. |
 | kal.weekdays | Pon, Uto, Sri, Čet, Pet, Sub, Ned |
+| kal.cell.overriddenSuffix | , ručno ispravljeno |
+| kal.override.open | Ispravi dan |
+| kal.override.mark | Ručno ispravljeno |
+| kal.override.note | Ispravka važi samo za tebe, ostaje na telefonu i ne mijenja nijedno vrijeme. |
+| kal.override.exception | Uključen je izuzetak „Danas ne postim”, pa dan ne može da se ispravi. |
+| kal.override.islamic | Ramazan i dobrovoljni post |
+| kal.override.computed | Po pravilima: {value} |
+| kal.override.computed.fast | post |
+| kal.override.computed.free | nema posta |
+| kal.override.fast | Postim |
+| kal.override.free | Ne postim |
+| kal.override.locked | Za ovaj dan post ne može da se uključi. |
+| kal.override.locked.islamic | Na bajram se ne posti, pa post ne može da se uključi. |
+| kal.override.reason | Razlog (nije obavezno) |
+| kal.override.save | Sačuvaj |
+| kal.override.reset | Vrati izračunato |
+| kal.override.report | Prijavi da kalendar nije tačan |
+| kal.override.saved | Dan je ispravljen |
+| kal.override.restored | Vraćeno je izračunato |
 | plan.title | Plan |
 | plan.range.7 / 30 | 7 dana / 30 dana |
 | plan.summary.7 / 30 | Narednih 7 dana / Narednih 30 dana |

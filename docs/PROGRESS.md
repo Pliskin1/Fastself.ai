@@ -17,6 +17,7 @@ Log format, newest first, max 3 lines per task: `date time | task | result | nex
 - ZAHTJEV ZA A: keep prod awake and `review@fastself.ai` working during review; keepalive must touch the DB.
 - Waiting for A: OTA check on Android.
 - Log:
+  - 2026-12-08 | T43 D part | "Ispravi dan" sheet on A's core (#100), mark on both cards and in the grid | D looks, then PR
   - 2026-12-08 | T41 history list in Tajmer | "Istorija" under the 7-day chart from `fastingSessions.list(30)`; verify green (1300 app tests) | D looks on the phone
   - 2026-12-07 | T35 share a day or a week | system share sheet, no server; exception days read "Nema posta"; checked on the Simulator; PR #93 | A checks the text and Android
   - 2026-12-07 | T34 start | D-33 `expo-widgets` (PR #92); placeholder widget shows on the Simulator, kept local on `t/34-widget` (version 1.2.0) | moved after the demo

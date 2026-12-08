@@ -10,7 +10,8 @@ CREATE TABLE kv (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at INTEGER N
 -- keys: settings (JSON of the profile part of Settings: city, prayerMethod, offsets, ramadanShift), onboarded,
 --       install_id (uuid v4, random), consent_ai, consent_sync_practices, consent_sync_allergies,
 --       consent_sync_history, last_sync_at, auth_user_id, reminders (local only),
---       safety_accepted_at (epoch ms, local only, never synced)
+--       safety_accepted_at (epoch ms, local only, never synced),
+--       day_overrides (JSON keyed by DayNum, the person's corrections of single days; local only, never synced)
 CREATE TABLE practices (id TEXT PRIMARY KEY, practice TEXT NOT NULL CHECK (practice IN ('orthodox','ramadan','nafila','if')),
   active INTEGER NOT NULL, settings TEXT NOT NULL DEFAULT '{}', updated_at INTEGER NOT NULL, deleted INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE allergies (id TEXT PRIMARY KEY, kind TEXT NOT NULL CHECK (kind IN ('allergen','custom','diet')),

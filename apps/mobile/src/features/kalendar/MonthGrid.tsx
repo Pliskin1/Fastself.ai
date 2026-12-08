@@ -57,6 +57,7 @@ function Cell({ cell, today, selected, onPress, iso }: CellProps) {
         {selected ? <View style={styles.selectedRing} /> : null}
         <Text style={[styles.num, dark && { color: color.sunInk }]}>{cell.day}</Text>
         {cell.slava ? <Star /> : null}
+        {cell.overridden ? <View style={styles.overrideDot} testID={`cal-override-${iso}`} /> : null}
       </View>
     </Pressable>
   );
@@ -158,4 +159,15 @@ const styles = StyleSheet.create({
     borderColor: color.paper,
   },
   star: { position: 'absolute', top: -3, right: -3 },
+  overrideDot: {
+    position: 'absolute',
+    top: -2,
+    left: -2,
+    width: 11,
+    height: 11,
+    borderRadius: 6,
+    borderWidth: 2,
+    borderColor: color.ink,
+    backgroundColor: color.sunLink,
+  },
 });
