@@ -95,6 +95,7 @@ describe('local schema', () => {
     const id = kvGet(db, 'install_id');
     kvSet(db, 'onboarded', '1');
     kvSet(db, 'consent_ai', '1');
+    kvSet(db, 'day_overrides', '{"1":{"islamic":true,"reason":""}}');
     kvSet(db, 'auth_user_id', 'user-1');
     db.exec("INSERT INTO practices (id, practice, active, updated_at) VALUES ('1', 'orthodox', 1, 0)");
     db.exec("INSERT INTO safety (key, value) VALUES ('preg', 1)");

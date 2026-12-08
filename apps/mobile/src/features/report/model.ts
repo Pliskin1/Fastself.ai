@@ -8,6 +8,10 @@ export const REPORT_TYPES: { type: ReportType; key: string; testID: string }[] =
   { type: 'drugo', key: 'report.type.other', testID: 'chip-report-drugo' },
 ];
 
+/** The type param when it names one of the four types, so a caller can choose it ahead; otherwise null. */
+export const validType = (type?: string): ReportType | null =>
+  REPORT_TYPES.find((item) => item.type === type?.trim())?.type ?? null;
+
 export const MIN_LENGTH = 3;
 export const MAX_LENGTH = 1000;
 const MAX_CONTEXT = 200;

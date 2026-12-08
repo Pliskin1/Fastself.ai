@@ -18,7 +18,7 @@ const send = sendReport as jest.MockedFunction<typeof sendReport>;
 const NOW = at('2026-12-02T16:30');
 const SENT = 'Prijava je poslata. Hvala.';
 
-const renderForm = (props: { date?: string; context?: string; recipeId?: string } = {}) =>
+const renderForm = (props: { date?: string; context?: string; recipeId?: string; type?: string } = {}) =>
   render(withProviders(<ReportForm {...props} />, { now: NOW }));
 
 const sendButton = () => screen.getByTestId('btn-send-report');
@@ -96,6 +96,29 @@ describe('prijava greske sheet', () => {
     await fireEvent.changeText(screen.getByTestId('input-report'), 'Recept sadrži ulje');
     await fireEvent.press(sendButton());
     expect(send.mock.calls[0]?.[0]).toMatchObject({ type: 'recept', day: '2026-12-02', context: 'recipe:corba' });
+  });
+
+  it('chooses the type the caller passes, which the user can still change', async () => {
+    await renderForm({ date: '2026-12-02', context: 'kalendar', type: 'pravilo' });
+    expect(screen.getByTestId('chip-report-pravilo').props.accessibilityState.selected).toBe(true);
+    await fireEvent.changeText(screen.getByTestId('input-report'), 'Ovaj dan nije post');
+    expect(isDisabled()).toBe(false);
+    await fireEvent.press(sendButton());
+    expect(send.mock.calls[0]?.[0]).toMatchObject({ type: 'pravilo', day: '2026-12-02', context: 'kalendar' });
+
+    await renderForm({ context: 'recipe', recipeId: 'corba', type: 'pravilo' });
+    expect(screen.getByTestId('chip-report-pravilo').props.accessibilityState.selected).toBe(true);
+    await fireEvent.press(screen.getByTestId('chip-report-drugo'));
+    expect(screen.getByTestId('chip-report-pravilo').props.accessibilityState.selected).toBe(false);
+  });
+
+  it('ignores an unknown type param', async () => {
+    await renderForm({ type: 'PRAVILO!' });
+    for (const id of ['pravilo', 'vrijeme', 'recept', 'drugo']) {
+      expect(screen.getByTestId(`chip-report-${id}`).props.accessibilityState.selected).toBe(false);
+    }
+    await renderForm({ context: 'recipe', type: 'nepoznato' });
+    expect(screen.getByTestId('chip-report-recept').props.accessibilityState.selected).toBe(true);
   });
 
   it('shows the known entry points by name and never a raw context value', async () => {

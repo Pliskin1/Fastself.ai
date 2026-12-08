@@ -1,5 +1,12 @@
-import { DEFAULT_SETTINGS, SettingsSchema, isoDate, parseIsoDate, parseReminders } from '@fastself/core';
-import type { AllergenId, DayNum, ExceptionReason, Settings } from '@fastself/core';
+import {
+  DEFAULT_SETTINGS,
+  DayOverrideSchema,
+  SettingsSchema,
+  isoDate,
+  parseIsoDate,
+  parseReminders,
+} from '@fastself/core';
+import type { AllergenId, DayNum, DayOverride, ExceptionReason, Settings } from '@fastself/core';
 import { newId } from '../ids';
 import { enqueue } from '../outbox';
 import type { AppSettings, Db } from '../types';
@@ -10,6 +17,8 @@ import { kvDelete, kvGet, kvSet } from './kv';
 //   kv 'onboarded'  onboarded
 //   kv 'reminders'  the reminder switches (local only, never synced)
 //   kv 'safety_accepted_at'  safetyAcceptedAt in epoch ms; no row until the step is passed (local only, never synced)
+//   kv 'day_overrides'  dayOverrides, JSON keyed by DayNum (the person's own corrections of single days; local only,
+//                   never synced, never queued in the outbox)
 //   practices       one row per practice: orthodox {strictness, slavaId}, ramadan, nafila, if {ifPlan}
 //   allergies       allergen ids, custom avoid words and diets (kind = allergen | custom | diet)
 //   day_marks       exceptions (with the local-only reason) and chosen nafila days
@@ -71,6 +80,17 @@ function parseEpochMs(text: string | null): number | null {
   if (text === null || !/^[1-9]\d*$/.test(text)) return null;
   const ms = Number(text);
   return Number.isSafeInteger(ms) ? ms : null;
+}
+
+/** Reads the stored overrides one day at a time: a broken day is dropped alone, the others stay. */
+function parseDayOverrides(json: string | null): Record<DayNum, DayOverride> {
+  const out: Record<DayNum, DayOverride> = {};
+  for (const [key, value] of Object.entries(parseObject(json))) {
+    if (!/^-?\d+$/.test(key)) continue;
+    const parsed = DayOverrideSchema.safeParse(value);
+    if (parsed.success) out[Number(key)] = parsed.data;
+  }
+  return out;
 }
 
 function profileOf(s: Settings): Profile {
@@ -169,6 +189,8 @@ export function loadSettings(db: Db): AppSettings {
   raw.exceptions = exceptions;
   raw.nafilaDays = nafilaDays;
 
+  raw.dayOverrides = parseDayOverrides(kvGet(db, 'day_overrides'));
+
   raw.minor = db.first<{ value: number }>("SELECT value FROM safety WHERE key = 'minor'")?.value === 1;
 
   return {
@@ -190,6 +212,10 @@ export function saveSettings(db: Db, prev: AppSettings, next: AppSettings): void
     if (!same(profileOf(prev), profileOf(next))) kvSet(db, 'settings', JSON.stringify(profileOf(next)));
     if (prev.onboarded !== next.onboarded) kvSet(db, 'onboarded', next.onboarded ? '1' : '0');
     if (!same(prev.reminders, next.reminders)) kvSet(db, 'reminders', JSON.stringify(next.reminders));
+    if (!same(prev.dayOverrides, next.dayOverrides)) {
+      if (Object.keys(next.dayOverrides).length === 0) kvDelete(db, 'day_overrides');
+      else kvSet(db, 'day_overrides', JSON.stringify(next.dayOverrides));
+    }
     if (prev.safetyAcceptedAt !== next.safetyAcceptedAt) {
       if (next.safetyAcceptedAt === null) kvDelete(db, 'safety_accepted_at');
       else kvSet(db, 'safety_accepted_at', String(next.safetyAcceptedAt));
