@@ -1,0 +1,730 @@
+2026-01-01 ulje    Post na ulju | Božićni post, 35. dan od 40
+2026-01-02 voda    Post na vodi | Božićni post, 36. dan od 40
+2026-01-03 ulje    Post na ulju | Božićni post, 37. dan od 40
+2026-01-04 ulje    Post na ulju | Božićni post, 38. dan od 40
+2026-01-05 voda    Post na vodi | Božićni post, 39. dan od 40
+2026-01-06 voda    Post na vodi | Božićni post, 40. dan od 40
+2026-01-07 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2026-01-08 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2026-01-09 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2026-01-10 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2026-01-11 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2026-01-12 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2026-01-13 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2026-01-14 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2026-01-15 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2026-01-16 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2026-01-17 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2026-01-18 voda    Post na vodi | Krstovdan
+2026-01-19 mrsno   Mrsno | Bogojavljenje, praznik, nema posta
+2026-01-20 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-01-21 voda    Post na vodi | Srijeda
+2026-01-22 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-01-23 voda    Post na vodi | Petak
+2026-01-24 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-01-25 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-01-26 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-01-27 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-01-28 voda    Post na vodi | Srijeda
+2026-01-29 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-01-30 voda    Post na vodi | Petak
+2026-01-31 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-02-01 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-02-02 mrsno   Mrsno | Sedmica Mitara i fariseja, mrsna sedmica
+2026-02-03 mrsno   Mrsno | Sedmica Mitara i fariseja, mrsna sedmica
+2026-02-04 mrsno   Mrsno | Sedmica Mitara i fariseja, mrsna sedmica
+2026-02-05 mrsno   Mrsno | Sedmica Mitara i fariseja, mrsna sedmica
+2026-02-06 mrsno   Mrsno | Sedmica Mitara i fariseja, mrsna sedmica
+2026-02-07 mrsno   Mrsno | Sedmica Mitara i fariseja, mrsna sedmica
+2026-02-08 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-02-09 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-02-10 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-02-11 voda    Post na vodi | Srijeda
+2026-02-12 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-02-13 voda    Post na vodi | Petak
+2026-02-14 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-02-15 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-02-16 bezmesa Bez mesa | Bijela sedmica
+2026-02-17 bezmesa Bez mesa | Bijela sedmica
+2026-02-18 bezmesa Bez mesa | Bijela sedmica
+2026-02-19 bezmesa Bez mesa | Bijela sedmica
+2026-02-20 bezmesa Bez mesa | Bijela sedmica
+2026-02-21 bezmesa Bez mesa | Bijela sedmica
+2026-02-22 bezmesa Bez mesa | Bijela sedmica
+2026-02-23 voda    Post na vodi | Veliki post, 1. dan od 48
+2026-02-24 voda    Post na vodi | Veliki post, 2. dan od 48
+2026-02-25 voda    Post na vodi | Veliki post, 3. dan od 48
+2026-02-26 voda    Post na vodi | Veliki post, 4. dan od 48
+2026-02-27 voda    Post na vodi | Veliki post, 5. dan od 48
+2026-02-28 ulje    Post na ulju | Veliki post, 6. dan od 48
+2026-03-01 ulje    Post na ulju | Veliki post, 7. dan od 48
+2026-03-02 voda    Post na vodi | Veliki post, 8. dan od 48
+2026-03-03 voda    Post na vodi | Veliki post, 9. dan od 48
+2026-03-04 voda    Post na vodi | Veliki post, 10. dan od 48
+2026-03-05 voda    Post na vodi | Veliki post, 11. dan od 48
+2026-03-06 voda    Post na vodi | Veliki post, 12. dan od 48
+2026-03-07 ulje    Post na ulju | Veliki post, 13. dan od 48
+2026-03-08 ulje    Post na ulju | Veliki post, 14. dan od 48
+2026-03-09 voda    Post na vodi | Veliki post, 15. dan od 48
+2026-03-10 voda    Post na vodi | Veliki post, 16. dan od 48
+2026-03-11 voda    Post na vodi | Veliki post, 17. dan od 48
+2026-03-12 voda    Post na vodi | Veliki post, 18. dan od 48
+2026-03-13 voda    Post na vodi | Veliki post, 19. dan od 48
+2026-03-14 ulje    Post na ulju | Veliki post, 20. dan od 48
+2026-03-15 ulje    Post na ulju | Veliki post, 21. dan od 48
+2026-03-16 voda    Post na vodi | Veliki post, 22. dan od 48
+2026-03-17 voda    Post na vodi | Veliki post, 23. dan od 48
+2026-03-18 voda    Post na vodi | Veliki post, 24. dan od 48
+2026-03-19 voda    Post na vodi | Veliki post, 25. dan od 48
+2026-03-20 voda    Post na vodi | Veliki post, 26. dan od 48
+2026-03-21 ulje    Post na ulju | Veliki post, 27. dan od 48
+2026-03-22 ulje    Post na ulju | Veliki post, 28. dan od 48
+2026-03-23 voda    Post na vodi | Veliki post, 29. dan od 48
+2026-03-24 voda    Post na vodi | Veliki post, 30. dan od 48
+2026-03-25 voda    Post na vodi | Veliki post, 31. dan od 48
+2026-03-26 voda    Post na vodi | Veliki post, 32. dan od 48
+2026-03-27 voda    Post na vodi | Veliki post, 33. dan od 48
+2026-03-28 ulje    Post na ulju | Veliki post, 34. dan od 48
+2026-03-29 ulje    Post na ulju | Veliki post, 35. dan od 48
+2026-03-30 voda    Post na vodi | Veliki post, 36. dan od 48
+2026-03-31 voda    Post na vodi | Veliki post, 37. dan od 48
+2026-04-01 voda    Post na vodi | Veliki post, 38. dan od 48
+2026-04-02 voda    Post na vodi | Veliki post, 39. dan od 48
+2026-04-03 voda    Post na vodi | Veliki post, 40. dan od 48
+2026-04-04 ulje    Post na ulju | Veliki post, 41. dan od 48
+2026-04-05 riba    Riba dozvoljena | Veliki post, 42. dan od 48
+2026-04-06 voda    Post na vodi | Veliki post, 43. dan od 48
+2026-04-07 riba    Riba dozvoljena | Veliki post, 44. dan od 48
+2026-04-08 voda    Post na vodi | Veliki post, 45. dan od 48
+2026-04-09 voda    Post na vodi | Veliki post, 46. dan od 48
+2026-04-10 voda    Post na vodi | Veliki post, 47. dan od 48
+2026-04-11 ulje    Post na ulju | Veliki post, 48. dan od 48
+2026-04-12 mrsno   Mrsno | Vaskrs, praznik, nema posta
+2026-04-13 mrsno   Mrsno | Svijetla sedmica, sedmica poslije Vaskrsa, mrsna
+2026-04-14 mrsno   Mrsno | Svijetla sedmica, sedmica poslije Vaskrsa, mrsna
+2026-04-15 mrsno   Mrsno | Svijetla sedmica, sedmica poslije Vaskrsa, mrsna
+2026-04-16 mrsno   Mrsno | Svijetla sedmica, sedmica poslije Vaskrsa, mrsna
+2026-04-17 mrsno   Mrsno | Svijetla sedmica, sedmica poslije Vaskrsa, mrsna
+2026-04-18 mrsno   Mrsno | Svijetla sedmica, sedmica poslije Vaskrsa, mrsna
+2026-04-19 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-04-20 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-04-21 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-04-22 ulje    Post na ulju | Srijeda
+2026-04-23 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-04-24 ulje    Post na ulju | Petak
+2026-04-25 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-04-26 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-04-27 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-04-28 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-04-29 ulje    Post na ulju | Srijeda
+2026-04-30 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-01 ulje    Post na ulju | Petak
+2026-05-02 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-03 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-04 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-05 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-06 riba    Riba dozvoljena | Srijeda
+2026-05-07 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-08 ulje    Post na ulju | Petak
+2026-05-09 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-10 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-11 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-12 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-13 ulje    Post na ulju | Srijeda
+2026-05-14 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-15 ulje    Post na ulju | Petak
+2026-05-16 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-17 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-18 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-19 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-20 riba    Riba dozvoljena | Srijeda
+2026-05-21 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-22 ulje    Post na ulju | Petak
+2026-05-23 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-24 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-25 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-26 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-27 ulje    Post na ulju | Srijeda
+2026-05-28 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-29 ulje    Post na ulju | Petak
+2026-05-30 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-05-31 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-06-01 mrsno   Mrsno | Trojičina sedmica, sedmica poslije Duhova, mrsna
+2026-06-02 mrsno   Mrsno | Trojičina sedmica, sedmica poslije Duhova, mrsna
+2026-06-03 mrsno   Mrsno | Trojičina sedmica, sedmica poslije Duhova, mrsna
+2026-06-04 mrsno   Mrsno | Trojičina sedmica, sedmica poslije Duhova, mrsna
+2026-06-05 mrsno   Mrsno | Trojičina sedmica, sedmica poslije Duhova, mrsna
+2026-06-06 mrsno   Mrsno | Trojičina sedmica, sedmica poslije Duhova, mrsna
+2026-06-07 mrsno   Mrsno | Trojičina sedmica, sedmica poslije Duhova, mrsna
+2026-06-08 voda    Post na vodi | Petrovski post, 1. dan od 34
+2026-06-09 ulje    Post na ulju | Petrovski post, 2. dan od 34
+2026-06-10 voda    Post na vodi | Petrovski post, 3. dan od 34
+2026-06-11 ulje    Post na ulju | Petrovski post, 4. dan od 34
+2026-06-12 voda    Post na vodi | Petrovski post, 5. dan od 34
+2026-06-13 riba    Riba dozvoljena | Petrovski post, 6. dan od 34
+2026-06-14 riba    Riba dozvoljena | Petrovski post, 7. dan od 34
+2026-06-15 voda    Post na vodi | Petrovski post, 8. dan od 34
+2026-06-16 ulje    Post na ulju | Petrovski post, 9. dan od 34
+2026-06-17 voda    Post na vodi | Petrovski post, 10. dan od 34
+2026-06-18 ulje    Post na ulju | Petrovski post, 11. dan od 34
+2026-06-19 voda    Post na vodi | Petrovski post, 12. dan od 34
+2026-06-20 riba    Riba dozvoljena | Petrovski post, 13. dan od 34
+2026-06-21 riba    Riba dozvoljena | Petrovski post, 14. dan od 34
+2026-06-22 voda    Post na vodi | Petrovski post, 15. dan od 34
+2026-06-23 ulje    Post na ulju | Petrovski post, 16. dan od 34
+2026-06-24 voda    Post na vodi | Petrovski post, 17. dan od 34
+2026-06-25 ulje    Post na ulju | Petrovski post, 18. dan od 34
+2026-06-26 voda    Post na vodi | Petrovski post, 19. dan od 34
+2026-06-27 riba    Riba dozvoljena | Petrovski post, 20. dan od 34
+2026-06-28 riba    Riba dozvoljena | Petrovski post, 21. dan od 34
+2026-06-29 voda    Post na vodi | Petrovski post, 22. dan od 34
+2026-06-30 ulje    Post na ulju | Petrovski post, 23. dan od 34
+2026-07-01 voda    Post na vodi | Petrovski post, 24. dan od 34
+2026-07-02 ulje    Post na ulju | Petrovski post, 25. dan od 34
+2026-07-03 voda    Post na vodi | Petrovski post, 26. dan od 34
+2026-07-04 riba    Riba dozvoljena | Petrovski post, 27. dan od 34
+2026-07-05 riba    Riba dozvoljena | Petrovski post, 28. dan od 34
+2026-07-06 voda    Post na vodi | Petrovski post, 29. dan od 34
+2026-07-07 ulje    Post na ulju | Petrovski post, 30. dan od 34
+2026-07-08 voda    Post na vodi | Petrovski post, 31. dan od 34
+2026-07-09 ulje    Post na ulju | Petrovski post, 32. dan od 34
+2026-07-10 voda    Post na vodi | Petrovski post, 33. dan od 34
+2026-07-11 riba    Riba dozvoljena | Petrovski post, 34. dan od 34
+2026-07-12 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-07-13 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-07-14 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-07-15 voda    Post na vodi | Srijeda
+2026-07-16 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-07-17 voda    Post na vodi | Petak
+2026-07-18 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-07-19 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-07-20 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-07-21 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-07-22 voda    Post na vodi | Srijeda
+2026-07-23 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-07-24 voda    Post na vodi | Petak
+2026-07-25 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-07-26 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-07-27 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-07-28 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-07-29 voda    Post na vodi | Srijeda
+2026-07-30 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-07-31 voda    Post na vodi | Petak
+2026-08-01 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-08-02 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-08-03 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-08-04 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-08-05 voda    Post na vodi | Srijeda
+2026-08-06 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-08-07 voda    Post na vodi | Petak
+2026-08-08 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-08-09 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-08-10 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-08-11 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-08-12 voda    Post na vodi | Srijeda
+2026-08-13 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-08-14 voda    Post na vodi | Gospojinski post, 1. dan od 14
+2026-08-15 ulje    Post na ulju | Gospojinski post, 2. dan od 14
+2026-08-16 ulje    Post na ulju | Gospojinski post, 3. dan od 14
+2026-08-17 voda    Post na vodi | Gospojinski post, 4. dan od 14
+2026-08-18 voda    Post na vodi | Gospojinski post, 5. dan od 14
+2026-08-19 riba    Riba dozvoljena | Gospojinski post, 6. dan od 14
+2026-08-20 voda    Post na vodi | Gospojinski post, 7. dan od 14
+2026-08-21 voda    Post na vodi | Gospojinski post, 8. dan od 14
+2026-08-22 ulje    Post na ulju | Gospojinski post, 9. dan od 14
+2026-08-23 ulje    Post na ulju | Gospojinski post, 10. dan od 14
+2026-08-24 voda    Post na vodi | Gospojinski post, 11. dan od 14
+2026-08-25 voda    Post na vodi | Gospojinski post, 12. dan od 14
+2026-08-26 voda    Post na vodi | Gospojinski post, 13. dan od 14
+2026-08-27 voda    Post na vodi | Gospojinski post, 14. dan od 14
+2026-08-28 riba    Riba dozvoljena | Petak
+2026-08-29 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-08-30 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-08-31 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-01 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-02 voda    Post na vodi | Srijeda
+2026-09-03 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-04 voda    Post na vodi | Petak
+2026-09-05 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-06 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-07 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-08 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-09 voda    Post na vodi | Srijeda
+2026-09-10 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-11 voda    Post na vodi | Usekovanje
+2026-09-12 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-13 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-14 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-15 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-16 voda    Post na vodi | Srijeda
+2026-09-17 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-18 voda    Post na vodi | Petak
+2026-09-19 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-20 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-21 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-22 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-23 voda    Post na vodi | Srijeda
+2026-09-24 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-25 voda    Post na vodi | Petak
+2026-09-26 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-27 voda    Post na vodi | Krstovdan (Vozdviženje)
+2026-09-28 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-29 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-09-30 voda    Post na vodi | Srijeda
+2026-10-01 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-02 voda    Post na vodi | Petak
+2026-10-03 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-04 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-05 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-06 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-07 voda    Post na vodi | Srijeda
+2026-10-08 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-09 voda    Post na vodi | Petak
+2026-10-10 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-11 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-12 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-13 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-14 voda    Post na vodi | Srijeda
+2026-10-15 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-16 voda    Post na vodi | Petak
+2026-10-17 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-18 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-19 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-20 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-21 voda    Post na vodi | Srijeda
+2026-10-22 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-23 voda    Post na vodi | Petak
+2026-10-24 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-25 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-26 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-27 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-28 voda    Post na vodi | Srijeda
+2026-10-29 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-10-30 voda    Post na vodi | Petak
+2026-10-31 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-01 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-02 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-03 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-04 voda    Post na vodi | Srijeda
+2026-11-05 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-06 voda    Post na vodi | Petak
+2026-11-07 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-08 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-09 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-10 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-11 voda    Post na vodi | Srijeda
+2026-11-12 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-13 voda    Post na vodi | Petak
+2026-11-14 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-15 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-16 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-17 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-18 voda    Post na vodi | Srijeda
+2026-11-19 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-20 voda    Post na vodi | Petak
+2026-11-21 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-22 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-23 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-24 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-25 voda    Post na vodi | Srijeda
+2026-11-26 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2026-11-27 voda    Post na vodi | Petak
+2026-11-28 riba    Riba dozvoljena | Božićni post, 1. dan od 40
+2026-11-29 riba    Riba dozvoljena | Božićni post, 2. dan od 40
+2026-11-30 voda    Post na vodi | Božićni post, 3. dan od 40
+2026-12-01 ulje    Post na ulju | Božićni post, 4. dan od 40
+2026-12-02 voda    Post na vodi | Božićni post, 5. dan od 40
+2026-12-03 ulje    Post na ulju | Božićni post, 6. dan od 40
+2026-12-04 riba    Riba dozvoljena | Božićni post, 7. dan od 40
+2026-12-05 riba    Riba dozvoljena | Božićni post, 8. dan od 40
+2026-12-06 riba    Riba dozvoljena | Božićni post, 9. dan od 40
+2026-12-07 voda    Post na vodi | Božićni post, 10. dan od 40
+2026-12-08 ulje    Post na ulju | Božićni post, 11. dan od 40
+2026-12-09 voda    Post na vodi | Božićni post, 12. dan od 40
+2026-12-10 ulje    Post na ulju | Božićni post, 13. dan od 40
+2026-12-11 voda    Post na vodi | Božićni post, 14. dan od 40
+2026-12-12 riba    Riba dozvoljena | Božićni post, 15. dan od 40
+2026-12-13 riba    Riba dozvoljena | Božićni post, 16. dan od 40
+2026-12-14 voda    Post na vodi | Božićni post, 17. dan od 40
+2026-12-15 ulje    Post na ulju | Božićni post, 18. dan od 40
+2026-12-16 voda    Post na vodi | Božićni post, 19. dan od 40
+2026-12-17 ulje    Post na ulju | Božićni post, 20. dan od 40
+2026-12-18 voda    Post na vodi | Božićni post, 21. dan od 40
+2026-12-19 riba    Riba dozvoljena | Božićni post, 22. dan od 40
+2026-12-20 riba    Riba dozvoljena | Božićni post, 23. dan od 40
+2026-12-21 voda    Post na vodi | Božićni post, 24. dan od 40
+2026-12-22 ulje    Post na ulju | Božićni post, 25. dan od 40
+2026-12-23 voda    Post na vodi | Božićni post, 26. dan od 40
+2026-12-24 ulje    Post na ulju | Božićni post, 27. dan od 40
+2026-12-25 voda    Post na vodi | Božićni post, 28. dan od 40
+2026-12-26 riba    Riba dozvoljena | Božićni post, 29. dan od 40
+2026-12-27 riba    Riba dozvoljena | Božićni post, 30. dan od 40
+2026-12-28 voda    Post na vodi | Božićni post, 31. dan od 40
+2026-12-29 ulje    Post na ulju | Božićni post, 32. dan od 40
+2026-12-30 voda    Post na vodi | Božićni post, 33. dan od 40
+2026-12-31 ulje    Post na ulju | Božićni post, 34. dan od 40
+2027-01-01 voda    Post na vodi | Božićni post, 35. dan od 40
+2027-01-02 ulje    Post na ulju | Božićni post, 36. dan od 40
+2027-01-03 ulje    Post na ulju | Božićni post, 37. dan od 40
+2027-01-04 voda    Post na vodi | Božićni post, 38. dan od 40
+2027-01-05 ulje    Post na ulju | Božićni post, 39. dan od 40
+2027-01-06 voda    Post na vodi | Božićni post, 40. dan od 40
+2027-01-07 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2027-01-08 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2027-01-09 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2027-01-10 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2027-01-11 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2027-01-12 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2027-01-13 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2027-01-14 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2027-01-15 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2027-01-16 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2027-01-17 mrsno   Mrsno | Svjatki, od Božića do Krstovdana, mrsna sedmica
+2027-01-18 voda    Post na vodi | Krstovdan
+2027-01-19 mrsno   Mrsno | Bogojavljenje, praznik, nema posta
+2027-01-20 voda    Post na vodi | Srijeda
+2027-01-21 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-01-22 voda    Post na vodi | Petak
+2027-01-23 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-01-24 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-01-25 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-01-26 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-01-27 voda    Post na vodi | Srijeda
+2027-01-28 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-01-29 voda    Post na vodi | Petak
+2027-01-30 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-01-31 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-02-01 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-02-02 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-02-03 voda    Post na vodi | Srijeda
+2027-02-04 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-02-05 voda    Post na vodi | Petak
+2027-02-06 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-02-07 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-02-08 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-02-09 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-02-10 voda    Post na vodi | Srijeda
+2027-02-11 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-02-12 voda    Post na vodi | Petak
+2027-02-13 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-02-14 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-02-15 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-02-16 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-02-17 voda    Post na vodi | Srijeda
+2027-02-18 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-02-19 voda    Post na vodi | Petak
+2027-02-20 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-02-21 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-02-22 mrsno   Mrsno | Sedmica Mitara i fariseja, mrsna sedmica
+2027-02-23 mrsno   Mrsno | Sedmica Mitara i fariseja, mrsna sedmica
+2027-02-24 mrsno   Mrsno | Sedmica Mitara i fariseja, mrsna sedmica
+2027-02-25 mrsno   Mrsno | Sedmica Mitara i fariseja, mrsna sedmica
+2027-02-26 mrsno   Mrsno | Sedmica Mitara i fariseja, mrsna sedmica
+2027-02-27 mrsno   Mrsno | Sedmica Mitara i fariseja, mrsna sedmica
+2027-02-28 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-03-01 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-03-02 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-03-03 voda    Post na vodi | Srijeda
+2027-03-04 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-03-05 voda    Post na vodi | Petak
+2027-03-06 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-03-07 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-03-08 bezmesa Bez mesa | Bijela sedmica
+2027-03-09 bezmesa Bez mesa | Bijela sedmica
+2027-03-10 bezmesa Bez mesa | Bijela sedmica
+2027-03-11 bezmesa Bez mesa | Bijela sedmica
+2027-03-12 bezmesa Bez mesa | Bijela sedmica
+2027-03-13 bezmesa Bez mesa | Bijela sedmica
+2027-03-14 bezmesa Bez mesa | Bijela sedmica
+2027-03-15 voda    Post na vodi | Veliki post, 1. dan od 48
+2027-03-16 voda    Post na vodi | Veliki post, 2. dan od 48
+2027-03-17 voda    Post na vodi | Veliki post, 3. dan od 48
+2027-03-18 voda    Post na vodi | Veliki post, 4. dan od 48
+2027-03-19 voda    Post na vodi | Veliki post, 5. dan od 48
+2027-03-20 ulje    Post na ulju | Veliki post, 6. dan od 48
+2027-03-21 ulje    Post na ulju | Veliki post, 7. dan od 48
+2027-03-22 voda    Post na vodi | Veliki post, 8. dan od 48
+2027-03-23 voda    Post na vodi | Veliki post, 9. dan od 48
+2027-03-24 voda    Post na vodi | Veliki post, 10. dan od 48
+2027-03-25 voda    Post na vodi | Veliki post, 11. dan od 48
+2027-03-26 voda    Post na vodi | Veliki post, 12. dan od 48
+2027-03-27 ulje    Post na ulju | Veliki post, 13. dan od 48
+2027-03-28 ulje    Post na ulju | Veliki post, 14. dan od 48
+2027-03-29 voda    Post na vodi | Veliki post, 15. dan od 48
+2027-03-30 voda    Post na vodi | Veliki post, 16. dan od 48
+2027-03-31 voda    Post na vodi | Veliki post, 17. dan od 48
+2027-04-01 voda    Post na vodi | Veliki post, 18. dan od 48
+2027-04-02 voda    Post na vodi | Veliki post, 19. dan od 48
+2027-04-03 ulje    Post na ulju | Veliki post, 20. dan od 48
+2027-04-04 ulje    Post na ulju | Veliki post, 21. dan od 48
+2027-04-05 voda    Post na vodi | Veliki post, 22. dan od 48
+2027-04-06 voda    Post na vodi | Veliki post, 23. dan od 48
+2027-04-07 riba    Riba dozvoljena | Veliki post, 24. dan od 48
+2027-04-08 voda    Post na vodi | Veliki post, 25. dan od 48
+2027-04-09 voda    Post na vodi | Veliki post, 26. dan od 48
+2027-04-10 ulje    Post na ulju | Veliki post, 27. dan od 48
+2027-04-11 ulje    Post na ulju | Veliki post, 28. dan od 48
+2027-04-12 voda    Post na vodi | Veliki post, 29. dan od 48
+2027-04-13 voda    Post na vodi | Veliki post, 30. dan od 48
+2027-04-14 voda    Post na vodi | Veliki post, 31. dan od 48
+2027-04-15 voda    Post na vodi | Veliki post, 32. dan od 48
+2027-04-16 voda    Post na vodi | Veliki post, 33. dan od 48
+2027-04-17 ulje    Post na ulju | Veliki post, 34. dan od 48
+2027-04-18 ulje    Post na ulju | Veliki post, 35. dan od 48
+2027-04-19 voda    Post na vodi | Veliki post, 36. dan od 48
+2027-04-20 voda    Post na vodi | Veliki post, 37. dan od 48
+2027-04-21 voda    Post na vodi | Veliki post, 38. dan od 48
+2027-04-22 voda    Post na vodi | Veliki post, 39. dan od 48
+2027-04-23 voda    Post na vodi | Veliki post, 40. dan od 48
+2027-04-24 ulje    Post na ulju | Veliki post, 41. dan od 48
+2027-04-25 riba    Riba dozvoljena | Veliki post, 42. dan od 48
+2027-04-26 voda    Post na vodi | Veliki post, 43. dan od 48
+2027-04-27 voda    Post na vodi | Veliki post, 44. dan od 48
+2027-04-28 voda    Post na vodi | Veliki post, 45. dan od 48
+2027-04-29 voda    Post na vodi | Veliki post, 46. dan od 48
+2027-04-30 voda    Post na vodi | Veliki post, 47. dan od 48
+2027-05-01 ulje    Post na ulju | Veliki post, 48. dan od 48
+2027-05-02 mrsno   Mrsno | Vaskrs, praznik, nema posta
+2027-05-03 mrsno   Mrsno | Svijetla sedmica, sedmica poslije Vaskrsa, mrsna
+2027-05-04 mrsno   Mrsno | Svijetla sedmica, sedmica poslije Vaskrsa, mrsna
+2027-05-05 mrsno   Mrsno | Svijetla sedmica, sedmica poslije Vaskrsa, mrsna
+2027-05-06 mrsno   Mrsno | Svijetla sedmica, sedmica poslije Vaskrsa, mrsna
+2027-05-07 mrsno   Mrsno | Svijetla sedmica, sedmica poslije Vaskrsa, mrsna
+2027-05-08 mrsno   Mrsno | Svijetla sedmica, sedmica poslije Vaskrsa, mrsna
+2027-05-09 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-05-10 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-05-11 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-05-12 ulje    Post na ulju | Srijeda
+2027-05-13 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-05-14 ulje    Post na ulju | Petak
+2027-05-15 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-05-16 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-05-17 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-05-18 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-05-19 ulje    Post na ulju | Srijeda
+2027-05-20 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-05-21 ulje    Post na ulju | Petak
+2027-05-22 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-05-23 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-05-24 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-05-25 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-05-26 riba    Riba dozvoljena | Srijeda
+2027-05-27 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-05-28 ulje    Post na ulju | Petak
+2027-05-29 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-05-30 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-05-31 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-06-01 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-06-02 ulje    Post na ulju | Srijeda
+2027-06-03 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-06-04 ulje    Post na ulju | Petak
+2027-06-05 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-06-06 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-06-07 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-06-08 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-06-09 riba    Riba dozvoljena | Srijeda
+2027-06-10 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-06-11 ulje    Post na ulju | Petak
+2027-06-12 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-06-13 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-06-14 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-06-15 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-06-16 ulje    Post na ulju | Srijeda
+2027-06-17 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-06-18 ulje    Post na ulju | Petak
+2027-06-19 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-06-20 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-06-21 mrsno   Mrsno | Trojičina sedmica, sedmica poslije Duhova, mrsna
+2027-06-22 mrsno   Mrsno | Trojičina sedmica, sedmica poslije Duhova, mrsna
+2027-06-23 mrsno   Mrsno | Trojičina sedmica, sedmica poslije Duhova, mrsna
+2027-06-24 mrsno   Mrsno | Trojičina sedmica, sedmica poslije Duhova, mrsna
+2027-06-25 mrsno   Mrsno | Trojičina sedmica, sedmica poslije Duhova, mrsna
+2027-06-26 mrsno   Mrsno | Trojičina sedmica, sedmica poslije Duhova, mrsna
+2027-06-27 mrsno   Mrsno | Trojičina sedmica, sedmica poslije Duhova, mrsna
+2027-06-28 voda    Post na vodi | Petrovski post, 1. dan od 14
+2027-06-29 ulje    Post na ulju | Petrovski post, 2. dan od 14
+2027-06-30 voda    Post na vodi | Petrovski post, 3. dan od 14
+2027-07-01 ulje    Post na ulju | Petrovski post, 4. dan od 14
+2027-07-02 voda    Post na vodi | Petrovski post, 5. dan od 14
+2027-07-03 riba    Riba dozvoljena | Petrovski post, 6. dan od 14
+2027-07-04 riba    Riba dozvoljena | Petrovski post, 7. dan od 14
+2027-07-05 voda    Post na vodi | Petrovski post, 8. dan od 14
+2027-07-06 ulje    Post na ulju | Petrovski post, 9. dan od 14
+2027-07-07 voda    Post na vodi | Petrovski post, 10. dan od 14
+2027-07-08 ulje    Post na ulju | Petrovski post, 11. dan od 14
+2027-07-09 voda    Post na vodi | Petrovski post, 12. dan od 14
+2027-07-10 riba    Riba dozvoljena | Petrovski post, 13. dan od 14
+2027-07-11 riba    Riba dozvoljena | Petrovski post, 14. dan od 14
+2027-07-12 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-07-13 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-07-14 voda    Post na vodi | Srijeda
+2027-07-15 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-07-16 voda    Post na vodi | Petak
+2027-07-17 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-07-18 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-07-19 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-07-20 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-07-21 voda    Post na vodi | Srijeda
+2027-07-22 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-07-23 voda    Post na vodi | Petak
+2027-07-24 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-07-25 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-07-26 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-07-27 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-07-28 voda    Post na vodi | Srijeda
+2027-07-29 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-07-30 voda    Post na vodi | Petak
+2027-07-31 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-08-01 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-08-02 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-08-03 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-08-04 voda    Post na vodi | Srijeda
+2027-08-05 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-08-06 voda    Post na vodi | Petak
+2027-08-07 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-08-08 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-08-09 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-08-10 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-08-11 voda    Post na vodi | Srijeda
+2027-08-12 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-08-13 voda    Post na vodi | Petak
+2027-08-14 ulje    Post na ulju | Gospojinski post, 1. dan od 14
+2027-08-15 ulje    Post na ulju | Gospojinski post, 2. dan od 14
+2027-08-16 voda    Post na vodi | Gospojinski post, 3. dan od 14
+2027-08-17 voda    Post na vodi | Gospojinski post, 4. dan od 14
+2027-08-18 voda    Post na vodi | Gospojinski post, 5. dan od 14
+2027-08-19 riba    Riba dozvoljena | Gospojinski post, 6. dan od 14
+2027-08-20 voda    Post na vodi | Gospojinski post, 7. dan od 14
+2027-08-21 ulje    Post na ulju | Gospojinski post, 8. dan od 14
+2027-08-22 ulje    Post na ulju | Gospojinski post, 9. dan od 14
+2027-08-23 voda    Post na vodi | Gospojinski post, 10. dan od 14
+2027-08-24 voda    Post na vodi | Gospojinski post, 11. dan od 14
+2027-08-25 voda    Post na vodi | Gospojinski post, 12. dan od 14
+2027-08-26 voda    Post na vodi | Gospojinski post, 13. dan od 14
+2027-08-27 voda    Post na vodi | Gospojinski post, 14. dan od 14
+2027-08-28 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-08-29 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-08-30 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-08-31 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-09-01 voda    Post na vodi | Srijeda
+2027-09-02 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-09-03 voda    Post na vodi | Petak
+2027-09-04 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-09-05 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-09-06 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-09-07 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-09-08 voda    Post na vodi | Srijeda
+2027-09-09 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-09-10 voda    Post na vodi | Petak
+2027-09-11 voda    Post na vodi | Usekovanje
+2027-09-12 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-09-13 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-09-14 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-09-15 voda    Post na vodi | Srijeda
+2027-09-16 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-09-17 voda    Post na vodi | Petak
+2027-09-18 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-09-19 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-09-20 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-09-21 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-09-22 voda    Post na vodi | Srijeda
+2027-09-23 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-09-24 voda    Post na vodi | Petak
+2027-09-25 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-09-26 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-09-27 voda    Post na vodi | Krstovdan (Vozdviženje)
+2027-09-28 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-09-29 voda    Post na vodi | Srijeda
+2027-09-30 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-01 voda    Post na vodi | Petak
+2027-10-02 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-03 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-04 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-05 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-06 voda    Post na vodi | Srijeda
+2027-10-07 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-08 voda    Post na vodi | Petak
+2027-10-09 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-10 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-11 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-12 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-13 voda    Post na vodi | Srijeda
+2027-10-14 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-15 voda    Post na vodi | Petak
+2027-10-16 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-17 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-18 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-19 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-20 voda    Post na vodi | Srijeda
+2027-10-21 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-22 voda    Post na vodi | Petak
+2027-10-23 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-24 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-25 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-26 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-27 voda    Post na vodi | Srijeda
+2027-10-28 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-29 voda    Post na vodi | Petak
+2027-10-30 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-10-31 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-01 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-02 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-03 voda    Post na vodi | Srijeda
+2027-11-04 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-05 voda    Post na vodi | Petak
+2027-11-06 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-07 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-08 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-09 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-10 voda    Post na vodi | Srijeda
+2027-11-11 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-12 voda    Post na vodi | Petak
+2027-11-13 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-14 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-15 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-16 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-17 voda    Post na vodi | Srijeda
+2027-11-18 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-19 voda    Post na vodi | Petak
+2027-11-20 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-21 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-22 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-23 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-24 voda    Post na vodi | Srijeda
+2027-11-25 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-26 voda    Post na vodi | Petak
+2027-11-27 mrsno   Danas nema posta | Nijedno tvoje pravilo ne važi za ovaj dan
+2027-11-28 riba    Riba dozvoljena | Božićni post, 1. dan od 40
+2027-11-29 voda    Post na vodi | Božićni post, 2. dan od 40
+2027-11-30 ulje    Post na ulju | Božićni post, 3. dan od 40
+2027-12-01 voda    Post na vodi | Božićni post, 4. dan od 40
+2027-12-02 ulje    Post na ulju | Božićni post, 5. dan od 40
+2027-12-03 voda    Post na vodi | Božićni post, 6. dan od 40
+2027-12-04 riba    Riba dozvoljena | Božićni post, 7. dan od 40
+2027-12-05 riba    Riba dozvoljena | Božićni post, 8. dan od 40
+2027-12-06 voda    Post na vodi | Božićni post, 9. dan od 40
+2027-12-07 ulje    Post na ulju | Božićni post, 10. dan od 40
+2027-12-08 voda    Post na vodi | Božićni post, 11. dan od 40
+2027-12-09 ulje    Post na ulju | Božićni post, 12. dan od 40
+2027-12-10 voda    Post na vodi | Božićni post, 13. dan od 40
+2027-12-11 riba    Riba dozvoljena | Božićni post, 14. dan od 40
+2027-12-12 riba    Riba dozvoljena | Božićni post, 15. dan od 40
+2027-12-13 voda    Post na vodi | Božićni post, 16. dan od 40
+2027-12-14 ulje    Post na ulju | Božićni post, 17. dan od 40
+2027-12-15 voda    Post na vodi | Božićni post, 18. dan od 40
+2027-12-16 ulje    Post na ulju | Božićni post, 19. dan od 40
+2027-12-17 voda    Post na vodi | Božićni post, 20. dan od 40
+2027-12-18 riba    Riba dozvoljena | Božićni post, 21. dan od 40
+2027-12-19 riba    Riba dozvoljena | Božićni post, 22. dan od 40
+2027-12-20 voda    Post na vodi | Božićni post, 23. dan od 40
+2027-12-21 ulje    Post na ulju | Božićni post, 24. dan od 40
+2027-12-22 voda    Post na vodi | Božićni post, 25. dan od 40
+2027-12-23 ulje    Post na ulju | Božićni post, 26. dan od 40
+2027-12-24 voda    Post na vodi | Božićni post, 27. dan od 40
+2027-12-25 riba    Riba dozvoljena | Božićni post, 28. dan od 40
+2027-12-26 riba    Riba dozvoljena | Božićni post, 29. dan od 40
+2027-12-27 voda    Post na vodi | Božićni post, 30. dan od 40
+2027-12-28 ulje    Post na ulju | Božićni post, 31. dan od 40
+2027-12-29 voda    Post na vodi | Božićni post, 32. dan od 40
+2027-12-30 ulje    Post na ulju | Božićni post, 33. dan od 40
+2027-12-31 voda    Post na vodi | Božićni post, 34. dan od 40
