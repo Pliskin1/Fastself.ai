@@ -17,8 +17,7 @@ export const NAME_MAX = 24;
 
 export const familyLink = (code: string): string => `fastself://porodica?k=${code}`;
 
-export const shareMessage = (code: string): string =>
-  t('porodica.share.message', { code, link: familyLink(code) });
+export const shareMessage = (code: string): string => t('porodica.share.message', { code, link: familyLink(code) });
 
 export const validName = (name: string): boolean => name.trim().length >= 1 && name.trim().length <= NAME_MAX;
 

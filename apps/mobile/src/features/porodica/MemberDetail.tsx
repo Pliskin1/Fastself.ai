@@ -1,6 +1,18 @@
 import { familyDayPlan, longDate, type DayNum } from '@fastself/core';
 import { Alert, StyleSheet, View } from 'react-native';
-import { Body, Caption, GlassCard, IconButton, Display, Pill, SecondaryButton, Text, Title, haptics, useToast } from '@/components';
+import {
+  Body,
+  Caption,
+  GlassCard,
+  IconButton,
+  Display,
+  Pill,
+  SecondaryButton,
+  Text,
+  Title,
+  haptics,
+  useToast,
+} from '@/components';
 import { t } from '@/copy/sr';
 import { useFamily, type FamilyMember } from '@/hooks';
 import { cityName, memberLine, sharePractices, sinceLine, windowLine } from './model';

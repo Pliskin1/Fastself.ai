@@ -60,7 +60,12 @@ export function AddMember({ initial }: { initial?: string }) {
         autoCorrect={false}
         returnKeyType="done"
       />
-      <PrimaryButton testID="btn-family-add" label={t('porodica.add.button')} disabled={busy} onPress={() => void onAdd()} />
+      <PrimaryButton
+        testID="btn-family-add"
+        label={t('porodica.add.button')}
+        disabled={busy}
+        onPress={() => void onAdd()}
+      />
     </GlassCard>
   );
 }

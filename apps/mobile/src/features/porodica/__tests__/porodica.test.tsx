@@ -10,7 +10,12 @@ import { rehydrateFamily } from '@/store';
 const mockParams: { k?: string } = {};
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({
-  router: { push: (...a: unknown[]) => mockPush(...a), back: jest.fn(), replace: jest.fn(), canGoBack: jest.fn(() => true) },
+  router: {
+    push: (...a: unknown[]) => mockPush(...a),
+    back: jest.fn(),
+    replace: jest.fn(),
+    canGoBack: jest.fn(() => true),
+  },
   useLocalSearchParams: () => mockParams,
   useFocusEffect: () => undefined,
 }));
@@ -21,7 +26,14 @@ const mine = fixtureSettings({ orthodox: true, strictness: 'ulje' });
 const sonCode = encodeFamilyCode(familyShareOf(mine, 'Marko'));
 
 const open = (settings = mine) =>
-  render(withProviders(<ToastProvider><PorodicaScreen /></ToastProvider>, { settings, now: NOW }));
+  render(
+    withProviders(
+      <ToastProvider>
+        <PorodicaScreen />
+      </ToastProvider>,
+      { settings, now: NOW },
+    ),
+  );
 
 beforeEach(() => {
   installTestDb();
@@ -128,7 +140,14 @@ describe('Porodica', () => {
   });
 
   it('is reachable from the Profil row', async () => {
-    await render(withProviders(<ToastProvider><ProfilScreen /></ToastProvider>, { settings: mine, now: NOW }));
+    await render(
+      withProviders(
+        <ToastProvider>
+          <ProfilScreen />
+        </ToastProvider>,
+        { settings: mine, now: NOW },
+      ),
+    );
     await fireEvent.press(screen.getByTestId('row-family'));
     expect(mockPush).toHaveBeenCalledWith('/porodica');
   });
