@@ -3,6 +3,7 @@ import { getDb, wipeLocalData } from '@/db';
 import { loadSettings, saveSettings } from '@/db/repo/settings';
 import type { AppSettings } from '@/db/types';
 import { nowMs } from '@/lib/clock';
+import { rehydrateFamily } from './family';
 
 interface SettingsState {
   settings: AppSettings;
@@ -51,8 +52,9 @@ export function rehydrateSettings(): void {
   else store = createStore<SettingsState>(() => ({ settings }));
 }
 
-/** "Obriši podatke sa telefona": wipes the local database (only `install_id` stays) and resets the store. */
+/** "Obriši podatke sa telefona": wipes the local database (only `install_id` stays) and resets the stores. */
 export function resetLocalData(): void {
   wipeLocalData();
   rehydrateSettings();
+  rehydrateFamily();
 }
