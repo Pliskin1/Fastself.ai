@@ -11,6 +11,7 @@ Log format, newest first, max 3 lines per task: `date time | task | result | nex
 - Schedules: docs/team/DANILO-UPDATED.md, docs/team/ANDREJ-UPDATED.md.
 
 ## D (Danilo): now and log
+- 9 Dec | T45 D part | Porodica screen (moj kod, dodaj člana, članovi, detalj), Profil row, copy porodica.ts, 8 jest tests; code = snapshot, no server (D-36) | check on Simulator, link from Notes
 - Now: T38 steps 1–5, T39, T28, T29 (mock + fallback fix #80) and T37 review done. In-app terms and `gate.test.tsx` timeout done (PR open). T29 works with the real AI on dev. Fri: `version`, Android store build, T32. Still open: release 1.0.0 after approval, revoke the ASC API key.
 - For A: `version` is already 1.1.0 (T38); T37 ships in it, no further bump on Friday.
 - ZAHTJEV ZA A: privacy policy and store answers must mention the Expo update server (OS, project id, random token) before the first build with expo-updates.
