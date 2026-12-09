@@ -1,4 +1,6 @@
 import type { CityId } from '../types';
+import { getVaktijaPack, setActiveVaktijaPack } from './vaktijaPack';
+import type { VaktijaPack } from './vaktijaPack';
 
 export interface City {
   name: string;
@@ -6,19 +8,34 @@ export interface City {
   lng: number;
 }
 
-export const CITIES: Readonly<Record<CityId, City>> = {
-  podgorica: { name: 'Podgorica', lat: 42.4304, lng: 19.2594 },
-  niksic: { name: 'Nikšić', lat: 42.7731, lng: 18.9445 },
-  bar: { name: 'Bar', lat: 42.0931, lng: 19.1003 },
-  ulcinj: { name: 'Ulcinj', lat: 41.9294, lng: 19.2244 },
-  'bijelo-polje': { name: 'Bijelo Polje', lat: 43.0383, lng: 19.7476 },
-  rozaje: { name: 'Rožaje', lat: 42.8333, lng: 20.1667 },
-  pljevlja: { name: 'Pljevlja', lat: 43.3567, lng: 19.3584 },
-  berane: { name: 'Berane', lat: 42.8425, lng: 19.8733 },
-  plav: { name: 'Plav', lat: 42.5969, lng: 19.945 },
-  'herceg-novi': { name: 'Herceg Novi', lat: 42.4531, lng: 18.5375 },
-  cetinje: { name: 'Cetinje', lat: 42.3931, lng: 18.9116 },
-};
+const cities: Record<string, City> = {};
+
+/** The cities of the active vaktija pack, keyed by id, in pack order. Refilled in place when the pack changes. */
+export const CITIES: Readonly<Record<string, City>> = cities;
+
+function fillCities(pack: VaktijaPack): void {
+  for (const k of Object.keys(cities)) delete cities[k];
+  for (const c of pack.cities) cities[c.id] = { name: c.name, lat: c.lat, lng: c.lng };
+}
+
+/** Internal (not exported from the index): activates a validated pack and refills CITIES. */
+export function applyVaktijaPack(pack: VaktijaPack): void {
+  setActiveVaktijaPack(pack);
+  fillCities(pack);
+}
+
+fillCities(getVaktijaPack());
+
+/** The cities of the active pack in pack order. */
+export function getCities(): { id: CityId; name: string; lat: number; lng: number }[] {
+  return getVaktijaPack().cities.map(({ id, name, lat, lng }) => ({ id, name, lat, lng }));
+}
+
+/** A city by id; an unknown id gives Podgorica. */
+export function cityOf(id: CityId): City {
+  const c = Object.hasOwn(cities, id) ? cities[id] : undefined;
+  return c ?? cities['podgorica'] ?? { name: 'Podgorica', lat: 42.4304, lng: 19.2594 };
+}
 
 const RAD = Math.PI / 180;
 
@@ -33,12 +50,11 @@ function distanceKm(lat1: number, lng1: number, lat2: number, lng2: number): num
 export function closestCity(lat: number, lng: number): CityId {
   let best: CityId = 'podgorica';
   let bestD = Infinity;
-  for (const id of Object.keys(CITIES) as CityId[]) {
-    const c = CITIES[id];
+  for (const c of getCities()) {
     const d = distanceKm(lat, lng, c.lat, c.lng);
     if (d < bestD) {
       bestD = d;
-      best = id;
+      best = c.id;
     }
   }
   return best;

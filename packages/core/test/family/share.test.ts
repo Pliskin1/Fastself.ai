@@ -162,3 +162,17 @@ describe('familyDayPlan', () => {
     expect(familyDayPlan(RAM, shared).headline).toBe('ramadan');
   });
 });
+
+describe('a share with a city this phone does not know', () => {
+  it('passes the schema and gives Podgorica times', () => {
+    const share = { ...familyShareOf(DEFAULT_SETTINGS, 'Mama'), city: 'kotor', prayerMethod: 'sarajevo' };
+    expect(FamilyShareSchema.safeParse(share).success).toBe(true);
+    const plan = familyDayPlan(RAM, {
+      ...share,
+      practices: { orthodox: false, ramadan: true, nafila: false, ifOn: false },
+    });
+    const pg = prayerTimes(RAM, 'podgorica', 'izcg');
+    expect(plan.times!.fajr).toBe(pg.fajr);
+    expect(plan.times!.maghrib).toBe(pg.maghrib);
+  });
+});

@@ -1,5 +1,5 @@
 import {
-  CITIES,
+  cityOf,
   formatHm,
   longDate,
   nextSlava,
@@ -67,7 +67,7 @@ export function VaktijaCard({ plan, settings }: { plan: DayPlan; settings: Setti
   return (
     <GlassCard contentStyle={styles.card} testID="vaktija-card">
       <View style={styles.row}>
-        <Title>{t('danas.vaktija.title', { city: CITIES[settings.city].name })}</Title>
+        <Title>{t('danas.vaktija.title', { city: cityOf(settings.city).name })}</Title>
         <LinkButton
           testID="btn-vaktija-adjust"
           label={t('danas.vaktija.adjust')}

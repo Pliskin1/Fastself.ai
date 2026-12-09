@@ -1,4 +1,4 @@
-import { CITIES, type CityId } from '@fastself/core';
+import { CITIES, cityOf, type CityId } from '@fastself/core';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Body, Caption, Chip, GlassCard, SecondaryButton, Title } from '@/components';
@@ -64,14 +64,14 @@ export default function ObDozvoleScreen() {
                   key={id}
                   variant="toggle"
                   testID={`chip-city-${id}`}
-                  label={CITIES[id].name}
+                  label={cityOf(id).name}
                   selected={picked && settings.city === id}
                   onPress={() => chooseCity(id)}
                 />
               ))}
             </View>
           ) : null}
-          {picked ? <Body tone="mist">{t('dozvole.city.picked', { city: CITIES[settings.city].name })}</Body> : null}
+          {picked ? <Body tone="mist">{t('dozvole.city.picked', { city: cityOf(settings.city).name })}</Body> : null}
         </GlassCard>
       ) : (
         <Body tone="mist">{t('dozvole.city.notNeeded')}</Body>

@@ -133,7 +133,7 @@ describe('tampered and invalid input gives null', () => {
     expect(decodeFamilyCode(hand({ ...s, v: 2 }))).toBeNull();
     expect(decodeFamilyCode(hand({ ...s, name: 'x'.repeat(25) }))).toBeNull();
     expect(decodeFamilyCode(hand({ ...s, name: '' }))).toBeNull();
-    expect(decodeFamilyCode(hand({ ...s, city: 'london' }))).toBeNull();
+    expect(decodeFamilyCode(hand({ ...s, city: 'Lon don' }))).toBeNull();
     expect(decodeFamilyCode(hand({ ...s, ifPlan: 18 }))).toBeNull();
     expect(decodeFamilyCode(hand({ ...s, practices: undefined }))).toBeNull();
   });
