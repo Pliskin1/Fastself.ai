@@ -1,28 +1,30 @@
 import { fromDayNum } from '../calendar/daynum';
 import { HIJRI_MONTHS } from '../calendar/format';
 import { hijriDate } from '../calendar/hijriDate';
+import { getIslamicPack } from '../calendar/hijriPack';
 import type { DayNum, HijriDate, RamadanMonth, Settings } from '../types';
 
-/** Voluntary (nafila) fast suggestion for a day, or null. Callers skip it during Ramadan. */
+type VoluntaryRow = { m?: number; d?: readonly [number, number]; wd?: readonly number[] };
+
+function rowMatches(r: VoluntaryRow, h: HijriDate, wd: number): boolean {
+  if (r.m !== undefined && r.m !== h.m) return false;
+  if (r.d !== undefined && (h.d < r.d[0] || h.d > r.d[1])) return false;
+  if (r.wd !== undefined && !r.wd.includes(wd)) return false;
+  return true;
+}
+
+/** Voluntary (nafila) fast suggestion for a day, or null. Rows are in the Islamic rule pack (voluntary). */
 export function nafilaSuggestion(n: DayNum, h: HijriDate): string | null {
-  if (h.m === 9) return null;
-  if (h.m === 10 && h.d === 1) return null;
-  if (h.m === 12 && h.d >= 10 && h.d <= 13) return null;
-  if (h.m === 12 && h.d === 9) return 'Dan Arefata';
-  if (h.m === 1 && (h.d === 9 || h.d === 10)) return 'Ašura';
-  if (h.m === 10 && h.d >= 2 && h.d <= 7) return 'Šest dana ševvala';
-  if (h.d >= 13 && h.d <= 15) return `Bijeli dani, ${h.d}. ${HIJRI_MONTHS[h.m - 1]}`;
+  const { exclude, suggest } = getIslamicPack().voluntary;
   const wd = fromDayNum(n).wd;
-  if (wd === 1) return 'Ponedjeljak, sunnet post';
-  if (wd === 4) return 'Četvrtak, sunnet post';
-  return null;
+  if (exclude.some((r) => rowMatches(r, h, wd))) return null;
+  const hit = suggest.find((r) => rowMatches(r, h, wd));
+  return hit ? hit.name.replace('{d}', String(h.d)).replace('{month}', HIJRI_MONTHS[h.m - 1] ?? '') : null;
 }
 
 /** False on 1 Shawwal and 10-13 Dhu al-Hijja: fasting is not allowed, so a person cannot switch those days on. */
 export function islamicFastAllowed(h: HijriDate): boolean {
-  if (h.m === 10 && h.d === 1) return false;
-  if (h.m === 12 && h.d >= 10 && h.d <= 13) return false;
-  return true;
+  return !getIslamicPack().voluntary.exclude.some((r) => !r.fastAllowed && rowMatches(r, h, 0));
 }
 
 /**

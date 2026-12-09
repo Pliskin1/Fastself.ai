@@ -1,3 +1,4 @@
+import { levels } from '../../rule-packs/orthodox.v0.1.json';
 import type { AllergenId, Category, FoodLevel, MealId } from '../types';
 
 export const CATEGORIES = [
@@ -60,13 +61,13 @@ export const CATEGORY_LABEL: Readonly<Record<Category, string>> = {
   alkohol: 'alkohol',
 };
 
-/** Categories forbidden by a food level (ulje days allow shellfish, per svetosavlje.org). */
+/** Categories forbidden by a food level; the rows live in the orthodox rule pack (levels). */
 export const FORBID: Readonly<Record<FoodLevel, readonly Category[]>> = {
-  voda: ['meso', 'mlijecno', 'jaja', 'riba', 'ulje', 'vino', 'rakovi', 'mekusci'],
-  ulje: ['meso', 'mlijecno', 'jaja', 'riba'],
-  riba: ['meso', 'mlijecno', 'jaja'],
-  bezmesa: ['meso'],
-  mrsno: [],
+  voda: levels.voda.forbid as Category[],
+  ulje: levels.ulje.forbid as Category[],
+  riba: levels.riba.forbid as Category[],
+  bezmesa: levels.bezmesa.forbid as Category[],
+  mrsno: levels.mrsno.forbid as Category[],
 };
 
 export const DIETS = {

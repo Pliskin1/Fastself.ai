@@ -1,3 +1,12 @@
+// rule-packs/orthodox.v0.1.json
+var levels = {
+  voda: { forbid: ["meso", "mlijecno", "jaja", "riba", "ulje", "vino", "rakovi", "mekusci"], src: "domain" },
+  ulje: { forbid: ["meso", "mlijecno", "jaja", "riba"], src: "svetosavlje" },
+  riba: { forbid: ["meso", "mlijecno", "jaja"], src: "svetosavlje" },
+  bezmesa: { forbid: ["meso"], src: "domain" },
+  mrsno: { forbid: [], src: "domain" }
+};
+
 // src/meals/data.ts
 var CATEGORIES = [
   "povrce",
@@ -53,11 +62,11 @@ var CATEGORY_LABEL = {
   alkohol: "alkohol"
 };
 var FORBID = {
-  voda: ["meso", "mlijecno", "jaja", "riba", "ulje", "vino", "rakovi", "mekusci"],
-  ulje: ["meso", "mlijecno", "jaja", "riba"],
-  riba: ["meso", "mlijecno", "jaja"],
-  bezmesa: ["meso"],
-  mrsno: []
+  voda: levels.voda.forbid,
+  ulje: levels.ulje.forbid,
+  riba: levels.riba.forbid,
+  bezmesa: levels.bezmesa.forbid,
+  mrsno: levels.mrsno.forbid
 };
 var DIETS = {
   vegetarian: { name: "Vegetarijanska", cats: ["meso", "riba", "rakovi", "mekusci"] },
