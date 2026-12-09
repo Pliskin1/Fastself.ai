@@ -5,6 +5,7 @@ import {
   formatHm,
   localFromEpoch,
   shortDate,
+  type DayNum,
   type DayPlan,
   type FamilyShare,
 } from '@fastself/core';
@@ -53,3 +54,23 @@ export function nameInCode(text: string): string | null {
 }
 
 export const sameName = (a: string, b: string): boolean => a.toLowerCase() === b.toLowerCase();
+
+const NONE_SUB = 'Nijedno tvoje pravilo ne važi za ovaj dan';
+
+/**
+ * The title and the line of a member's day. The plan is written for the person himself ("Ne postiš", "Danas nema
+ * posta", "tvoje pravilo"), so here a day without a fast is said about someone else and "Danas" only on today.
+ */
+export function memberLine(plan: DayPlan, n: DayNum, today: DayNum): { title: string; sub: string } {
+  const isToday = n === today;
+  if (plan.headline === 'exception' || plan.title.startsWith('Ne postiš')) {
+    return { title: t(isToday ? 'porodica.member.offToday' : 'porodica.member.off'), sub: plan.sub };
+  }
+  if (plan.headline === 'none') {
+    return {
+      title: t(isToday ? 'porodica.member.noneToday' : 'porodica.member.none'),
+      sub: plan.sub === NONE_SUB ? t('porodica.member.noneSub') : plan.sub,
+    };
+  }
+  return { title: plan.title, sub: plan.sub };
+}

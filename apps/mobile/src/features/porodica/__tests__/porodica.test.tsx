@@ -58,6 +58,17 @@ describe('Porodica', () => {
     expect(await screen.findByText('Marko')).toBeTruthy();
   });
 
+  it('speaks of a member in the third person: a day with no fast, and "Danas" only on today', async () => {
+    await open();
+    await addCode(encodeFamilyCode(familyShareOf(fixtureSettings({ orthodox: false }), 'Ana')));
+    expect(await screen.findByText('Danas nema posta')).toBeTruthy();
+    expect(screen.getByText('Nijedna od podijeljenih praksi ne traži post za ovaj dan')).toBeTruthy();
+    expect(screen.queryByText(/tvoje pravilo/)).toBeNull();
+    await fireEvent.press(screen.getByText('Ana'));
+    expect(screen.getAllByText('Nema posta').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Danas nema posta')).toHaveLength(1);
+  });
+
   it('refuses an invalid code with an error text and adds nobody', async () => {
     await open();
     await addCode('ovo nije kod');

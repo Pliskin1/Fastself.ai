@@ -3,18 +3,19 @@ import { Alert, StyleSheet, View } from 'react-native';
 import { Body, Caption, GlassCard, IconButton, Display, Pill, SecondaryButton, Text, Title, haptics, useToast } from '@/components';
 import { t } from '@/copy/sr';
 import { useFamily, type FamilyMember } from '@/hooks';
-import { cityName, sharePractices, sinceLine, windowLine } from './model';
+import { cityName, memberLine, sharePractices, sinceLine, windowLine } from './model';
 
 type Props = { member: FamilyMember; today: DayNum; onBack: () => void };
 
-function DayLine({ n, member, testID }: { n: DayNum; member: FamilyMember; testID?: string }) {
+function DayLine({ n, today, member, testID }: { n: DayNum; today: DayNum; member: FamilyMember; testID?: string }) {
   const plan = familyDayPlan(n, member.share);
+  const { title, sub } = memberLine(plan, n, today);
   const win = windowLine(plan);
   return (
     <View style={styles.day} testID={testID}>
       <Caption>{longDate(n)}</Caption>
-      <Pill level={plan.level} solid label={plan.title} />
-      <Body tone="mist">{plan.sub}</Body>
+      <Pill level={plan.level} solid label={title} />
+      <Body tone="mist">{sub}</Body>
       {win ? <Body tone="mist">{win}</Body> : null}
     </View>
   );
@@ -53,12 +54,12 @@ export function MemberDetail({ member, today, onBack }: Props) {
       </View>
       <GlassCard contentStyle={styles.card} testID="family-detail-today">
         <Title>{t('porodica.detail.today')}</Title>
-        <DayLine n={today} member={member} />
+        <DayLine n={today} today={today} member={member} />
       </GlassCard>
       <GlassCard contentStyle={styles.card} testID="family-detail-week">
         <Title>{t('porodica.detail.week')}</Title>
         {next.map((n) => (
-          <DayLine key={n} n={n} member={member} />
+          <DayLine key={n} n={n} today={today} member={member} />
         ))}
       </GlassCard>
       <Text variant="caption" tone="mist" testID="family-follows">

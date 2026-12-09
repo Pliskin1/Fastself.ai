@@ -35,6 +35,11 @@ export default {
   'porodica.detail.follows':
     'Pregled prati prakse koje je osoba podijelila, ne njene izbore za pojedine dane (izuzetke, ispravke, izabrane dobrovoljne dane i slavu).',
   'porodica.detail.practices': 'Prakse: {names}',
+  'porodica.member.offToday': 'Danas ne posti',
+  'porodica.member.off': 'Ne posti',
+  'porodica.member.noneToday': 'Danas nema posta',
+  'porodica.member.none': 'Nema posta',
+  'porodica.member.noneSub': 'Nijedna od podijeljenih praksi ne traži post za ovaj dan',
   'porodica.remove': 'Ukloni',
   'porodica.remove.title': 'Ukloniti člana {name}?',
   'porodica.remove.body': 'Njegov kod se briše sa ovog telefona. Možeš ga ponovo dodati kasnije.',
