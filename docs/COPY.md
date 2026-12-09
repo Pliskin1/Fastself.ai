@@ -390,16 +390,16 @@ Code = snapshot of today's settings, no server (D-36). The sheet row in Profil u
 | porodica.row.sub | Moj kod i članovi |
 | porodica.mine.title | Moj kod |
 | porodica.name.label | Tvoje ime |
-| porodica.name.hint | Do 24 slova. Ovo ime vide ljudi kojima pošalješ kod. |
+| porodica.name.hint | Do 24 znaka. Ovo ime vide ljudi kojima pošalješ kod. |
 | porodica.holds.title | Kod sadrži |
-| porodica.holds.body | ime, prakse, mjeru posta, IF plan, grad i metod vaktije, pomak Ramazana. |
+| porodica.holds.body | ime, prakse (iz njih se vidi tvoja vjera), mjeru posta, IF plan, grad i metod vaktije, početak Ramazana. |
 | porodica.never.title | Kod nikad ne sadrži |
-| porodica.never.body | alergije, zdravstvene odgovore, izuzetke, ispravke dana, nalog. |
-| porodica.reader | Ko god dobije kod, može pročitati sve što je gore navedeno. |
-| porodica.snapshot | Kod je snimak današnjih podešavanja. Kad promijeniš prakse, pošalji novi kod. Ništa ne ide na naš server. |
+| porodica.never.body | alergije, ishranu i riječi koje izbjegavaš, odgovore o zdravlju i godinama, izuzetke, ispravke dana, izabrane dobrovoljne dane, slavu, nalog. |
+| porodica.reader | Ko god dobije kod može pročitati sve što kod sadrži i proslijediti ga dalje. Poslati kod se ne može povući. |
+| porodica.snapshot | Kod je snimak ovih podešavanja u trenutku slanja. Kad promijeniš nešto od toga, pošalji novi kod. Kod se pravi na telefonu i ide samo preko aplikacije koju izabereš, ne na naš server. |
 | porodica.consent | Razumijem ko može pročitati kod |
 | porodica.share | Podijeli kod |
-| porodica.share.message | Ovo je moj kod za fastself.ai, da vidiš kako postim. Otvori link ili ga nalijepi u Profil, Porodica.<br><br>{code}<br><br>{link} |
+| porodica.share.message | Ovo je moj kod za fastself.ai, da vidiš kako postim. Kopiraj ovu poruku i zalijepi je u Profil, Porodica.<br><br>{code}<br><br>{link} |
 | porodica.add.title | Dodaj člana |
 | porodica.add.label | Kod ili link |
 | porodica.add.button | Dodaj |
@@ -416,7 +416,7 @@ Code = snapshot of today's settings, no server (D-36). The sheet row in Profil u
 | porodica.detail.today | Danas |
 | porodica.detail.week | Narednih sedam dana |
 | porodica.detail.window | Jelo od {from} do {to} |
-| porodica.detail.follows | Pregled prati prakse koje je osoba podijelila, ne njene izbore za pojedine dane (izuzetke, ispravke, izabrane dobrovoljne dane i slavu). |
+| porodica.detail.follows | Pregled prati prakse koje je osoba podijelila, ne njene izbore za pojedine dane (izuzetke, ispravke, izabrane dobrovoljne dane i slavu). Vremena mogu odstupati minut ili dva od njenog telefona. |
 | porodica.detail.practices | Prakse: {names} |
 | porodica.member.offToday | Danas ne posti |
 | porodica.member.off | Ne posti |
@@ -425,7 +425,7 @@ Code = snapshot of today's settings, no server (D-36). The sheet row in Profil u
 | porodica.member.noneSub | Nijedna od podijeljenih praksi ne traži post za ovaj dan |
 | porodica.remove | Ukloni |
 | porodica.remove.title | Ukloniti člana {name}? |
-| porodica.remove.body | Njegov kod se briše sa ovog telefona. Možeš ga ponovo dodati kasnije. |
+| porodica.remove.body | Kod se briše sa ovog telefona. Možeš ga ponovo dodati kasnije. |
 | porodica.remove.confirm | Ukloni člana |
 | porodica.removed | Član je uklonjen. |
 
