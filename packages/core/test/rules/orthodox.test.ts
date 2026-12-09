@@ -41,7 +41,7 @@ describe('rule pack', () => {
   it('parses with RulePackSchema', () => {
     expect(RulePackSchema.safeParse(pack).success).toBe(true);
     expect(getRulePack()).toBe(getRulePack());
-    expect(RULE_PACK_VERSION).toBe('0.2');
+    expect(RULE_PACK_VERSION).toBe('0.3');
   });
   it('rejects unknown fields and bad levels', () => {
     expect(RulePackSchema.safeParse({ ...pack, extra: 1 }).success).toBe(false);

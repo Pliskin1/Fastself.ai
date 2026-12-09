@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { dayPlan } from '../plan/dayPlan';
+import { VaktijaIdSchema } from '../prayer/vaktijaPack';
 import { DEFAULT_SETTINGS, SettingsSchema } from '../settings';
 import type { DayNum, DayPlan, FamilyShare, Settings } from '../types';
 
@@ -17,8 +18,8 @@ export const FamilyShareSchema = z.object({
   practices: S.practices,
   ifPlan: S.ifPlan,
   strictness: S.strictness,
-  city: S.city,
-  prayerMethod: S.prayerMethod,
+  city: VaktijaIdSchema,
+  prayerMethod: VaktijaIdSchema,
   ramadanShift: S.ramadanShift,
 });
 

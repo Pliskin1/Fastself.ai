@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { CATEGORIES } from '../meals/data';
 import pack from '../../rule-packs/orthodox.v0.1.json';
 
 const Level = z.enum(['voda', 'ulje', 'riba', 'bezmesa', 'mrsno']);
@@ -70,6 +71,8 @@ const Relax = z.strictObject({
   easter: Easter.optional(),
 });
 
+const LevelRow = z.strictObject({ forbid: z.array(z.enum(CATEGORIES)), src: Src });
+
 export const RulePackSchema = z.strictObject({
   $comment: z.string(),
   id: z.string(),
@@ -100,6 +103,13 @@ export const RulePackSchema = z.strictObject({
   }),
   relax: z.array(Relax),
   relaxSub: z.string(),
+  levels: z.strictObject({
+    voda: LevelRow,
+    ulje: LevelRow,
+    riba: LevelRow,
+    bezmesa: LevelRow,
+    mrsno: LevelRow,
+  }),
 });
 
 export type RulePack = z.infer<typeof RulePackSchema>;
@@ -113,3 +123,8 @@ export function getRulePack(): RulePack {
 }
 
 export const RULE_PACK_VERSION: string = pack.version;
+
+/** Version of the active rule packs. For now the bundled Orthodox pack version. */
+export function rulePackVersion(): string {
+  return RULE_PACK_VERSION;
+}

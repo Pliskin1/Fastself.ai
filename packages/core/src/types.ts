@@ -30,7 +30,8 @@ export interface Practices {
 }
 export type IfPlan = 12 | 14 | 16;
 export type ExceptionReason = 'zdravlje' | 'putovanje' | 'drugo';
-export type PrayerMethod = 'izcg' | 'mwl' | 'turkey' | 'ummalqura';
+/** An id of the active vaktija pack (bundled: izcg, mwl, turkey, ummalqura). */
+export type PrayerMethod = string;
 export type AllergenId =
   | 'gluten'
   | 'mlijecno'
@@ -46,19 +47,8 @@ export type AllergenId =
   | 'senf'
   | 'sulfiti'
   | 'lupina';
-/** Stored value of Settings.city (SQLite and Postgres). Frozen. */
-export type CityId =
-  | 'podgorica'
-  | 'niksic'
-  | 'bar'
-  | 'ulcinj'
-  | 'bijelo-polje'
-  | 'rozaje'
-  | 'pljevlja'
-  | 'berane'
-  | 'plav'
-  | 'herceg-novi'
-  | 'cetinje';
+/** Stored value of Settings.city (SQLite and Postgres): an id of the active vaktija pack. */
+export type CityId = string;
 
 export interface Settings {
   practices: Practices;

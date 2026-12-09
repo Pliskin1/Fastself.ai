@@ -1,9 +1,13 @@
 {
-  "$comment": "Known Hijri month starts (day 1, Gregorian, Europe/Podgorica). Between two known starts the months in a gap take tabular lengths, and the last month in the gap absorbs the remainder; every month must come out at 29 or 30 days. After the last known start the calendar continues as tabular Hijri shifted to match it, so dates stay continuous. Before the first known start it is plain tabular. The user shift (ramadanShift) still applies on top. Extend this file every year when the next calendar is published, then bump the version.",
+  "$comment": "Known Hijri month starts (day 1, Gregorian, Europe/Podgorica). Between two known starts the months in a gap take tabular lengths, and the last month in the gap absorbs the remainder; every month must come out at 29 or 30 days. After the last known start the calendar continues as tabular Hijri shifted to match it, so dates stay continuous. Before the first known start it is plain tabular. The user shift (ramadanShift) still applies on top. 'voluntary' holds the nafila suggestion rows (docs/DOMAIN.md section 4): 'exclude' days suggest nothing (fastAllowed false: the day cannot be switched on), then the first matching 'suggest' row wins; m = Hijri month, d = [from, to] day, wd = weekday (0 Sunday). Extend this file every year when the next calendar is published, then bump the version.",
   "id": "islamic",
-  "version": "0.1",
+  "version": "0.2",
   "authority": "diyanet",
   "sources": {
+    "domain": {
+      "ref": "docs/DOMAIN.md section 4",
+      "covers": "voluntary (nafila) fast days and the days on which fasting is not allowed"
+    },
     "praznici": {
       "title": "Islamski praznici - Crna Gora (2027)",
       "url": "https://prayer-times.e-corlu.com/?a=montenegro&id=249&p=20&l=9",
@@ -68,5 +72,34 @@
       "src": "praznici",
       "from": "derived: Početak blagoslovljenih mjeseci 2027-11-29 and Noć Mi'radža 2027-12-24 (26 Redžeb), no Hijri dates printed"
     }
-  ]
+  ],
+  "voluntary": {
+    "exclude": [
+      { "id": "ramazan", "name": "Ramazan", "m": 9, "fastAllowed": true, "src": "domain" },
+      {
+        "id": "ramazanski-bajram",
+        "name": "Ramazanski bajram",
+        "m": 10,
+        "d": [1, 1],
+        "fastAllowed": false,
+        "src": "domain"
+      },
+      {
+        "id": "kurban-bajram",
+        "name": "Kurban-bajram i dani tešrika",
+        "m": 12,
+        "d": [10, 13],
+        "fastAllowed": false,
+        "src": "domain"
+      }
+    ],
+    "suggest": [
+      { "id": "arefat", "name": "Dan Arefata", "m": 12, "d": [9, 9], "src": "domain" },
+      { "id": "asura", "name": "Ašura", "m": 1, "d": [9, 10], "src": "domain" },
+      { "id": "sest-sevval", "name": "Šest dana ševvala", "m": 10, "d": [2, 7], "src": "domain" },
+      { "id": "bijeli-dani", "name": "Bijeli dani, {d}. {month}", "d": [13, 15], "src": "domain" },
+      { "id": "ponedjeljak", "name": "Ponedjeljak, sunnet post", "wd": [1], "src": "domain" },
+      { "id": "cetvrtak", "name": "Četvrtak, sunnet post", "wd": [4], "src": "domain" }
+    ]
+  }
 }

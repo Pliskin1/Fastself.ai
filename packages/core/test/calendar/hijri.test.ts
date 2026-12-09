@@ -86,7 +86,7 @@ describe('Islamic pack', () => {
   it('parses with the strict schema and has a version', () => {
     expect(IslamicPackSchema.safeParse(pack).success).toBe(true);
     expect(getIslamicPack()).toBe(getIslamicPack());
-    expect(ISLAMIC_PACK_VERSION).toBe('0.1');
+    expect(ISLAMIC_PACK_VERSION).toBe('0.2');
     expect(IslamicPackSchema.safeParse({ ...pack, extra: 1 }).success).toBe(false);
     expect(
       IslamicPackSchema.safeParse({ ...pack, monthStarts: [{ ...pack.monthStarts[0], hijri: '1448-13' }] }).success,
