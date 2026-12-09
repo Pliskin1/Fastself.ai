@@ -89,3 +89,14 @@ S1 blocks the release. S2 is fixed or written up in the review notes. S3 is fixe
 - Evidence: emulator screenshot, 9 Dec (A)
 - Area: ui
 - Status: open
+
+### QA-005  S3  Lejletul-kadr ring on the Ramadan card is one day after the date it names
+- Build, device: as QA-002
+- Steps:
+  1. Ramadan on, `fastself://dev?date=2027-03-08&tab=danas`, scroll to the Ramadan card.
+- Expected: the ring marks the same day as the line under it, the evening of day 26 (DOMAIN.md, core `qadr` = start + 25).
+- Actual: the line says "Lejletul-kadr: Petak, 5. mart" (day 26), the ring is on the 27th dot (6 Mar).
+- Cause: `SituationCards.tsx` sets the ring with a fixed `i === 26` instead of comparing the dot's day with `ram.qadr`.
+- Evidence: emulator screenshot, 9 Dec (A)
+- Area: ui
+- Status: open
