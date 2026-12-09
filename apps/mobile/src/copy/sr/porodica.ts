@@ -11,7 +11,7 @@ export default {
   'porodica.never.body': 'alergije, zdravstvene odgovore, izuzetke, ispravke dana, nalog.',
   'porodica.reader': 'Ko god dobije kod, može pročitati sve što je gore navedeno.',
   'porodica.snapshot':
-    'Kod je slika današnjih podešavanja. Kad promijeniš prakse, pošalji novi kod. Ništa ne ide na naš server.',
+    'Kod je snimak današnjih podešavanja. Kad promijeniš prakse, pošalji novi kod. Ništa ne ide na naš server.',
   'porodica.consent': 'Razumijem ko može pročitati kod',
   'porodica.share': 'Podijeli kod',
   'porodica.share.message':

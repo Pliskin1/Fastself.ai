@@ -396,7 +396,7 @@ Code = snapshot of today's settings, no server (D-36). The sheet row in Profil u
 | porodica.never.title | Kod nikad ne sadrži |
 | porodica.never.body | alergije, zdravstvene odgovore, izuzetke, ispravke dana, nalog. |
 | porodica.reader | Ko god dobije kod, može pročitati sve što je gore navedeno. |
-| porodica.snapshot | Kod je slika današnjih podešavanja. Kad promijeniš prakse, pošalji novi kod. Ništa ne ide na naš server. |
+| porodica.snapshot | Kod je snimak današnjih podešavanja. Kad promijeniš prakse, pošalji novi kod. Ništa ne ide na naš server. |
 | porodica.consent | Razumijem ko može pročitati kod |
 | porodica.share | Podijeli kod |
 | porodica.share.message | Ovo je moj kod za fastself.ai, da vidiš kako postim. Otvori link ili ga nalijepi u Profil, Porodica.<br><br>{code}<br><br>{link} |
