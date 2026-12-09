@@ -35,7 +35,7 @@ export function RamadanCard({ plan }: { plan: DayPlan }) {
     <GlassCard contentStyle={styles.card} testID="ramadan-card">
       <View style={styles.row}>
         <Title>{t('day.ramadan')}</Title>
-        <Caption>{t('danas.ramadan.day', { n: ram.day })}</Caption>
+        <Caption>{t('danas.ramadan.day', { n: ram.day, len: ram.length })}</Caption>
       </View>
       <View style={styles.grid}>
         {dots.map((d) => (
