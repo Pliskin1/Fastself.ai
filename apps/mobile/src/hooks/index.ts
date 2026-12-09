@@ -5,9 +5,12 @@ import { useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { useStore } from 'zustand';
 import type { AppSettings } from '@/db/types';
 import { nowMs, subscribeClock } from '@/lib/clock';
+import type { FamilyMember } from '@/db/repo/family';
+import { addFamilyMember, familyStore, removeFamilyMember } from '@/store/family';
 import { settingsStore, updateSettings } from '@/store/settings';
 
 export type { AppSettings } from '@/db/types';
+export type { FamilyMember } from '@/db/repo/family';
 // The safety step's "accept": a plain function, safe to call from a press handler. Read the result from useSettings().
 export { acceptSafety } from '@/store/settings';
 
@@ -65,4 +68,21 @@ export function useRange(start: DayNum, days: 7 | 30): { plans: DayPlan[]; stats
     () => ({ plans: nextDays(start, days, settings), stats: rangeStats(start, days, settings) }),
     [start, days, settings],
   );
+}
+
+const addMember = async (code: string): Promise<FamilyMember | null> => addFamilyMember(code);
+
+/**
+ * Family members added from their codes (T45). Local only: never synced, never sent, not in the export, gone after
+ * "Obriši podatke sa telefona". `add` resolves to null for an invalid code or a full list (12); a code with a name
+ * already in the list replaces that member's share. It is async so a server-backed code can come later without a
+ * change of the screen. Show a member's day with `familyDayPlan(n, member.share)` from core.
+ */
+export function useFamily(): {
+  members: FamilyMember[];
+  add: (code: string) => Promise<FamilyMember | null>;
+  remove: (id: string) => void;
+} {
+  const members = useStore(familyStore(), (state) => state.members);
+  return { members, add: addMember, remove: removeFamilyMember };
 }

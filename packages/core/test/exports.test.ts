@@ -43,6 +43,8 @@ describe('public exports (docs/team/ANDREJ.md)', () => {
       'islamicFastAllowed',
       'familyShareOf',
       'familyDayPlan',
+      'encodeFamilyCode',
+      'decodeFamilyCode',
     ]) {
       expect(typeof (core as Record<string, unknown>)[name], name).toBe('function');
     }

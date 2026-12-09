@@ -4,5 +4,7 @@ export { dayMarks } from './dayMarks';
 export type { DayMark } from './dayMarks';
 export { fastingSessions } from './fastingSessions';
 export type { FastDay, FastingSession } from './fastingSessions';
+export { FAMILY_MAX } from './family';
+export type { FamilyMember } from './family';
 export { safety } from './safety';
 export type { SafetyKey } from './safety';

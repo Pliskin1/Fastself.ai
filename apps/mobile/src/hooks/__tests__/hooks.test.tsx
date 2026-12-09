@@ -1,9 +1,27 @@
-import { dayPlan, nextDays, rangeStats, toDayNum } from '@fastself/core';
+import {
+  DEFAULT_SETTINGS,
+  dayPlan,
+  encodeFamilyCode,
+  familyShareOf,
+  nextDays,
+  rangeStats,
+  toDayNum,
+} from '@fastself/core';
 import { act, renderHook } from '@testing-library/react-native';
 import { AppState } from 'react-native';
 import { dayMarks } from '@/db/repo';
-import { acceptSafety, useDayPlan, useNow, useRange, useSettings, useToday, useUpdateSettings } from '@/hooks';
+import {
+  acceptSafety,
+  useDayPlan,
+  useFamily,
+  useNow,
+  useRange,
+  useSettings,
+  useToday,
+  useUpdateSettings,
+} from '@/hooks';
 import { freezeClock, setDevClock } from '@/lib/clock';
+import { rehydrateFamily } from '@/store/family';
 import { getSettings, updateSettings } from '@/store/settings';
 import { at, fixtureSettings, installTestDb } from '@/test/utils';
 
@@ -205,5 +223,28 @@ describe('useRange', () => {
     expect(result.current).toBe(first);
     await act(async () => updateSettings({ strictness: 'riba' }));
     expect(result.current).not.toBe(first);
+  });
+});
+
+describe('useFamily', () => {
+  it('lists members, adds from a code (async), refuses a bad code and removes', async () => {
+    start();
+    rehydrateFamily();
+    const { result } = await renderHook(() => useFamily());
+    expect(result.current.members).toEqual([]);
+    const code = encodeFamilyCode(
+      familyShareOf({ ...DEFAULT_SETTINGS, practices: { ...DEFAULT_SETTINGS.practices, ramadan: true } }, 'Sestra'),
+    );
+    let added: Awaited<ReturnType<typeof result.current.add>> = null;
+    await act(async () => {
+      added = await result.current.add(code);
+    });
+    expect(added).toMatchObject({ name: 'Sestra' });
+    expect(result.current.members.map((m) => m.name)).toEqual(['Sestra']);
+    await act(async () => {
+      expect(await result.current.add('FS1-nope')).toBeNull();
+    });
+    await act(async () => result.current.remove(result.current.members[0]!.id));
+    expect(result.current.members).toEqual([]);
   });
 });
