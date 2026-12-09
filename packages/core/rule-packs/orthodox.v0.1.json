@@ -1,7 +1,7 @@
 {
-  "$comment": "Orthodox fasting rules as data (D-06). Dates are Gregorian MM-DD, already shifted +13 days from the Julian church calendar (valid 1901-2099); 'os' is the old-style date as the source states it. 'easter' offsets are days from Orthodox Easter. Weekday keys: mon..sun. Evaluation order: free (first match returns) -> periods + oneDay + weekly (strictest wins; oneDay suppresses the weekly reason) -> relax (only if stricter than riba) -> user strictness cap. src: 'svetosavlje' = the page below, 'domain' = docs/DOMAIN.md section 2 (not on that page).",
+  "$comment": "Orthodox fasting rules as data (D-06). Dates are Gregorian MM-DD, already shifted +13 days from the Julian church calendar (valid 1901-2099); 'os' is the old-style date as the source states it. 'easter' offsets are days from Orthodox Easter. Weekday keys: mon..sun. 'levels' = the categories each food level forbids (meals/data.ts FORBID; array order is the reason order). Evaluation order: free (first match returns) -> periods + oneDay + weekly (strictest wins; oneDay suppresses the weekly reason) -> relax (only if stricter than riba) -> user strictness cap. src: 'svetosavlje' = the page below, 'domain' = docs/DOMAIN.md sections 2 and 8 (not on that page).",
   "id": "orthodox",
-  "version": "0.2",
+  "version": "0.3",
   "calendar": "julian",
   "dateStyle": "gregorian",
   "julianOffsetDays": 13,
@@ -14,8 +14,8 @@
       "covers": "weekday levels of the four fasts, the Wednesday and Friday rule, fast-free weeks, fish days"
     },
     "domain": {
-      "ref": "docs/DOMAIN.md section 2 (from docs/reference/engine.js)",
-      "covers": "fast boundaries, one-day fasts, Bogojavljenje, Vavedenje, Sveti Nikola"
+      "ref": "docs/DOMAIN.md sections 2 and 8 (from docs/reference/engine.js)",
+      "covers": "fast boundaries, one-day fasts, Bogojavljenje, Vavedenje, Sveti Nikola; the voda, bezmesa and mrsno levels"
     }
   },
   "free": [
@@ -254,5 +254,12 @@
       "src": "svetosavlje"
     }
   ],
-  "relaxSub": "praznik, olakšica na ribu"
+  "relaxSub": "praznik, olakšica na ribu",
+  "levels": {
+    "voda": { "forbid": ["meso", "mlijecno", "jaja", "riba", "ulje", "vino", "rakovi", "mekusci"], "src": "domain" },
+    "ulje": { "forbid": ["meso", "mlijecno", "jaja", "riba"], "src": "svetosavlje" },
+    "riba": { "forbid": ["meso", "mlijecno", "jaja"], "src": "svetosavlje" },
+    "bezmesa": { "forbid": ["meso"], "src": "domain" },
+    "mrsno": { "forbid": [], "src": "domain" }
+  }
 }

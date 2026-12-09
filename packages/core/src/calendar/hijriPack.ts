@@ -1,6 +1,17 @@
 import { z } from 'zod';
 import pack from '../../rule-packs/islamic.v0.1.json';
 
+const Range = z.tuple([z.number().int().min(1).max(30), z.number().int().min(1).max(30)]);
+const Row = {
+  id: z.string(),
+  name: z.string(),
+  m: z.number().int().min(1).max(12).optional(),
+  d: Range.optional(),
+  src: z.string(),
+};
+const Exclude = z.strictObject({ ...Row, fastAllowed: z.boolean() });
+const Suggest = z.strictObject({ ...Row, wd: z.array(z.number().int().min(0).max(6)).min(1).optional() });
+
 const IsoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 export const IslamicPackSchema = z.strictObject({
@@ -10,7 +21,10 @@ export const IslamicPackSchema = z.strictObject({
   authority: z.string(),
   sources: z.record(
     z.string(),
-    z.strictObject({ title: z.string(), url: z.string(), retrieved: z.string(), copy: z.string() }),
+    z.union([
+      z.strictObject({ title: z.string(), url: z.string(), retrieved: z.string(), copy: z.string() }),
+      z.strictObject({ ref: z.string(), covers: z.string() }),
+    ]),
   ),
   monthStarts: z
     .array(
@@ -22,6 +36,7 @@ export const IslamicPackSchema = z.strictObject({
       }),
     )
     .min(1),
+  voluntary: z.strictObject({ exclude: z.array(Exclude), suggest: z.array(Suggest) }),
 });
 
 export type IslamicPack = z.infer<typeof IslamicPackSchema>;
