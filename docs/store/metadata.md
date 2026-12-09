@@ -122,7 +122,10 @@ The app is not a medical app and contains no health claims. Interface language: 
 If "Confirm email" is turned on in fastself-prod, change "needs no email confirmation" above before submitting.
 
 ## App Privacy and Play Data safety for 1.1.0 (enter by hand)
-Both forms must match `docs/legal/privacy.md` of 3 Dec 2026. Changes against 1.0 are marked **new**.
+Both forms must match `docs/legal/privacy.md` of 10 Dec 2026. Changes against 1.0 are marked **new**.
+The policy of 10 Dec adds points 8 and 9 (T46 fasting data from our server, T45 family code). Neither changes the
+answers below: the download request holds no user data, and the family code goes from person to person through an
+app the user picks and never reaches our server, so nothing new is collected.
 
 App Store Connect → App Privacy:
 | Data type | Collected | Linked to user | Tracking | Purpose |
