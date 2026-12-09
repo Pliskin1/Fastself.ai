@@ -1,4 +1,4 @@
-import { RULE_PACK_VERSION, RecipeSchema } from '@fastself/core';
+import { RecipeSchema, rulePackVersion } from '@fastself/core';
 import { newId } from '@/db/ids';
 import { getDb } from '@/db';
 import { enqueue } from '@/db/outbox';
@@ -64,7 +64,7 @@ export function saveMealPlan(weekStart: string, days: StoredDay[]): StoredMealPl
     const id = newId();
     db.run(
       'INSERT INTO meal_plans (id, week_start, rule_pack_version, days, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)',
-      [id, weekStart, RULE_PACK_VERSION, JSON.stringify(days), now, now],
+      [id, weekStart, rulePackVersion(), JSON.stringify(days), now, now],
     );
     enqueue(db, 'meal_plans', id);
     db.run('DELETE FROM shopping_checks');

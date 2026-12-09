@@ -11,3 +11,7 @@ export * from './meals';
 export * from './slava';
 export * from './notifications';
 export * from './family';
+export { REFERENCE_IDS, checkReferenceRow, resetReferenceData, setReferenceData } from './reference';
+export type { ReferenceData, ReferenceId } from './reference';
+export { parsePrayerTable, setPrayerTable } from './prayer/table';
+export type { PrayerTable } from './prayer/table';

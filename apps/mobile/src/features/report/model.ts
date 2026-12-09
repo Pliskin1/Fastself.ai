@@ -1,4 +1,4 @@
-import { parseIsoDate, RULE_PACK_VERSION } from '@fastself/core';
+import { parseIsoDate, rulePackVersion } from '@fastself/core';
 import type { ReportInput, ReportType } from '@/lib/api';
 
 export const REPORT_TYPES: { type: ReportType; key: string; testID: string }[] = [
@@ -39,7 +39,7 @@ export function buildReport(args: {
     day: validDay(args.date),
     context: context === '' ? null : context,
     message: args.text.trim(),
-    rule_pack_version: RULE_PACK_VERSION,
+    rule_pack_version: rulePackVersion(),
     app_version: args.appVersion,
   };
 }

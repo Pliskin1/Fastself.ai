@@ -1,5 +1,5 @@
 import type { ReportInput } from '@/lib/api';
-import { RULE_PACK_VERSION } from '@fastself/core';
+import { rulePackVersion } from '@fastself/core';
 
 export type Score = 1 | 2 | 3 | 4 | 5;
 
@@ -32,7 +32,7 @@ export function buildRating(args: {
     day: null,
     context: `ocjena:${args.score}`,
     message: parts.join(' · '),
-    rule_pack_version: RULE_PACK_VERSION,
+    rule_pack_version: rulePackVersion(),
     app_version: args.appVersion,
   };
 }

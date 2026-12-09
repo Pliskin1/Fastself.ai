@@ -1,6 +1,7 @@
 import { newId } from './ids';
 import { migrate } from './migrations';
 import { kvGet, kvSet } from './repo/kv';
+import { applyCachedReference } from './repo/reference';
 import { openDeviceDb } from './sqlite';
 import type { Db } from './types';
 
@@ -11,6 +12,7 @@ let current: Db | null = null;
 function prepare(db: Db): Db {
   migrate(db);
   if (!kvGet(db, 'install_id')) kvSet(db, 'install_id', newId());
+  applyCachedReference(db);
   return db;
 }
 

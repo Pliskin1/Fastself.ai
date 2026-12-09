@@ -51,6 +51,11 @@ describe('public exports (docs/team/ANDREJ.md)', () => {
       'methodOf',
       'getVaktijaPack',
       'rulePackVersion',
+      'setReferenceData',
+      'resetReferenceData',
+      'checkReferenceRow',
+      'setPrayerTable',
+      'parsePrayerTable',
     ]) {
       expect(typeof (core as Record<string, unknown>)[name], name).toBe('function');
     }

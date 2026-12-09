@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build:edge": "esbuild src/edge.ts --bundle --format=esm --platform=neutral --outfile=../../supabase/functions/_shared/core.js",
-    "print-days": "esbuild scripts/print-days.ts --bundle --platform=node --format=esm --log-level=error --outfile=node_modules/.print-days.mjs && node node_modules/.print-days.mjs"
+    "print-days": "esbuild scripts/print-days.ts --bundle --platform=node --format=esm --log-level=error --outfile=node_modules/.print-days.mjs && node node_modules/.print-days.mjs",
+    "pack-sql": "esbuild scripts/pack-sql.ts --bundle --platform=node --format=esm --log-level=error --outfile=node_modules/.pack-sql.mjs && node node_modules/.pack-sql.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

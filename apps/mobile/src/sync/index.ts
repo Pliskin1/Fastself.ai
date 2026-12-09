@@ -4,6 +4,7 @@ import { createStore, useStore, type StoreApi } from 'zustand';
 import { getDb } from '@/db';
 import { consents } from '@/db/repo/consents';
 import { kvGet } from '@/db/repo/kv';
+import { REFERENCE_GAP_MS, refreshReference } from './reference';
 import type { Db } from '@/db/types';
 import { onAuthChange, useSession } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
@@ -172,6 +173,15 @@ export function syncNow(): Promise<SyncResult> {
 
 let stopSync: (() => void) | null = null;
 
+/** The rule packs are public data: the refresh runs for a guest too and needs no consent. Never throws. */
+function refreshPacks(): void {
+  try {
+    void refreshReference(getDb(), Date.now(), REFERENCE_GAP_MS);
+  } catch {
+    // No database yet.
+  }
+}
+
 /**
  * Never throws: it runs from an interval, where a throw is an uncaught error, and the next tick 5 s later tries
  * again. In Jest the interval also outlives the test file that started it, and touching react-native after that
@@ -196,11 +206,15 @@ function tick(): void {
 export function startSync(): () => void {
   if (stopSync) return stopSync;
   void syncNow();
+  refreshPacks();
   const offAuth = onAuthChange((session) => {
     if (session.user) void syncNow();
   });
   const appState = AppState.addEventListener('change', (state) => {
-    if (state === 'active') void syncNow();
+    if (state === 'active') {
+      void syncNow();
+      refreshPacks();
+    }
   });
   const timer = setInterval(tick, TICK_MS);
   const stop = () => {

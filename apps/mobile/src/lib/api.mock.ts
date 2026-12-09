@@ -1,5 +1,13 @@
 import { CATEGORY_LABEL, RECIPES, validateRecipe, type Category, type Recipe } from '@fastself/core';
-import type { ApiResult, MealPlanData, MealPlanInput, ReportInput, SuggestData, SuggestInput } from './api';
+import type {
+  ApiResult,
+  MealPlanData,
+  ReferenceRow,
+  MealPlanInput,
+  ReportInput,
+  SuggestData,
+  SuggestInput,
+} from './api';
 
 // Stand-in for api.ts: the same exported functions, no network. api.ts hands every call to it in dev builds started
 // with EXPO_PUBLIC_API_MOCK=1, and tests may import it directly. It always answers ok.
@@ -77,3 +85,11 @@ async function done(): Promise<ApiResult<null>> {
 export const appleToken: (authorizationCode: string) => Promise<ApiResult<null>> = done;
 export const deleteAccount: () => Promise<ApiResult<null>> = done;
 export const sendReport: (input: ReportInput) => Promise<ApiResult<null>> = done;
+
+/** No server in the mock: the rule packs stay as they are. */
+export const fetchReferenceData: (
+  cached: Record<string, string>,
+) => Promise<ApiResult<{ rows: ReferenceRow[] }>> = async () => {
+  await pause();
+  return { ok: false, error: 'offline' };
+};
