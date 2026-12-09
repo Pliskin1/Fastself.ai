@@ -12,6 +12,7 @@ import notif from './notif';
 import ocjena from './ocjena';
 import onboarding from './onboarding';
 import plan from './plan';
+import porodica from './porodica';
 import profil from './profil';
 import report from './report';
 import tajmer from './tajmer';
@@ -27,6 +28,7 @@ const strings: Record<string, string> = {
   ...profil,
   ...asistent,
   ...plan,
+  ...porodica,
   ...report,
   ...ocjena,
   ...brisanje,

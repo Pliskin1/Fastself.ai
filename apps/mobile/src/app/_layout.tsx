@@ -58,6 +58,7 @@ function RootStack() {
         <Stack.Screen name="alergije" />
         <Stack.Screen name="asistent" />
         <Stack.Screen name="nalog" />
+        <Stack.Screen name="porodica" />
         <Stack.Screen name="prakse" />
         <Stack.Screen name="vaktija" />
         <Stack.Screen name="(sheets)/prijava-greske" options={TALL_SHEET} />

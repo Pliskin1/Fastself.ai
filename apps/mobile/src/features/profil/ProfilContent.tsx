@@ -85,7 +85,14 @@ export function FastGroup() {
         sub={allergySummary(settings)}
         onPress={go('/alergije')}
       />
-      <LinkRow testID="row-vaktija" title={t('profil.vaktija')} onPress={go('/vaktija')} last />
+      <LinkRow testID="row-vaktija" title={t('profil.vaktija')} onPress={go('/vaktija')} />
+      <LinkRow
+        testID="row-family"
+        title={t('porodica.row')}
+        sub={t('porodica.row.sub')}
+        onPress={go('/porodica')}
+        last
+      />
     </Group>
   );
 }

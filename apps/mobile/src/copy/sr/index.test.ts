@@ -24,6 +24,7 @@ describe('shipped copy (TESTING §10 gate 4)', () => {
     'notif',
     'onboarding',
     'plan',
+    'porodica',
     'profil',
     'report',
     'tajmer',
