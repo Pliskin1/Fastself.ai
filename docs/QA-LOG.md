@@ -52,3 +52,40 @@ S1 blocks the release. S2 is fixed or written up in the review notes. S3 is fixe
 - Status: open. Workaround: open the app once after a restart, or set fastself's battery to "Unrestricted". A fix with
   exact alarms (`SCHEDULE_EXACT_ALARM`) changes PLATFORMS §4 and the Play permission declaration: decide with D and
   the mentors first.
+
+### QA-002  S2  Keyboard covers the code field and Dodaj on Porodica (Android)
+- Build: dev build from main `40c124a` (`expo run:android`)
+- Device: Android emulator (sdk_gphone64_x86_64), Android 17 (API 37), 1080×2400, default text size, Gboard
+- Steps:
+  1. Profil, Porodica, scroll until "Dodaj člana" is in the lower half of the screen.
+  2. Tap "Kod ili link" and paste or type a code.
+- Expected: the screen moves up so the field and Dodaj stay above the keyboard.
+- Actual: the screen does not move. The keyboard covers the field and Dodaj, so the pasted code cannot be seen, and a
+  tap where Dodaj was lands on the keyboard and adds letters to the code.
+- Likely cause: `KeyboardScreen` gives `KeyboardAvoidingView` no `behavior` on Android and relies on the window
+  resizing, which did not happen here. Other screens on `KeyboardScreen` may do the same; not checked.
+- Evidence: emulator screenshots, 9 Dec (A)
+- Area: ui
+- Status: open. Workaround: close the keyboard with Back, then tap Dodaj.
+
+### QA-003  S3  Screen text shows through the toast (Android)
+- Build, device: as QA-002
+- Steps:
+  1. Porodica, add a code for a member who is already in the list.
+- Expected: the toast "Kod za Mama već postoji. Zamijenili smo ga novim." reads cleanly.
+- Actual: the toast's fill is translucent, so the card text under it ("Kod je snimak ovih podešavanja…") shows through
+  and mixes with the toast text (screenshot 0.7 s after the tap, after the fade-in).
+- Evidence: emulator screenshot, 9 Dec (A)
+- Area: ui (`Toast` on `GlassCard`, Android fallback)
+- Status: open
+
+### QA-004  S3  Hijri month name breaks inside the word on Danas (Android)
+- Build, device: as QA-002
+- Steps:
+  1. Danas on 9 Dec 2026 (30. džumadel-uhra).
+- Expected: the month name on one line, or a break at the hyphen.
+- Actual: "džumadel-uhr" on one line and "a" alone on the next, in the Hijri circle under the dial.
+- iOS: not checked.
+- Evidence: emulator screenshot, 9 Dec (A)
+- Area: ui
+- Status: open
