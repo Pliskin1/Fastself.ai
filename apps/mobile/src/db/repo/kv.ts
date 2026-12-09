@@ -7,6 +7,7 @@ export type KvKey =
   | 'safety_accepted_at'
   | 'reminders'
   | 'day_overrides'
+  | 'family'
   | 'install_id'
   | 'consent_ai'
   | 'consent_sync_practices'
