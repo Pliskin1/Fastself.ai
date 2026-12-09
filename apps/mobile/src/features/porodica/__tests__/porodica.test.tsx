@@ -52,6 +52,12 @@ describe('Porodica', () => {
     expect(screen.queryByTestId('family-empty')).toBeNull();
   });
 
+  it('adds a member from the whole share message, sentence and link included', async () => {
+    await open();
+    await addCode(`Ovo je moj kod za Fastself.\n${sonCode}\nfastself://porodica?k=${sonCode}`);
+    expect(await screen.findByText('Marko')).toBeTruthy();
+  });
+
   it('refuses an invalid code with an error text and adds nobody', async () => {
     await open();
     await addCode('ovo nije kod');

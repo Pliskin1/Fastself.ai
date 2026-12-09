@@ -39,9 +39,17 @@ export function windowLine(plan: DayPlan): string | null {
   return t('porodica.detail.window', { from, to: formatHm(plan.window.end) });
 }
 
+/**
+ * What to read from the pasted text. The share message holds a sentence, the code and the link, and people copy all
+ * of it, so the code is picked out of it; any other text is passed on as typed.
+ */
+export function codeFrom(text: string): string {
+  return /FS1-[A-Za-z0-9_-]+/.exec(text)?.[0] ?? text;
+}
+
 /** The name a pasted code or link carries, or null when it is not valid. */
 export function nameInCode(text: string): string | null {
-  return decodeFamilyCode(text)?.name ?? null;
+  return decodeFamilyCode(codeFrom(text))?.name ?? null;
 }
 
 export const sameName = (a: string, b: string): boolean => a.toLowerCase() === b.toLowerCase();

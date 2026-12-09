@@ -4,7 +4,7 @@ import { Body, GlassCard, PrimaryButton, TextField, Title, haptics, useToast } f
 import { t } from '@/copy/sr';
 import { FAMILY_MAX } from '@/db/repo/family';
 import { useFamily } from '@/hooks';
-import { nameInCode, sameName } from './model';
+import { codeFrom, nameInCode, sameName } from './model';
 
 /** "Dodaj član": a pasted code or link. A link only fills the field; nothing is added without the tap on "Dodaj". */
 export function AddMember({ initial }: { initial?: string }) {
@@ -30,7 +30,7 @@ export function AddMember({ initial }: { initial?: string }) {
     }
     const replaces = name !== null && members.some((m) => sameName(m.name, name));
     setBusy(true);
-    const member = await add(text);
+    const member = await add(codeFrom(text));
     setBusy(false);
     if (!member) {
       haptics.warning();
