@@ -10,3 +10,4 @@ export * from './plan';
 export * from './meals';
 export * from './slava';
 export * from './notifications';
+export * from './family';
