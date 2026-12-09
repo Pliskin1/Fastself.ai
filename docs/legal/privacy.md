@@ -4,7 +4,7 @@ title: Politika privatnosti | Privacy policy
 
 # Politika privatnosti, fastself.ai
 
-Važi od: 3. decembar 2026
+Važi od: 10. decembar 2026
 Rukovalac podacima: fastself.ai, Podgorica, Crna Gora.
 Kontakt: info@fastselfai.com
 
@@ -16,6 +16,7 @@ Aplikacija je napravljena tako da radi bez naloga i da podaci ostanu na tvom tel
 - Istorija posta i isprekidanog posta, izuzeci i razlozi izuzetaka. Razlozi izuzetaka nikad ne napuštaju telefon.
 - Odgovori na sigurnosna pitanja (trudnoća, dijabetes, poremećaj ishrane, maloljetnost). Oni nikad ne napuštaju telefon.
 - Nasumični identifikator instalacije, koji ne sadrži ništa o tebi. Šaljemo ga samo uz AI prijedlog jela (tačka 4).
+- Članovi porodice koje dodaš kodom (tačka 9).
 
 Bez naloga i bez tvog pristanka ništa od ovoga ne šaljemo na server.
 
@@ -74,7 +75,24 @@ Ispravke koje ne traže novu verziju u prodavnici aplikacija preuzimamo preko se
 provjeri ispravke telefon šalje operativni sistem, verziju aplikacije, kanal izdanja, identifikator našeg projekta i
 nasumični identifikator koji Expo pravi na telefonu. Ništa od toga nije vezano za tvoj nalog niti otkriva ko si.
 
-## 8. Ko još obrađuje podatke
+## 8. Podaci o postu sa servera
+Aplikacija sa našeg servera preuzima javne podatke: pravila posta, listu gradova, metode računanja vaktije i vremena
+namaza. Tako ispravka pravila stiže bez nove verzije aplikacije. Telefon to provjerava kad otvoriš aplikaciju, najviše
+jednom dnevno, i kad nemaš nalog. Zahtjev je isti za svakog korisnika i ne sadrži ništa o tebi: ni nalog, ni
+identifikator instalacije, ni tvoja podešavanja. Kao svaka veza sa internetom, otkriva IP adresu telefona; ne
+koristimo je da te prepoznamo. Preuzete podatke aplikacija čuva na telefonu i koristi ih i bez interneta.
+
+## 9. Porodica
+Kod za porodicu praviš na telefonu i šalješ ga sam, preko aplikacije koju izabereš (na primjer poruka). Kod sadrži
+ime koje upišeš, prakse koje pratiš (iz njih se vidi tvoja vjera), mjeru posta, plan isprekidanog posta, grad, metod
+vaktije i pomak početka Ramazana. Kod ne sadrži alergije, ishranu i riječi koje izbjegavaš, odgovore o zdravlju i
+godinama, izuzetke, ispravke dana, izabrane dobrovoljne dane, slavu ni nalog.
+
+Ko god dobije kod može pročitati sve što kod sadrži i proslijediti ga dalje. Poslati kod se ne može povući. Kod nikad
+ne prolazi kroz naš server: ne dobijamo ga i ne čuvamo. Kodove koje drugi pošalju tebi aplikacija čuva samo na
+telefonu. Ne šalje ih na server, ne izvozi ih uz tvoje podatke i briše ih kad obrišeš podatke sa telefona.
+
+## 10. Ko još obrađuje podatke
 | Ko | Zašto | Gdje |
 |---|---|---|
 | Supabase Inc. | baza, prijava i serverske funkcije | EU (Frankfurt) |
@@ -86,43 +104,43 @@ Google i Apple obrađuju prijavu kad je izabereš, kao samostalni rukovaoci, po 
 Za prenos van EU koristimo standardne ugovorne klauzule koje nude ovi provajderi. Ne prodajemo podatke, ne
 prikazujemo reklame i ne pratimo te između aplikacija.
 
-## 9. Koliko dugo čuvamo podatke
+## 11. Koliko dugo čuvamo podatke
 Podatke naloga čuvamo dok ga ne obrišeš. Brisanjem naloga u aplikaciji (Profil → Obriši nalog) brišemo sve podatke sa
 servera i, ako si se prijavio uz Apple, opozivamo tu prijavu kod Applea. Nalog možeš obrisati i bez aplikacije, preko
 stranice Podrška. Brojače AI prijedloga brišemo poslije 30 dana, a prijave grešaka i ocjene poslije najviše 12
 mjeseci. Podaci na telefonu se brišu kad ih obrišeš u Profilu ili kad ukloniš aplikaciju.
 
-## 10. Tvoja prava
+## 12. Tvoja prava
 Imaš pravo na pristup, ispravku, brisanje, prenosivost (Profil → Izvezi moje podatke), ograničenje obrade i povlačenje
 pristanka u bilo kom trenutku. Piši na info@fastselfai.com. Odgovaramo u roku od 30 dana. Pritužbu možeš podnijeti
 Agenciji za zaštitu ličnih podataka i slobodan pristup informacijama Crne Gore, ili nadzornom organu u zemlji EU u
 kojoj živiš.
 
-## 11. Djeca
+## 13. Djeca
 Za mlađe od 18 godina isprekidani post je isključen. Nalog nije namijenjen djeci mlađoj od 16 godina bez saglasnosti
 roditelja.
 
-## 12. Zdravlje
+## 14. Zdravlje
 fastself.ai nije medicinska aplikacija i ne daje medicinske savjete. AI prijedlozi jela nisu savjet o ishrani ni
 zdravlju. Ako imaš zdravstveno stanje, posavjetuj se sa ljekarom prije posta.
 
-## 13. Izmjene
+## 15. Izmjene
 O bitnim izmjenama obavještavamo u aplikaciji. Datum na vrhu pokazuje posljednju izmjenu.
 
 ---
 
 # Privacy policy, fastself.ai (English)
 
-Effective: 3 December 2026. Controller: fastself.ai, Podgorica, Montenegro. Contact: info@fastselfai.com.
+Effective: 10 December 2026. Controller: fastself.ai, Podgorica, Montenegro. Contact: info@fastselfai.com.
 
 fastself.ai shows the rules and times of Orthodox fasting, Ramadan, voluntary Islamic fasts and intermittent fasting.
 It works without an account and keeps data on your phone.
 
 1. **On the phone only:** practices, fasting strictness, patron saint day, allergies and diet, city and prayer time
    settings, fasting history, exceptions and their reasons, safety answers (pregnancy, diabetes, eating disorder,
-   under 18) and a random install id. Safety answers and exception reasons never leave the device. The install id is
-   sent only with an AI meal suggestion (point 4). Without an account and your consent, none of this is sent to a
-   server.
+   under 18), a random install id and the family members you add by code (point 9). Safety answers and exception
+   reasons never leave the device. The install id is sent only with an AI meal suggestion (point 4). Without an
+   account and your consent, none of this is sent to a server.
 2. **Location:** used once, if you allow it, to find the nearest city. Coordinates are discarded and never sent.
 3. **Optional account and sync:** you sign in with email and password, with a Google account or, on iPhone, with
    Sign in with Apple. We store your email address; for email sign-in the password, only as a cryptographic hash; for
@@ -149,19 +167,33 @@ It works without an account and keeps data on your phone.
 7. **App updates:** fixes that need no new store version are downloaded from Expo (650 Industries, Inc.). The check
    sends the operating system, app version, release channel, our project id and a random id Expo creates on the
    phone. None of it is linked to your account or identifies you.
-8. **Processors:** Supabase (database, sign-in and server functions, EU); Cloudflare (AI meal suggestions, only with
-   your consent, Cloudflare network, also outside the EU); Expo (app updates, USA). Google and Apple process sign-in,
-   when you choose it, as independent controllers under their own privacy policies. Transfers outside the EU rely on
-   standard contractual clauses. No selling of data, no ads, no tracking.
-9. **Retention and deletion:** account data until you delete the account in the app (Profile → Delete account),
-   which deletes all server data and, for Apple sign-in, revokes it with Apple. You can also request deletion without
-   the app on the Support page. AI counters are deleted after 30 days, error reports and ratings after 12 months at
-   most.
-10. **Your rights:** access, rectification, erasure, portability (Profile → Export my data), restriction and withdrawal
+8. **Fasting data from our server:** the app downloads public data from our server: fasting rules, the list of
+   cities, prayer time calculation methods and prayer times. This lets a rule correction arrive without a new app
+   version. The phone checks when you open the app, at most once a day, also without an account. The request is the
+   same for every user and holds nothing about you: no account, no install id, none of your settings. Like any
+   internet connection it reveals the phone's IP address, which we do not use to identify you. The app keeps the
+   downloaded data on the phone and also uses it offline.
+9. **Family:** you make the family code on your phone and send it yourself, through an app you choose (for example a
+   messaging app). The code holds the name you type, the practices you follow (which reveal your religion), your
+   fasting strictness, intermittent fasting plan, city, prayer time method and Ramadan start shift. It does not hold
+   allergies, diet and words you avoid, health and age answers, exceptions, corrected days, chosen voluntary days,
+   patron saint day or account. Anyone who gets the code can read everything in it and pass it on; a code once sent
+   cannot be recalled. The code never passes through our server: we never receive or store it. Codes that others send
+   you are kept only on your phone: never sent to a server, not included in your data export, and deleted when you
+   delete the data on your phone.
+10. **Processors:** Supabase (database, sign-in and server functions, EU); Cloudflare (AI meal suggestions, only with
+    your consent, Cloudflare network, also outside the EU); Expo (app updates, USA). Google and Apple process sign-in,
+    when you choose it, as independent controllers under their own privacy policies. Transfers outside the EU rely on
+    standard contractual clauses. No selling of data, no ads, no tracking.
+11. **Retention and deletion:** account data until you delete the account in the app (Profile → Delete account),
+    which deletes all server data and, for Apple sign-in, revokes it with Apple. You can also request deletion without
+    the app on the Support page. AI counters are deleted after 30 days, error reports and ratings after 12 months at
+    most.
+12. **Your rights:** access, rectification, erasure, portability (Profile → Export my data), restriction and withdrawal
     of consent at any time. Write to info@fastselfai.com; we answer within 30 days. You can complain to the
     Montenegrin Personal Data Protection Agency or to the supervisory authority where you live.
-11. **Children:** intermittent fasting is disabled for users under 18. Accounts are not intended for children under 16
+13. **Children:** intermittent fasting is disabled for users under 18. Accounts are not intended for children under 16
     without parental consent.
-12. **Health:** fastself.ai is not a medical app and gives no medical advice. AI meal suggestions are not dietary or
+14. **Health:** fastself.ai is not a medical app and gives no medical advice. AI meal suggestions are not dietary or
     health advice.
-13. **Changes:** material changes are announced in the app.
+15. **Changes:** material changes are announced in the app.
