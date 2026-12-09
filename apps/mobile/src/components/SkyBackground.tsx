@@ -12,7 +12,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Defs, Ellipse, Path, RadialGradient, Stop, Circle } from 'react-native-svg';
 import {
-  CITIES,
+  cityOf,
   horizonGlowOpacity,
   moonPath,
   moonPhase,
@@ -47,7 +47,7 @@ type Sky = { top: string; mid: string; bottom: string; glow: number; stars: numb
 function skyAt(now: Date, city: CityId, demoHour: number | null): Sky {
   const n = toDayNum(now.getFullYear(), now.getMonth() + 1, now.getDate());
   const minutes = demoHour === null ? now.getHours() * 60 + now.getMinutes() : demoHour * 60;
-  const { lat, lng } = CITIES[city];
+  const { lat, lng } = cityOf(city);
   const { alt, morning } = sunAltitude(n, minutes, lat, lng);
   const [top, mid, bottom] = skyColors(alt, morning);
   return {

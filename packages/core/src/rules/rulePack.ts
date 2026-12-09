@@ -123,3 +123,8 @@ export function getRulePack(): RulePack {
 }
 
 export const RULE_PACK_VERSION: string = pack.version;
+
+/** Version of the active rule packs. For now the bundled Orthodox pack version. */
+export function rulePackVersion(): string {
+  return RULE_PACK_VERSION;
+}

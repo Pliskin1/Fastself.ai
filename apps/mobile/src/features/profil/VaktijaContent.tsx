@@ -1,4 +1,4 @@
-import { CITIES, type CityId, type PrayerMethod } from '@fastself/core';
+import { CITIES, cityOf, type CityId, type PrayerMethod } from '@fastself/core';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Body, Caption, Chip, Choice, GlassCard, IconButton, SecondaryButton, Text, Title } from '@/components';
@@ -16,7 +16,7 @@ export function CityCard() {
   const { fajr, maghrib } = zoraAksam(today, settings);
   return (
     <GlassCard contentStyle={styles.card} testID="city-card">
-      <Title>{CITIES[settings.city].name}</Title>
+      <Title>{cityOf(settings.city).name}</Title>
       <View style={styles.times}>
         <Time label={t('vaktija.fajr')} value={fajr} testID="time-fajr" />
         <Time label={t('vaktija.maghrib')} value={maghrib} testID="time-maghrib" />
@@ -29,7 +29,7 @@ export function CityCard() {
               key={id}
               variant="toggle"
               testID={`chip-city-${id}`}
-              label={CITIES[id].name}
+              label={cityOf(id).name}
               selected={settings.city === id}
               onPress={() => update({ city: id })}
             />

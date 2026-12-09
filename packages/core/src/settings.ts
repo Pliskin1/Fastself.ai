@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { getVaktijaPack, VaktijaIdSchema } from './prayer/vaktijaPack';
 import type { Settings } from './types';
 
 const AllergenSchema = z.enum([
@@ -17,19 +18,12 @@ const AllergenSchema = z.enum([
   'sulfiti',
   'lupina',
 ]);
-const CitySchema = z.enum([
-  'podgorica',
-  'niksic',
-  'bar',
-  'ulcinj',
-  'bijelo-polje',
-  'rozaje',
-  'pljevlja',
-  'berane',
-  'plav',
-  'herceg-novi',
-  'cetinje',
-]);
+const CitySchema = VaktijaIdSchema.refine((id) => getVaktijaPack().cities.some((c) => c.id === id), {
+  message: 'unknown city',
+});
+const MethodSchema = VaktijaIdSchema.refine((id) => getVaktijaPack().methods.some((m) => m.id === id), {
+  message: 'unknown prayer method',
+});
 const SlavaSchema = z.enum([
   'nikola',
   'jovan',
@@ -61,7 +55,7 @@ export const SettingsSchema = z.object({
   diets: z.object({ vegetarian: z.boolean(), vegan: z.boolean(), halal: z.boolean() }),
   minor: z.boolean(),
   city: CitySchema,
-  prayerMethod: z.enum(['izcg', 'mwl', 'turkey', 'ummalqura']),
+  prayerMethod: MethodSchema,
   offsets: z.object({ fajr: z.number(), maghrib: z.number() }),
   ramadanShift: z.union([z.literal(-1), z.literal(0), z.literal(1)]),
   exceptions: z.record(dayKey, z.enum(['zdravlje', 'putovanje', 'drugo'])),

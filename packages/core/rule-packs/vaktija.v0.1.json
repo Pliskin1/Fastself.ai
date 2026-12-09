@@ -1,0 +1,175 @@
+{
+  "$comment": "Prayer cities and calculation methods (T46). Cities: coordinates from docs/DOMAIN.md section 5. Methods: base is an adhan CalculationMethod name; angles.fajr is the zora angle in degrees; angles.isha (degrees) or angles.ishaInterval (minutes after maghrib) gives jacija; offsets are whole minutes added to adhan's own times (they replace adhan's method adjustments). Asr is Shafi for every method. izcg is calibrated against the official IZ CG vaktija (D-13). Pack order is the order the app shows. Changing any value changes computed times: bump the version.",
+  "id": "vaktija",
+  "version": "0.1",
+  "sources": {
+    "domain": {
+      "ref": "docs/DOMAIN.md section 5",
+      "covers": "supported cities and their coordinates"
+    },
+    "monteislam": {
+      "title": "Vaktija - Islamska zajednica u Crnoj Gori",
+      "url": "https://monteislam.com/vaktija",
+      "retrieved": "2026-11-23",
+      "copy": "docs/reference/sources/monteislam-vaktija-podgorica-2026-11-23.md",
+      "covers": "izcg twilight angles 19.5 and 17.5 and the minute offsets, calibrated for Podgorica, November 2026"
+    },
+    "adhan": {
+      "ref": "adhan 4.4.6 CalculationMethod",
+      "covers": "angles and adjustments of the standard methods, as the library defines them"
+    }
+  },
+  "cities": [
+    {
+      "id": "podgorica",
+      "name": "Podgorica",
+      "lat": 42.4304,
+      "lng": 19.2594,
+      "src": "domain"
+    },
+    {
+      "id": "niksic",
+      "name": "Nikšić",
+      "lat": 42.7731,
+      "lng": 18.9445,
+      "src": "domain"
+    },
+    {
+      "id": "bar",
+      "name": "Bar",
+      "lat": 42.0931,
+      "lng": 19.1003,
+      "src": "domain"
+    },
+    {
+      "id": "ulcinj",
+      "name": "Ulcinj",
+      "lat": 41.9294,
+      "lng": 19.2244,
+      "src": "domain"
+    },
+    {
+      "id": "bijelo-polje",
+      "name": "Bijelo Polje",
+      "lat": 43.0383,
+      "lng": 19.7476,
+      "src": "domain"
+    },
+    {
+      "id": "rozaje",
+      "name": "Rožaje",
+      "lat": 42.8333,
+      "lng": 20.1667,
+      "src": "domain"
+    },
+    {
+      "id": "pljevlja",
+      "name": "Pljevlja",
+      "lat": 43.3567,
+      "lng": 19.3584,
+      "src": "domain"
+    },
+    {
+      "id": "berane",
+      "name": "Berane",
+      "lat": 42.8425,
+      "lng": 19.8733,
+      "src": "domain"
+    },
+    {
+      "id": "plav",
+      "name": "Plav",
+      "lat": 42.5969,
+      "lng": 19.945,
+      "src": "domain"
+    },
+    {
+      "id": "herceg-novi",
+      "name": "Herceg Novi",
+      "lat": 42.4531,
+      "lng": 18.5375,
+      "src": "domain"
+    },
+    {
+      "id": "cetinje",
+      "name": "Cetinje",
+      "lat": 42.3931,
+      "lng": 18.9116,
+      "src": "domain"
+    }
+  ],
+  "methods": [
+    {
+      "id": "izcg",
+      "name": "Islamska zajednica u Crnoj Gori",
+      "base": "Other",
+      "angles": {
+        "fajr": 19.5,
+        "isha": 17.5
+      },
+      "offsets": {
+        "fajr": 1,
+        "sunrise": -8,
+        "dhuhr": 1,
+        "asr": 1,
+        "maghrib": 8,
+        "isha": 2
+      },
+      "src": "monteislam"
+    },
+    {
+      "id": "mwl",
+      "name": "Muslim World League",
+      "base": "MuslimWorldLeague",
+      "angles": {
+        "fajr": 18,
+        "isha": 17
+      },
+      "offsets": {
+        "fajr": 0,
+        "sunrise": 0,
+        "dhuhr": 0,
+        "asr": 0,
+        "maghrib": 0,
+        "isha": 0
+      },
+      "src": "adhan"
+    },
+    {
+      "id": "turkey",
+      "name": "Diyanet (Turska)",
+      "base": "Turkey",
+      "angles": {
+        "fajr": 18,
+        "isha": 17
+      },
+      "offsets": {
+        "fajr": 0,
+        "sunrise": -7,
+        "dhuhr": 5,
+        "asr": 4,
+        "maghrib": 7,
+        "isha": 0
+      },
+      "src": "adhan"
+    },
+    {
+      "id": "ummalqura",
+      "name": "Umm al-Qura",
+      "base": "UmmAlQura",
+      "angles": {
+        "fajr": 18.5,
+        "ishaInterval": 90
+      },
+      "offsets": {
+        "fajr": 0,
+        "sunrise": 0,
+        "dhuhr": 0,
+        "asr": 0,
+        "maghrib": 0,
+        "isha": 0
+      },
+      "src": "adhan"
+    }
+  ]
+}

@@ -45,6 +45,12 @@ describe('public exports (docs/team/ANDREJ.md)', () => {
       'familyDayPlan',
       'encodeFamilyCode',
       'decodeFamilyCode',
+      'getCities',
+      'getMethods',
+      'cityOf',
+      'methodOf',
+      'getVaktijaPack',
+      'rulePackVersion',
     ]) {
       expect(typeof (core as Record<string, unknown>)[name], name).toBe('function');
     }
