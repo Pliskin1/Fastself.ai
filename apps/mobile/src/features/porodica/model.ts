@@ -1,5 +1,5 @@
 import {
-  CITIES,
+  cityOf,
   DEFAULT_SETTINGS,
   decodeFamilyCode,
   formatHm,
@@ -24,7 +24,7 @@ export const validName = (name: string): boolean => name.trim().length >= 1 && n
 export const sinceLine = (member: FamilyMember): string =>
   t('porodica.since', { date: shortDate(localFromEpoch(member.addedAt).n) });
 
-export const cityName = (share: FamilyShare): string => CITIES[share.city].name;
+export const cityName = (share: FamilyShare): string => cityOf(share.city).name;
 
 /** The practices of a share as names, through the same labels as Danas. */
 export function sharePractices(share: FamilyShare): string[] {
