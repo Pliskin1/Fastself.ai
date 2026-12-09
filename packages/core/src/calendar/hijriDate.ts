@@ -35,7 +35,14 @@ export function tabularMonthLength(y: number, m: number): number {
   return tabularMonthStart(ny, nm) - tabularMonthStart(y, m);
 }
 
-let table: Table | null = null;
+let tableCache: { pack: unknown; table: Table } | null = null;
+
+/** The month table of the active Islamic pack; rebuilt when the active pack object changes. */
+function getTable(): Table {
+  const pack = getIslamicPack();
+  if (tableCache?.pack !== pack) tableCache = { pack, table: buildTable() };
+  return tableCache.table;
+}
 
 /** Builds the month table from the anchors. Throws when a month would not be 29 or 30 days long. */
 function buildTable(): Table {
@@ -73,8 +80,7 @@ function buildTable(): Table {
 
 /** The month table built from the pack (cached). Exposed for tests. */
 export function monthTable(): readonly Readonly<MonthRow>[] {
-  table ??= buildTable();
-  return table.rows;
+  return getTable().rows;
 }
 
 /**
@@ -82,7 +88,7 @@ export function monthTable(): readonly Readonly<MonthRow>[] {
  * them, and tabular Hijri shifted to match the last known start after them. `shift` moves the calendar (m = n - shift).
  */
 export function hijriDate(n: DayNum, shift: number = 0): HijriDate {
-  table ??= buildTable();
+  const table = getTable();
   const m = n - shift;
   if (m < table.first) return tabularHijri(n, shift);
   if (m >= table.lastStart) return tabularHijri(m, table.delta);

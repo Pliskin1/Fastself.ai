@@ -16,6 +16,11 @@ jest.mock('@/lib/supabase', () => ({
   }),
 }));
 
+jest.mock('@/lib/api', () => ({
+  ...jest.requireActual('@/lib/api'),
+  fetchReferenceData: jest.fn(() => Promise.resolve({ ok: false, error: 'offline' })),
+}));
+
 const flush = () => new Promise<void>((resolve) => setImmediate(resolve));
 
 function holdSession(): () => void {

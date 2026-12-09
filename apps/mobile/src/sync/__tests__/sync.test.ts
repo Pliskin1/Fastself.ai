@@ -2,7 +2,8 @@ import { act, renderHook } from '@testing-library/react-native';
 import { AppState } from 'react-native';
 import { getDb } from '@/db';
 import { consents } from '@/db/repo/consents';
-import { kvSet } from '@/db/repo/kv';
+import { kvGet, kvSet } from '@/db/repo/kv';
+import { fetchReferenceData } from '@/lib/api';
 import { resetAuthForTests } from '@/lib/auth';
 import { getSettings, updateSettings } from '@/store/settings';
 import { installTestDb } from '@/test/utils';
@@ -33,6 +34,11 @@ let mockClient: unknown = null;
 const mockServer: { current: FakeServer | null } = { current: null };
 
 jest.mock('@/lib/supabase', () => ({ getSupabase: () => mockClient }));
+// The rule pack refresh is public and runs for guests too; keep it off the network and the timers.
+jest.mock('@/lib/api', () => ({
+  ...jest.requireActual('@/lib/api'),
+  fetchReferenceData: jest.fn(() => Promise.resolve({ ok: true, data: { rows: [] } })),
+}));
 jest.mock('../remote', () => ({
   ...jest.requireActual('../remote'),
   createSupabaseRemote: jest.fn((_client: unknown, userId: string) => mockServer.current?.remote(userId)),
@@ -243,6 +249,16 @@ describe('syncNow', () => {
 });
 
 describe('startSync', () => {
+  it('refreshes the rule packs for a guest with no consent', async () => {
+    const fetchRef = jest.mocked(fetchReferenceData);
+    fetchRef.mockClear();
+    startSync();
+    await settle();
+    await act(() => Promise.resolve());
+    expect(fetchRef).toHaveBeenCalledTimes(1);
+    expect(kvGet(getDb(), 'ref_meta')).not.toBeNull();
+  });
+
   it('is idempotent and runs on sign-in and on return to the foreground', async () => {
     const listeners: ((state: string) => void)[] = [];
     jest.spyOn(AppState, 'addEventListener').mockImplementation((_type, listener) => {

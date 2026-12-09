@@ -6,6 +6,7 @@ import { installTestDb } from '@/test/utils';
 import {
   appleToken,
   deleteAccount,
+  fetchReferenceData,
   mealPlan,
   sendReport,
   suggestMeals,
@@ -334,5 +335,54 @@ describe('EXPO_PUBLIC_API_MOCK', () => {
     expect(await sendReport(INPUT)).toEqual({ ok: true, data: null });
     expect(mockInvoke).toHaveBeenCalledTimes(1);
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('fetchReferenceData', () => {
+  const json = (body: unknown, status = 200) => ({ status, json: async () => body });
+
+  it('lists versions, then downloads only the known ids that changed, with the anon key only', async () => {
+    fetchMock
+      .mockResolvedValueOnce(
+        json([
+          { id: 'orthodox', version: '0.1' },
+          { id: 'vaktija', version: '0.2' },
+          { id: 'secret', version: '1' },
+        ]),
+      )
+      .mockResolvedValueOnce(json([{ id: 'vaktija', version: '0.2', data: { id: 'vaktija' } }]));
+    const result = await fetchReferenceData({ orthodox: '0.1', vaktija: '0.1' });
+    expect(result).toEqual({ ok: true, data: { rows: [{ id: 'vaktija', version: '0.2', data: { id: 'vaktija' } }] } });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const [list, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(list).toBe('https://example.supabase.test/rest/v1/rule_packs?select=id,version');
+    expect(init.headers).toMatchObject({ apikey: 'anon-key', Authorization: 'Bearer anon-key' });
+    expect((fetchMock.mock.calls[1] as [string])[0]).toBe(
+      'https://example.supabase.test/rest/v1/rule_packs?select=id,version,data&id=in.(vaktija)',
+    );
+    expect(mockClient?.functions.invoke).not.toHaveBeenCalled();
+  });
+
+  it('makes one request when nothing changed', async () => {
+    fetchMock.mockResolvedValueOnce(json([{ id: 'orthodox', version: '0.1' }]));
+    expect(await fetchReferenceData({ orthodox: '0.1' })).toEqual({ ok: true, data: { rows: [] } });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('maps a 500 to server, a network failure to offline, and a timeout to offline', async () => {
+    fetchMock.mockResolvedValueOnce(json([], 500));
+    expect(await fetchReferenceData({})).toEqual({ ok: false, error: 'server' });
+    fetchMock.mockRejectedValueOnce(new TypeError('Network request failed'));
+    expect(await fetchReferenceData({})).toEqual({ ok: false, error: 'offline' });
+    jest.useFakeTimers();
+    fetchMock.mockImplementationOnce(
+      (_url: string, init: RequestInit) =>
+        new Promise((_resolve, reject) => {
+          init.signal?.addEventListener('abort', () => reject(new Error('aborted')));
+        }),
+    );
+    const pending = fetchReferenceData({});
+    await jest.advanceTimersByTimeAsync(10_000);
+    expect(await pending).toEqual({ ok: false, error: 'offline' });
   });
 });

@@ -14,7 +14,13 @@ export type KvKey =
   | 'consent_sync_allergies'
   | 'consent_sync_history'
   | 'last_sync_at'
-  | 'auth_user_id';
+  | 'auth_user_id'
+  // Reference data downloaded from `rule_packs`: not user data, never synced, exported or sent.
+  | 'ref_orthodox'
+  | 'ref_islamic'
+  | 'ref_vaktija'
+  | 'ref_vaktija_times'
+  | 'ref_meta';
 
 export function kvGet(db: Db, key: KvKey): string | null {
   return db.first<{ value: string }>('SELECT value FROM kv WHERE key = ?', [key])?.value ?? null;

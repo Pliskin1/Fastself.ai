@@ -1,4 +1,4 @@
-import { RecipeSchema, RULE_PACK_VERSION, type Category, type MealId, type Recipe } from '@fastself/core';
+import { RecipeSchema, REFERENCE_IDS, rulePackVersion, type Category, type MealId, type Recipe } from '@fastself/core';
 import { FunctionsFetchError, FunctionsHttpError } from '@supabase/supabase-js';
 import { getDb } from '@/db';
 import { kvGet } from '@/db/repo/kv';
@@ -165,7 +165,7 @@ export function suggestMeals(input: SuggestInput): Promise<ApiResult<SuggestData
       ingredients: input.ingredients,
       locale: API_LOCALE,
       device: deviceId(),
-      rulePackVersion: RULE_PACK_VERSION,
+      rulePackVersion: rulePackVersion(),
     }),
     parseSuggest,
   );
@@ -225,5 +225,64 @@ export async function sendReport(input: ReportInput): Promise<ApiResult<null>> {
     return { ok: false, error: 'offline' };
   } finally {
     clearTimeout(timer);
+  }
+}
+
+/** One downloaded row of `rule_packs`. `data` is unchecked: the caller runs `checkReferenceRow` on it. */
+export type ReferenceRow = { id: string; version: string; data: unknown };
+
+const REFERENCE_LIST_TIMEOUT_MS = 10_000;
+const REFERENCE_DATA_TIMEOUT_MS = 60_000;
+const isReferenceId = (id: unknown): id is (typeof REFERENCE_IDS)[number] =>
+  typeof id === 'string' && (REFERENCE_IDS as readonly string[]).includes(id);
+
+/** GET on the public `rule_packs` table with the anon key only. Resolves to the parsed JSON array or an error. */
+async function getRulePacks(query: string, timeoutMs: number): Promise<ApiResult<unknown[]>> {
+  // Static dot access: Expo inlines only literal process.env.EXPO_PUBLIC_* reads.
+  const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
+  const key = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return { ok: false, error: 'server' };
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(`${url}/rest/v1/rule_packs?${query}`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}`, Accept: 'application/json' },
+      signal: controller.signal,
+    });
+    if (res.status < 200 || res.status >= 300) return { ok: false, error: errorForStatus(res.status) };
+    const body: unknown = await res.json();
+    return Array.isArray(body) ? { ok: true, data: body } : { ok: false, error: 'server' };
+  } catch {
+    return { ok: false, error: 'offline' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Lists the versions on the server, then downloads only the known ids whose version differs from `cached`
+ * (id to the version the device has seen). Nothing user-related is sent: no token, no id.
+ */
+export async function fetchReferenceData(cached: Record<string, string>): Promise<ApiResult<{ rows: ReferenceRow[] }>> {
+  if (mockOn()) return mock.fetchReferenceData(cached);
+  try {
+    const list = await getRulePacks('select=id,version', REFERENCE_LIST_TIMEOUT_MS);
+    if (!list.ok) return list;
+    const changed: string[] = [];
+    for (const item of list.data) {
+      if (!isObject(item) || !isReferenceId(item.id) || typeof item.version !== 'string') continue;
+      if (cached[item.id] !== item.version && !changed.includes(item.id)) changed.push(item.id);
+    }
+    if (changed.length === 0) return { ok: true, data: { rows: [] } };
+    const full = await getRulePacks(`select=id,version,data&id=in.(${changed.join(',')})`, REFERENCE_DATA_TIMEOUT_MS);
+    if (!full.ok) return full;
+    const rows: ReferenceRow[] = [];
+    for (const item of full.data) {
+      if (!isObject(item) || !isReferenceId(item.id) || typeof item.version !== 'string') continue;
+      rows.push({ id: item.id, version: item.version, data: item.data });
+    }
+    return { ok: true, data: { rows } };
+  } catch {
+    return { ok: false, error: 'server' };
   }
 }

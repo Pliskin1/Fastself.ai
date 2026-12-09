@@ -115,16 +115,28 @@ export const RulePackSchema = z.strictObject({
 export type RulePack = z.infer<typeof RulePackSchema>;
 
 let cached: RulePack | null = null;
+let active: RulePack | null = null;
 
 /** Parses the bundled orthodox rule pack once, on first use. */
-export function getRulePack(): RulePack {
+export function getBundledRulePack(): RulePack {
   cached ??= RulePackSchema.parse(pack);
   return cached;
 }
 
+/** The active orthodox pack: the bundled one until a downloaded pack replaces it. */
+export function getRulePack(): RulePack {
+  return active ?? getBundledRulePack();
+}
+
+/** Internal: makes a validated pack the active one; null goes back to the bundled pack. */
+export function setActiveRulePack(p: RulePack | null): void {
+  active = p;
+}
+
+/** Version of the bundled orthodox pack. */
 export const RULE_PACK_VERSION: string = pack.version;
 
-/** Version of the active rule packs. For now the bundled Orthodox pack version. */
+/** Version of the active orthodox pack. */
 export function rulePackVersion(): string {
-  return RULE_PACK_VERSION;
+  return getRulePack().version;
 }
