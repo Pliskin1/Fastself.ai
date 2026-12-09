@@ -104,7 +104,7 @@ describe('Danas', () => {
     await render(
       withProviders(<DanasScreen />, { settings: fixtureSettings({ ramadan: true }), now: at('2027-02-08T16:30') }),
     );
-    expect(screen.getByText('1. od 30 dana')).toBeTruthy();
+    expect(screen.getByText('1. od 29 dana')).toBeTruthy();
     expect(screen.getByText('Nema dana za naknadu')).toBeTruthy();
     expect(screen.getByText('Vaktija, Podgorica')).toBeTruthy();
     expect(screen.getByText('05:14')).toBeTruthy();

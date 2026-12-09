@@ -42,7 +42,7 @@ export default {
   'danas.why.capped': 'Prikazano blaže zbog tvoje mjere posta',
   'danas.report': 'Prijavi grešku',
   'danas.cantFast': 'Danas ne mogu da postim',
-  'danas.ramadan.day': '{n}. od 30 dana',
+  'danas.ramadan.day': '{n}. od {len} dana',
   'danas.ramadan.kazaNone': 'Nema dana za naknadu',
   'danas.ramadan.kaza': 'Dana za naknadu: {n}',
   'danas.ramadan.qadr': 'Lejletul-kadr: {date}',
