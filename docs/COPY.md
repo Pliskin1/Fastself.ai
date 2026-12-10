@@ -371,9 +371,9 @@ reference; when this file and the prototype differ, this file wins.
 | vaktija.shift.note | Početak Ramazana zavisi od viđenja mladog mjeseca, pa ga možeš pomjeriti za jedan dan. |
 | privatnost.title | Privatnost ukratko |
 | privatnost.phone.title | Na telefonu ostaje |
-| privatnost.phone.body | Sve prakse, alergije, istorija i podešavanja. Sigurnosni odgovori i razlozi izuzetaka nikad ne napuštaju telefon. |
+| privatnost.phone.body | Sve prakse, alergije, istorija, podešavanja i članovi porodice koje dodaš kodom. Sigurnosni odgovori i razlozi izuzetaka nikad ne napuštaju telefon. |
 | privatnost.server.title | Na server ide |
-| privatnost.server.body | Samo uz nalog i tvoj pristanak: prakse, alergije i istorija, na serverima u EU (Frankfurt). Prijave grešaka idu bez imena. |
+| privatnost.server.body | Samo uz nalog i tvoj pristanak: prakse, alergije i istorija, na serverima u EU (Frankfurt). Prijave grešaka idu bez imena. Pravila posta i podatke za vaktiju aplikacija preuzima sa servera, bez ikakvih podataka o tebi. Kod za porodicu nikad ne ide na naš server. |
 | privatnost.ai.title | AI vidi |
 | privatnost.ai.body | Samo uz pristanak: listu zabranjenih namirnica, riječi koje upišeš da se izbjegavaju, obrok i sastojke koje izabereš. Servis: {provider}. Bez imena, emaila, vjere i lokacije. |
 | privatnost.rights.title | Tvoja prava |

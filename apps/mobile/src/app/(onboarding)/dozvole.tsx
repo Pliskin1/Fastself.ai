@@ -1,4 +1,4 @@
-import { CITIES, cityOf, type CityId } from '@fastself/core';
+import { cityOf, getCities, type CityId } from '@fastself/core';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Body, Caption, Chip, GlassCard, SecondaryButton, Title } from '@/components';
@@ -59,12 +59,12 @@ export default function ObDozvoleScreen() {
           {denied ? <Caption>{t('dozvole.city.denied')}</Caption> : null}
           {manual ? (
             <View style={styles.chips}>
-              {(Object.keys(CITIES) as CityId[]).map((id) => (
+              {getCities().map(({ id, name }) => (
                 <Chip
                   key={id}
                   variant="toggle"
                   testID={`chip-city-${id}`}
-                  label={cityOf(id).name}
+                  label={name}
                   selected={picked && settings.city === id}
                   onPress={() => chooseCity(id)}
                 />

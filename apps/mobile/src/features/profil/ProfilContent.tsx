@@ -1,4 +1,4 @@
-import { RULE_PACK_VERSION } from '@fastself/core';
+import { rulePackVersion } from '@fastself/core';
 import Constants from 'expo-constants';
 import { router, type Href } from 'expo-router';
 import * as Updates from 'expo-updates';
@@ -244,7 +244,7 @@ export function Footer() {
   return (
     <>
       <Caption style={styles.footer}>
-        {t('profil.footer', { version: Constants.expoConfig?.version ?? '0.0.0', pack: RULE_PACK_VERSION })}
+        {t('profil.footer', { version: Constants.expoConfig?.version ?? '0.0.0', pack: rulePackVersion() })}
       </Caption>
       <Caption style={styles.footer} testID="update-label">
         {updateLabel()}

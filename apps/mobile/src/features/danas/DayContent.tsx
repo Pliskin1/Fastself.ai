@@ -5,7 +5,7 @@ import {
   MONTHS_GEN,
   moonPath,
   moonPhase,
-  RULE_PACK_VERSION,
+  rulePackVersion,
   type DayPlan,
   type Settings,
 } from '@fastself/core';
@@ -179,7 +179,7 @@ export function WhyReceipt({ plan }: { plan: DayPlan }) {
         </Text>
         <Pill level={plan.level} solid label={levelTitle(plan.level)} />
       </View>
-      <Caption>{t('danas.why.caption', { version: RULE_PACK_VERSION })}</Caption>
+      <Caption>{t('danas.why.caption', { version: rulePackVersion() })}</Caption>
       <View style={styles.links}>
         <LinkButton
           testID="btn-report-day"
