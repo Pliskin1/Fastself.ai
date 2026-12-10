@@ -1,4 +1,4 @@
-import { CITIES, cityOf, type CityId, type PrayerMethod } from '@fastself/core';
+import { cityOf, getCities, getMethods, type PrayerMethod } from '@fastself/core';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Body, Caption, Chip, Choice, GlassCard, IconButton, SecondaryButton, Text, Title } from '@/components';
@@ -6,7 +6,13 @@ import { t } from '@/copy/sr';
 import { useSettings, useToday, useUpdateSettings } from '@/hooks';
 import { signed, stepOffset, stepShift, zoraAksam, type OffsetKey } from './model';
 
-const METHODS: PrayerMethod[] = ['izcg', 'mwl', 'turkey', 'ummalqura'];
+// Methods with their own description in copy; one that arrives from the server shows its name.
+const DESCRIBED = ['izcg', 'mwl', 'turkey', 'ummalqura'] as const;
+
+function methodTitle(id: PrayerMethod, name: string): string {
+  const known = DESCRIBED.find((m) => m === id);
+  return known ? t(`vaktija.method.${known}`) : name;
+}
 
 export function CityCard() {
   const settings = useSettings();
@@ -24,12 +30,12 @@ export function CityCard() {
       <SecondaryButton testID="btn-change-city" label={t('vaktija.changeCity')} onPress={() => setOpen((v) => !v)} />
       {open ? (
         <View style={styles.chips}>
-          {(Object.keys(CITIES) as CityId[]).map((id) => (
+          {getCities().map(({ id, name }) => (
             <Chip
               key={id}
               variant="toggle"
               testID={`chip-city-${id}`}
-              label={cityOf(id).name}
+              label={name}
               selected={settings.city === id}
               onPress={() => update({ city: id })}
             />
@@ -57,11 +63,11 @@ export function MethodList() {
   return (
     <View style={styles.methods}>
       <Caption>{t('vaktija.method')}</Caption>
-      {METHODS.map((id) => (
+      {getMethods().map(({ id, name }) => (
         <Choice
           key={id}
           testID={`radio-method-${id}`}
-          title={t(`vaktija.method.${id}`)}
+          title={methodTitle(id, name)}
           checked={settings.prayerMethod === id}
           onPress={() => update({ prayerMethod: id })}
         />
