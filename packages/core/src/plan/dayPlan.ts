@@ -99,7 +99,7 @@ export function dayPlan(n: DayNum, s: Settings): DayPlan {
     sub = `${first.label}, ${first.sub}`;
   } else if (ifH && window) {
     headline = 'if';
-    title = `IF ${IF_LABEL[ifH]}`;
+    title = `Isprekidani post ${IF_LABEL[ifH]}`;
     sub = `Prozor za jelo ${formatHm(window.start)}–${formatHm(window.end)}`;
     if (offRam) sub += kazaSub;
   } else {
