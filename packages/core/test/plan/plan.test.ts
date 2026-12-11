@@ -95,7 +95,7 @@ describe('dayPlan, TESTING 3.5', () => {
   it('IF only 14:10', () => {
     const p = dayPlan(day('2026-12-02'), mk({ ifOn: true }, { ifPlan: 14 }));
     expect(p.window).toMatchObject({ start: 10 * 60, end: 20 * 60, kind: 'if' });
-    expect(p.title).toBe('IF 14:10');
+    expect(p.title).toBe('Isprekidani post 14:10');
     expect(p.sub).toBe('Prozor za jelo 10:00–20:00');
     expect(p.headline).toBe('if');
     expect(p.times).toBeNull();
