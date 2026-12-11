@@ -15,7 +15,7 @@ export default {
   'profil.rem.evening': 'Veče prije posnog dana',
   'profil.rem.evening.sub': 'u 20:00, da stigneš da kupiš šta treba',
   'profil.rem.window': 'Početak posta i prozora za jelo',
-  'profil.rem.if': 'Kraj IF posta',
+  'profil.rem.if': 'Kraj isprekidanog posta',
   'profil.rem.ramadan': 'Sehur i iftar',
   'profil.rem.ramadan.sub': '30 minuta prije zore i na akšam',
   'profil.group.privacy': 'Privatnost i podaci',

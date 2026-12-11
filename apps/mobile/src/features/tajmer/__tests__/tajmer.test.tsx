@@ -22,7 +22,7 @@ beforeEach(() => jest.clearAllMocks());
 describe('Tajmer', () => {
   it('IF off: the card sends the user to the practices', async () => {
     await render(ui({ ifOn: false }));
-    expect(screen.getByText('IF nije uključen')).toBeTruthy();
+    expect(screen.getByText('Isprekidani post nije uključen')).toBeTruthy();
     expect(screen.queryByTestId('timer-toggle')).toBeNull();
     await fireEvent.press(screen.getByTestId('btn-enable-if'));
     expect(router.push).toHaveBeenCalledWith('/prakse');

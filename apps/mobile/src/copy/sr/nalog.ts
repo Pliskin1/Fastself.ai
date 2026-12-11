@@ -26,7 +26,7 @@ export default {
   'nalog.consent.title': 'Šta da sinhronizujemo?',
   'nalog.consent.practices': 'Prakse i podešavanja',
   'nalog.consent.allergies': 'Alergije i ishrana',
-  'nalog.consent.history': 'Istorija posta i IF',
+  'nalog.consent.history': 'Istorija vjerskog i isprekidanog posta',
   'nalog.consent.note': 'Sigurnosni odgovori i razlozi izuzetaka nikad ne idu na server. Ovo mijenjaš u Profilu.',
   'nalog.consent.enable': 'Uključi sinhronizaciju',
   'nalog.restored': 'Podaci su vraćeni na ovaj telefon',

@@ -29,7 +29,7 @@ export default {
   'plan.shopping.count': 'za {n} {word}',
   'plan.line.ramadan': 'Zora {fajr}, iftar {maghrib}',
   'plan.line.if': 'Jelo {from}–{to}',
-  'plan.line.ifInside': 'IF: jelo {from}–{to}',
+  'plan.line.ifInside': 'Isprekidani post: jelo {from}–{to}',
   'plan.line.nafila': 'Dobrovoljni post je moguć: {name}',
   'plan.line.slava': 'Tvoja slava, {name}',
 } as Record<string, string>;

@@ -86,7 +86,7 @@ reference; when this file and the prototype differ, this file wins.
 | prakse.nafila.title | Dobrovoljni postovi |
 | prakse.nafila.desc | Ponedjeljak i četvrtak, bijeli dani, Arefat, Ašura i šest dana ševvala. |
 | prakse.if.title | Isprekidani post |
-| prakse.if.desc | Prozor za jelo 12:12, 14:10 ili 16:8. Bez ekstremnih režima. |
+| prakse.if.desc | Jedeš samo u određenim satima, npr. od 12 do 20. Bez ekstremnih režima. |
 | prakse.if.minor | Nije dostupno za mlađe od 18 godina. |
 | prakse.strog.label | Najstrože što držiš |
 | prakse.strog.voda | Voda |
@@ -97,8 +97,8 @@ reference; when this file and the prototype differ, this file wins.
 | prakse.strog.note.riba | Dane na vodi i ulju prikazujemo kao dane sa ribom. |
 | prakse.slava.label | Krsna slava |
 | prakse.slava.none | Bez slave |
-| prakse.combo.orthodoxIf | Post određuje šta jedeš, IF određuje kada. Rade zajedno. |
-| prakse.combo.ramadanIf | Tokom Ramazana IF prozor staje u noć, od iftara. |
+| prakse.combo.orthodoxIf | Vjerski post određuje šta jedeš, a isprekidani post kada. Rade zajedno. |
+| prakse.combo.ramadanIf | Tokom Ramazana prozor isprekidanog posta staje u noć, od iftara. |
 | prakse.saved | Prakse su sačuvane |
 | alergije.title | Alergije i ishrana |
 | alergije.sub | Ove namirnice nikad ne predlažemo, bez obzira na post. Lista ostaje na telefonu. |
@@ -122,8 +122,8 @@ reference; when this file and the prototype differ, this file wins.
 | sigurnost.diab | Imam dijabetes ili uzimam terapiju |
 | sigurnost.ed | Imam ili sam imao/la poremećaj ishrane |
 | sigurnost.minor | Mlađi/a sam od 18 godina |
-| sigurnost.note.minor | Za mlađe od 18 godina IF je isključen. Kalendar vjerskog posta ostaje dostupan. |
-| sigurnost.note.general | IF ti ne preporučujemo bez razgovora sa ljekarom. Vjerski post možeš pratiti, a obje tradicije poznaju izuzetke zbog zdravlja. |
+| sigurnost.note.minor | Za mlađe od 18 godina isprekidani post je isključen. Kalendar vjerskog posta ostaje dostupan. |
+| sigurnost.note.general | Isprekidani post ti ne preporučujemo bez razgovora sa ljekarom. Vjerski post možeš pratiti, a obje tradicije poznaju izuzetke zbog zdravlja. |
 | sigurnost.card.title | fastself.ai nije medicinska aplikacija |
 | sigurnost.card.body | Pokazuje pravila posta i vremena. Ako imaš zdravstveno stanje ili uzimaš lijekove, posavjetuj se sa ljekarom prije posta. |
 | sigurnost.cta | Razumijem, nastavi |
@@ -172,7 +172,7 @@ reference; when this file and the prototype differ, this file wins.
 | nalog.consent.title | Šta da sinhronizujemo? |
 | nalog.consent.practices | Prakse i podešavanja |
 | nalog.consent.allergies | Alergije i ishrana |
-| nalog.consent.history | Istorija posta i IF |
+| nalog.consent.history | Istorija vjerskog i isprekidanog posta |
 | nalog.consent.note | Sigurnosni odgovori i razlozi izuzetaka nikad ne idu na server. Ovo mijenjaš u Profilu. |
 | nalog.consent.enable | Uključi sinhronizaciju |
 | nalog.restored | Podaci su vraćeni na ovaj telefon |
@@ -209,7 +209,7 @@ reference; when this file and the prototype differ, this file wins.
 | danas.comp.moon | Mjesec: {phase} |
 | danas.comp.julian | Po julijanskom kalendaru {date} |
 | danas.comp.hijri | Po Hidžri {date} |
-| danas.comp.streak | {n} {pl:dan} IF zaredom |
+| danas.comp.streak | {n} {pl:dan} isprekidanog posta zaredom |
 | danas.exception.body | Danas ne postiš. Pravila i vremena i dalje vidiš u kalendaru. |
 | danas.exception.undo | Ipak postim |
 | danas.plate.title | Danas na tanjiru |
@@ -293,9 +293,9 @@ reference; when this file and the prototype differ, this file wins.
 | plan.line.ramadan | Zora {fajr}, iftar {maghrib} |
 | plan.line.if | Jelo {from}–{to} |
 | tajmer.title | Isprekidani post |
-| tajmer.off.title | IF nije uključen |
+| tajmer.off.title | Isprekidani post nije uključen |
 | tajmer.off.body | Uključi ga u praksama i izaberi 12:12, 14:10 ili 16:8. Ide uz pravoslavni post ili Ramazan. |
-| tajmer.off.cta | Uključi IF |
+| tajmer.off.cta | Uključi isprekidani post |
 | tajmer.minor.title | Nije dostupno |
 | tajmer.minor.body | Isprekidani post je isključen za mlađe od 18 godina. Kalendar vjerskog posta radi normalno. |
 | tajmer.state.idle | Pokreni kad završiš posljednji obrok |
@@ -307,7 +307,7 @@ reference; when this file and the prototype differ, this file wins.
 | tajmer.stat.start / end / reminder | Početak / Kraj / Podsjetnik |
 | tajmer.done | Post je završen: {h} h {m} min. |
 | tajmer.early | Završio si poslije {h} h {m} min. I to se računa. |
-| tajmer.combo | Danas je i {level}. Prozor za jelo prati IF, a tanjir prati post. |
+| tajmer.combo | Danas je i {level}. Prozor za jelo prati isprekidani post, a tanjir prati vjerski post. |
 | tajmer.week | Zadnjih 7 dana |
 | tajmer.history.title | Istorija |
 | tajmer.history.empty | Još nema završenih postova. Kad završiš post, vidjećeš ga ovdje. |
@@ -336,7 +336,7 @@ reference; when this file and the prototype differ, this file wins.
 | profil.rem.evening | Veče prije posnog dana |
 | profil.rem.evening.sub | u 20:00, da stigneš da kupiš šta treba |
 | profil.rem.window | Početak posta i prozora za jelo |
-| profil.rem.if | Kraj IF posta |
+| profil.rem.if | Kraj isprekidanog posta |
 | profil.rem.ramadan | Sehur i iftar |
 | profil.rem.ramadan.sub | 30 minuta prije zore i na akšam |
 | profil.group.privacy | Privatnost i podaci |
@@ -392,7 +392,7 @@ Code = snapshot of today's settings, no server (D-36). The sheet row in Profil u
 | porodica.name.label | Tvoje ime |
 | porodica.name.hint | Do 24 znaka. Ovo ime vide ljudi kojima pošalješ kod. |
 | porodica.holds.title | Kod sadrži |
-| porodica.holds.body | ime, prakse (iz njih se vidi tvoja vjera), mjeru posta, IF plan, grad i metod vaktije, početak Ramazana. |
+| porodica.holds.body | ime, prakse (iz njih se vidi tvoja vjera), mjeru posta, plan isprekidanog posta, grad i metod vaktije, početak Ramazana. |
 | porodica.never.title | Kod nikad ne sadrži |
 | porodica.never.body | alergije, ishranu i riječi koje izbjegavaš, odgovore o zdravlju i godinama, izuzetke, ispravke dana, izabrane dobrovoljne dane, slavu, nalog. |
 | porodica.reader | Ko god dobije kod može pročitati sve što kod sadrži i proslijediti ga dalje. Poslati kod se ne može povući. |

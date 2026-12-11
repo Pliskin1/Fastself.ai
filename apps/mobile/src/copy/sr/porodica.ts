@@ -7,7 +7,7 @@ export default {
   'porodica.name.hint': 'Do 24 znaka. Ovo ime vide ljudi kojima pošalješ kod.',
   'porodica.holds.title': 'Kod sadrži',
   'porodica.holds.body':
-    'ime, prakse (iz njih se vidi tvoja vjera), mjeru posta, IF plan, grad i metod vaktije, početak Ramazana.',
+    'ime, prakse (iz njih se vidi tvoja vjera), mjeru posta, plan isprekidanog posta, grad i metod vaktije, početak Ramazana.',
   'porodica.never.title': 'Kod nikad ne sadrži',
   'porodica.never.body':
     'alergije, ishranu i riječi koje izbjegavaš, odgovore o zdravlju i godinama, izuzetke, ispravke dana, izabrane dobrovoljne dane, slavu, nalog.',
