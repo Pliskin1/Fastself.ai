@@ -68,7 +68,7 @@ function textOf(planned: PlannedNotification): { title: string; body: string } {
 
 /**
  * Schedules the "fast is over" notification of the IF timer for `endsAtMs` (app-clock epoch ms), replacing the
- * previous one. Does nothing when the switch "Kraj IF posta" is off, notifications are not allowed or the time
+ * previous one. Does nothing when the switch "Kraj isprekidanog posta" is off, notifications are not allowed or the time
  * has passed. Never rejects: a reminder that cannot be scheduled must not break the timer.
  */
 export async function scheduleIfEnd(endsAtMs: number): Promise<void> {

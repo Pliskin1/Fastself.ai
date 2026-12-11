@@ -26,7 +26,7 @@ export default {
   'danas.comp.moon': 'Mjesec: {phase}',
   'danas.comp.julian': 'Po julijanskom kalendaru {date}',
   'danas.comp.hijri': 'Po Hidžri {date}',
-  'danas.comp.streak': '{n} {word} IF zaredom',
+  'danas.comp.streak': '{n} {word} isprekidanog posta zaredom',
   'danas.exception.body': 'Danas ne postiš. Pravila i vremena i dalje vidiš u kalendaru.',
   'danas.exception.undo': 'Ipak postim',
   'danas.plate.title': 'Danas na tanjiru',

@@ -18,7 +18,7 @@ export default {
   'prakse.nafila.title': 'Dobrovoljni postovi',
   'prakse.nafila.desc': 'Ponedjeljak i četvrtak, bijeli dani, Arefat, Ašura i šest dana ševvala.',
   'prakse.if.title': 'Isprekidani post',
-  'prakse.if.desc': 'Prozor za jelo 12:12, 14:10 ili 16:8. Bez ekstremnih režima.',
+  'prakse.if.desc': 'Jedeš samo u određenim satima, npr. od 12 do 20. Bez ekstremnih režima.',
   'prakse.if.minor': 'Nije dostupno za mlađe od 18 godina.',
   'prakse.strog.label': 'Najstrože što držiš',
   'prakse.strog.voda': 'Voda',
@@ -29,8 +29,8 @@ export default {
   'prakse.strog.note.riba': 'Dane na vodi i ulju prikazujemo kao dane sa ribom.',
   'prakse.slava.label': 'Krsna slava',
   'prakse.slava.none': 'Bez slave',
-  'prakse.combo.orthodoxIf': 'Post određuje šta jedeš, IF određuje kada. Rade zajedno.',
-  'prakse.combo.ramadanIf': 'Tokom Ramazana IF prozor staje u noć, od iftara.',
+  'prakse.combo.orthodoxIf': 'Vjerski post određuje šta jedeš, a isprekidani post kada. Rade zajedno.',
+  'prakse.combo.ramadanIf': 'Tokom Ramazana prozor isprekidanog posta staje u noć, od iftara.',
   'prakse.saved': 'Prakse su sačuvane',
   'alergije.title': 'Alergije i ishrana',
   'alergije.sub': 'Ove namirnice nikad ne predlažemo, bez obzira na post. Lista ostaje na telefonu.',
@@ -55,9 +55,10 @@ export default {
   'sigurnost.diab': 'Imam dijabetes ili uzimam terapiju',
   'sigurnost.ed': 'Imam ili sam imao/la poremećaj ishrane',
   'sigurnost.minor': 'Mlađi/a sam od 18 godina',
-  'sigurnost.note.minor': 'Za mlađe od 18 godina IF je isključen. Kalendar vjerskog posta ostaje dostupan.',
+  'sigurnost.note.minor':
+    'Za mlađe od 18 godina isprekidani post je isključen. Kalendar vjerskog posta ostaje dostupan.',
   'sigurnost.note.general':
-    'IF ti ne preporučujemo bez razgovora sa ljekarom. Vjerski post možeš pratiti, a obje tradicije poznaju izuzetke zbog zdravlja.',
+    'Isprekidani post ti ne preporučujemo bez razgovora sa ljekarom. Vjerski post možeš pratiti, a obje tradicije poznaju izuzetke zbog zdravlja.',
   'sigurnost.card.title': 'fastself.ai nije medicinska aplikacija',
   'sigurnost.card.body':
     'Pokazuje pravila posta i vremena. Ako imaš zdravstveno stanje ili uzimaš lijekove, posavjetuj se sa ljekarom prije posta.',
